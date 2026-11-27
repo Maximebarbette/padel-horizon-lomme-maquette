@@ -1,0 +1,182 @@
+---
+/**
+ * Calendrier mensuel des tournois.
+ * - Le mois en cours s'affiche en premier (choisi dans le navigateur selon la date du jour).
+ * - Flèches ‹ › et liste des mois pour consulter les autres.
+ * - Sur mobile, la grille devient une liste des jours avec tournoi.
+ */
+import { months, levels, pinkColor, dayTagColor, type TournamentEvent } from '../data/tournaments';
+import pk from '../data/padelkompet.json';
+import { matchDay, chipsHtml, countChips, type PK } from '../lib/tournois';
+const sorted = [...months].sort((a, b) => a.year - b.year || a.month - b.month);
+const fmt = (y: number, m: number) => new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1));
+const dayName = (y: number, m: number, d: number) => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric' }).format(new Date(y, m - 1, d));
+const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const list = pk.tournaments as PK[];
+type Cell = { day: number; date: string; tag?: string; events: TournamentEvent[]; matches: PK[][] };
+const grids = sorted.map((mo) => {
+  const key = `${mo.year}-${String(mo.month).padStart(2, '0')}`;
+  const first = new Date(mo.year, mo.month - 1, 1);
+  const offset = (first.getDay() + 6) % 7; // lundi = 0
+  const days = new Date(mo.year, mo.month, 0).getDate();
+  const cells: (Cell | null)[] = [];
+  for (let i = 0; i < offset; i++) cells.push(null);
+  for (let d = 1; d <= days; d++) {
+    const date = `${key}-${String(d).padStart(2, '0')}`;
+    const events = mo.events.filter((e) => e.day === d);
+    cells.push({ day: d, date, tag: mo.dayTags?.[d], events, matches: matchDay(date, events, list) });
+  }
+  while (cells.length % 7) cells.push(null);
+  const count = cells.reduce((n, c) => n + (c ? countChips(c.matches) : 0), 0);
+  return { ...mo, key, title: fmt(mo.year, mo.month), cells, count };
+});
+const hasPink = sorted.some((m) => m.events.some((e) => e.pink));
+const tags = [...new Set(sorted.flatMap((m) => Object.values(m.dayTags ?? {})))];
+---
+<div class="cal" data-cal>
+  <div class="nav">
+    <button type="button" class="arrow" data-prev aria-label="Mois précédent">‹</button>
+    <div class="tabs" role="tablist">
+      {grids.map((g, i) => (
+        <button type="button" role="tab" data-tab={g.key} aria-selected={i === 0 ? 'true' : 'false'}>{g.title}</button>
+      ))}
+    </div>
+    <button type="button" class="arrow" data-next aria-label="Mois suivant">›</button>
+  </div>
+
+  {grids.map((g, i) => (
+    <div class="month" data-panel={g.key} hidden={i !== 0}>
+      <div class="month-head">
+        <h3 class="display">{g.title}</h3>
+        <span class="tag" data-count>{g.count} tournois</span>
+      </div>
+
+      <div class="grid7">
+        {weekdays.map((w) => <div class="wd">{w}</div>)}
+        {g.cells.map((c) => c ? (
+          <div class={`cell ${c.events.length ? 'has' : ''} ${c.tag ? 'tagged' : ''}`} style={c.tag ? `--tag:${dayTagColor}` : undefined} data-day={`${g.key}-${String(c.day).padStart(2, '0')}`}>
+            <span class="num">{c.day}{c.tag && <em>{c.tag}</em>}</span>
+            <div class="evs" data-evs={JSON.stringify(c.events)} data-date={c.date} data-mode="grid" set:html={chipsHtml(c.events, c.matches, levels, pinkColor, 'grid')} />
+          </div>
+        ) : <div class="cell empty"></div>)}
+      </div>
+
+      <ol class="agenda">
+        {g.cells.filter((c) => c && c.events.length).map((c) => (
+          <li data-day={`${g.key}-${String(c!.day).padStart(2, '0')}`}>
+            <span class="date">{dayName(g.year, g.month, c!.day)}{c!.tag && <em>{c!.tag}</em>}</span>
+            <span class="evs" data-evs={JSON.stringify(c!.events)} data-date={c!.date} data-mode="agenda" set:html={chipsHtml(c!.events, c!.matches, levels, pinkColor, 'agenda')} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+
+  <div class="legend">
+    {Object.values(levels).map((l) => <span><i style={`background:${l.color}`}></i>{l.label}</span>)}
+    {hasPink && <span><i style={`background:${pinkColor}`}></i>Tableau dames ou mixte</span>}
+    {tags.map((t) => <span><i style={`background:${dayTagColor}`}></i>Soirée {t}</span>)}
+  </div>
+  <script type="application/json" data-cal-cfg set:html={JSON.stringify({ levels, pinkColor })} />
+  <p class="hint">Cliquez sur un tournoi pour vous inscrire sur Padel Kompet. Les tournois pas encore publiés renvoient vers la page du club. Liens mis à jour automatiquement.</p>
+</div>
+
+<style>
+  .cal { background: var(--navy); color: var(--white); border-radius: var(--radius-lg); padding: clamp(18px, 3vw, 32px); box-shadow: var(--shadow); }
+  .nav { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+  .tabs button, .arrow { border: 1px solid var(--line-on-navy); background: none; color: var(--white); border-radius: 999px; font: 700 0.85rem var(--font-body); cursor: pointer; }
+  .tabs button { padding: 8px 16px; text-transform: capitalize; }
+  .tabs button[aria-selected='true'] { background: var(--red); border-color: var(--red); }
+  .arrow { width: 40px; height: 40px; font-size: 1.4rem; line-height: 1; flex: none; }
+  .arrow:disabled { opacity: 0.3; cursor: default; }
+  .month-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .month-head h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0; color: var(--white); text-transform: capitalize; }
+  .month-head .tag { background: rgba(255, 255, 255, 0.12); color: var(--white); white-space: nowrap; }
+
+  .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .wd { text-align: center; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 0; background: var(--white); color: var(--navy); border-radius: 10px; }
+  .cell .evs { display: flex; flex-direction: column; gap: 5px; }
+  .cell { min-height: 108px; border: 1px solid var(--line-on-navy); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .cell.empty { border-color: transparent; }
+  .cell.has { background: rgba(255, 255, 255, 0.06); }
+  .cell.tagged { background: var(--tag); border-color: var(--tag); }
+  .cell.today { box-shadow: 0 0 0 3px var(--white); }
+  .num { font-family: var(--font-display); font-size: 1.25rem; line-height: 1; opacity: 0.9; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .num em, .date em { font-style: italic; font-family: var(--font-display); font-size: 0.85rem; background: var(--white); color: #7b3fe4; padding: 2px 6px; border-radius: 6px; }
+  .cal :global(.ev) { display: block; background: var(--c); color: var(--t); border-radius: 8px; padding: 4px 7px; font-size: 0.74rem; font-weight: 600; line-height: 1.25; }
+  .cal :global(a.ev) { text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .cal :global(a.ev:hover), .cal :global(a.ev:focus-visible) { transform: translateY(-1px); box-shadow: 0 0 0 2px var(--white), 0 6px 14px -6px rgba(0, 0, 0, 0.5); }
+  .cal :global(.ev b) { font-weight: 900; }
+  .cal :global(.ev small) { display: block; font-size: 0.66rem; font-weight: 700; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  .agenda { display: none; list-style: none; margin: 0; padding: 0; }
+  .agenda li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-on-navy); }
+  .agenda li.today .date { color: #ff8a8c; }
+  .agenda .date { font-weight: 800; text-transform: capitalize; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .agenda .evs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .agenda :global(.ev small) { display: inline; text-transform: none; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; font-size: 0.82rem; color: var(--muted-on-navy); }
+  .hint { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted-on-navy); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255, 255, 255, 0.4); }
+
+  @media (max-width: 860px) {
+    .grid7 { display: none; }
+    .agenda { display: block; }
+    .tabs button { padding: 7px 12px; font-size: 0.8rem; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cal]').forEach((cal) => {
+    const tabs = [...cal.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const keys = tabs.map((t) => t.dataset.tab!);
+    const prev = cal.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = cal.querySelector<HTMLButtonElement>('[data-next]')!;
+    const show = (key: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === key)));
+      cal.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== key; });
+      const i = keys.indexOf(key);
+      prev.disabled = i <= 0;
+      next.disabled = i >= keys.length - 1;
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab!)));
+    prev.addEventListener('click', () => { const i = keys.indexOf(tabs.find((t) => t.getAttribute('aria-selected') === 'true')!.dataset.tab!); if (i > 0) show(keys[i - 1]); });
+    next.addEventListener('click', () => { const i = keys.indexOf(tabs.find((t) => t.getAttribute('aria-selected') === 'true')!.dataset.tab!); if (i < keys.length - 1) show(keys[i + 1]); });
+
+    // Mois en cours en premier (sinon le prochain mois à venir, sinon le dernier).
+    const now = new Date();
+    const cur = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const start = keys.includes(cur) ? cur : (keys.find((k) => k > cur) ?? keys[keys.length - 1]);
+    show(start);
+    // Jour du jour mis en évidence.
+    const today = `${cur}-${String(now.getDate()).padStart(2, '0')}`;
+    cal.querySelectorAll(`[data-day="${today}"]`).forEach((el) => el.classList.add('today'));
+  });
+
+  // Liens toujours à jour : la liste Padel Kompet est relue (cache 1 h) et les jours sont recalculés.
+  import { matchDay, chipsHtml, countChips, type PK, type PosterEvent } from '../lib/tournois';
+  const cfg = document.querySelector('[data-cal-cfg]');
+  if (cfg) {
+    const { levels, pinkColor } = JSON.parse(cfg.textContent || '{}');
+    fetch('/api/tournois/')
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list: PK[]) => {
+        if (!Array.isArray(list) || !list.length) return;
+        document.querySelectorAll<HTMLElement>('[data-cal] [data-panel]').forEach((panel) => {
+          let count = 0;
+          panel.querySelectorAll<HTMLElement>('[data-evs]').forEach((el) => {
+            const events: PosterEvent[] = JSON.parse(el.dataset.evs || '[]');
+            const m = matchDay(el.dataset.date!, events, list);
+            el.innerHTML = chipsHtml(events, m, levels, pinkColor, el.dataset.mode as 'grid' | 'agenda');
+            if (el.dataset.mode === 'grid') count += countChips(m);
+          });
+          const c = panel.querySelector('[data-count]');
+          if (c && count) c.textContent = `${count} tournois`;
+        });
+      })
+      .catch(() => { /* on garde les liens de la dernière mise en ligne */ });
+  }
+</script>

@@ -1,0 +1,232 @@
+---
+/**
+ * Parcours de paiement de DÉMONSTRATION (tant que Stripe n'est pas configuré).
+ * Rien n'est envoyé : la carte est une carte de test pré-remplie et non modifiable,
+ * et le dernier bouton affiche « Paiement non validé ». Une fois la clé Stripe installée,
+ * le bouton « Payer » du panier mène directement à la vraie page de paiement Stripe.
+ */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { club, fullAddress } from '../../data/club';
+// Paiement en ligne coupé (club.proshop.paiementEnLigne) : la page renvoie vers le pro shop.
+if (!club.proshop.paiementEnLigne) return Astro.redirect('/proshop/');
+---
+<Base title="Paiement" description="Paiement de votre commande au pro shop de Padel Horizon." noindex>
+  <section class="section checkout" data-checkout>
+    <div class="wrap">
+      <p class="demo-banner"><Icon name="sparkle" /> Mode démonstration : aucun paiement n’est encaissé et aucune donnée n’est envoyée.</p>
+
+      <div class="empty" data-empty hidden>
+        <h1>Votre panier est vide</h1>
+        <a class="btn" href="/proshop/#raquettes">Voir le pro shop <Icon name="arrow" /></a>
+      </div>
+
+      <div class="layout" data-full>
+        <form class="main" data-form novalidate>
+          <a class="back" href="/proshop/?panier=ouvert"><Icon name="arrow" /> Retour au panier</a>
+          <h1>Paiement</h1>
+
+          <div class="step">
+            <h2 class="step-title"><span>1</span> Vos coordonnées</h2>
+            <label>E-mail <input type="email" name="email" autocomplete="email" required placeholder="vous@exemple.fr" /></label>
+            <div class="two">
+              <label>Nom complet <input type="text" name="name" autocomplete="name" required placeholder="Prénom Nom" /></label>
+              <label>Téléphone <input type="tel" name="phone" autocomplete="tel" required placeholder="06 12 34 56 78" /></label>
+            </div>
+            <p class="hint"><Icon name="pin" /> Retrait au pro shop du club, {fullAddress}.</p>
+          </div>
+
+          <div class="step">
+            <h2 class="step-title"><span>2</span> Paiement</h2>
+            <div class="wallets">
+              <button type="button" class="wallet apple" data-wallet="Apple Pay" aria-label="Payer avec Apple Pay">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2-.1 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
+                Pay
+              </button>
+              <button type="button" class="wallet google" data-wallet="Google Pay" aria-label="Payer avec Google Pay">
+                <b><i class="g1">G</i></b> Pay
+              </button>
+            </div>
+            <p class="or"><span>ou par carte bancaire</span></p>
+
+            <div class="card-box">
+              <label>Numéro de carte
+                <span class="field"><input type="text" value="4242 4242 4242 4242" readonly aria-readonly="true" /><span class="brands"><i>VISA</i><i>MC</i><i>CB</i></span></span>
+              </label>
+              <div class="two">
+                <label>Expiration <input type="text" value="12 / 34" readonly aria-readonly="true" /></label>
+                <label>Cryptogramme <input type="text" value="123" readonly aria-readonly="true" /></label>
+              </div>
+              <p class="test-card"><Icon name="lock" /> Démonstration : carte de test pré-remplie. Ne saisissez jamais votre vraie carte ici.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn pay" data-pay><Icon name="lock" /> <span data-pay-label>Payer</span></button>
+          <p class="secure">Paiement sécurisé par Stripe · Carte bancaire, Apple Pay, Google Pay</p>
+        </form>
+
+        <aside class="summary">
+          <h2>Récapitulatif</h2>
+          <ul data-lines></ul>
+          <p class="row"><span>Sous-total</span><span data-subtotal></span></p>
+          <p class="row"><span>Retrait au club</span><span>Gratuit</span></p>
+          <p class="row total"><span>Total</span><b data-total></b></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="overlay" data-overlay hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="processing" data-processing>
+        <span class="spinner" aria-hidden="true"></span>
+        <p data-processing-text>Paiement en cours…</p>
+      </div>
+      <div class="result" data-result hidden>
+        <span class="warn" aria-hidden="true">!</span>
+        <h2 id="result-title">Paiement non validé</h2>
+        <p>Le paiement en ligne n’est pas encore activé sur le site : <b>aucun montant n’a été débité</b> et aucune donnée n’a été envoyée.</p>
+        <p>Vous pouvez envoyer votre commande au club et la régler sur place en venant la chercher.</p>
+        <div class="actions">
+          <a class="btn" data-mail href="#"><Icon name="mail" /> Envoyer ma commande par e-mail</a>
+          <a class="btn btn--ghost back-btn" href="/proshop/?panier=ouvert">Retour au panier</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script define:vars={{ email: club.email }}>
+  window.__phCheckout = { email };
+</script>
+
+<script>
+  import { getCart, cartTotal, euro } from '../../scripts/cart';
+
+  const root = document.querySelector<HTMLElement>('[data-checkout]')!;
+  const cart = getCart();
+  const total = cartTotal(cart);
+  const { email } = (window as unknown as { __phCheckout: { email: string } }).__phCheckout;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  if (!cart.length) {
+    root.querySelector<HTMLElement>('[data-empty]')!.hidden = false;
+    root.querySelector<HTMLElement>('[data-full]')!.hidden = true;
+  } else {
+    root.querySelector('[data-lines]')!.innerHTML = cart.map((l) => `
+      <li>${l.img ? `<img src="${esc(l.img)}" alt="" width="56" height="56" />` : '<span class="ph"></span>'}
+        <span class="info"><b>${esc(l.brand)} ${esc(l.name)}</b>${l.size ? `<small>Pointure ${esc(l.size)}</small>` : ''}<small>Quantité : ${l.qty}</small></span>
+        <span class="amount">${euro(l.price * l.qty)}</span></li>`).join('');
+    root.querySelector('[data-subtotal]')!.textContent = euro(total);
+    root.querySelector('[data-total]')!.textContent = euro(total);
+    root.querySelector('[data-pay-label]')!.textContent = `Payer ${euro(total)}`;
+  }
+
+  const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+  const overlay = document.querySelector<HTMLElement>('[data-overlay]')!;
+  const processing = overlay.querySelector<HTMLElement>('[data-processing]')!;
+  const result = overlay.querySelector<HTMLElement>('[data-result]')!;
+
+  const mailto = () => {
+    const f = new FormData(form);
+    const lines = cart.map((l) => `- ${l.qty} × ${l.brand} ${l.name}${l.size ? ` (pointure ${l.size})` : ''} : ${euro(l.price * l.qty)}`);
+    const body = `Bonjour,\n\nJe souhaite réserver ces articles du pro shop et les régler au club :\n\n${lines.join('\n')}\n\nTotal : ${euro(total)}\n\nNom : ${f.get('name') || ''}\nTéléphone : ${f.get('phone') || ''}\nE-mail : ${f.get('email') || ''}\n\nMerci !`;
+    return `mailto:${email}?subject=${encodeURIComponent('Commande pro shop')}&body=${encodeURIComponent(body)}`;
+  };
+
+  // Simulation : traitement, puis refus « paiement non activé ».
+  const simulate = (how: string) => {
+    overlay.hidden = false;
+    processing.hidden = false;
+    result.hidden = true;
+    overlay.querySelector('[data-processing-text]')!.textContent = how === 'carte' ? 'Paiement en cours…' : `Connexion à ${how}…`;
+    overlay.querySelector<HTMLAnchorElement>('[data-mail]')!.href = mailto();
+    setTimeout(() => {
+      processing.hidden = true;
+      result.hidden = false;
+      overlay.querySelector<HTMLElement>('.actions .btn')!.focus();
+    }, 1600);
+  };
+
+  const valid = () => {
+    const ok = form.checkValidity();
+    form.classList.toggle('checked', true);
+    if (!ok) form.querySelector<HTMLInputElement>(':invalid')?.focus();
+    return ok;
+  };
+  form.addEventListener('submit', (e) => { e.preventDefault(); if (valid()) simulate('carte'); });
+  root.querySelectorAll<HTMLButtonElement>('[data-wallet]').forEach((b) =>
+    b.addEventListener('click', () => { if (valid()) simulate(b.dataset.wallet!); }));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay && !result.hidden) overlay.hidden = true; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !result.hidden) overlay.hidden = true; });
+</script>
+
+<style>
+  .checkout { padding-top: clamp(28px, 4vw, 48px); }
+  .demo-banner { display: flex; gap: 8px; align-items: center; margin: 0 0 22px; padding: 10px 14px; border-radius: 12px; background: #fff3d6; color: #8a5a00; font-weight: 700; font-size: 0.88rem; }
+  .demo-banner :global(svg) { width: 18px; height: 18px; flex: none; }
+  .empty { text-align: center; padding: 40px 0; }
+  .empty[hidden], .layout[hidden] { display: none; }
+  .layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } .summary { position: sticky; top: calc(var(--header-h) + 24px); } }
+  @media (max-width: 959px) { .summary { order: -1; } }
+
+  .back { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+  .back :global(svg) { width: 16px; height: 16px; transform: rotate(180deg); }
+  .main h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 8px 0 18px; }
+  .step { border: 0; margin: 0 0 22px; padding: 20px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow); display: grid; gap: 14px; }
+  .step-title { margin: 0 0 4px; font: 800 1.05rem/1.2 var(--font-body); color: var(--navy); display: flex; gap: 10px; align-items: center; }
+  .step-title span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 0.85rem; }
+  label { display: grid; gap: 6px; font-weight: 700; color: var(--navy); font-size: 0.88rem; }
+  input { height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--line); font: 500 1rem var(--font-body); color: var(--text); background: var(--white); width: 100%; }
+  input:focus { outline: none; border-color: var(--navy); }
+  input[readonly] { background: var(--bg-soft); color: var(--muted); }
+  .checked input:invalid { border-color: var(--red); }
+  .two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .hint { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--muted); font-size: 0.88rem; }
+  .hint :global(svg) { width: 16px; height: 16px; color: var(--red); flex: none; }
+
+  .wallets { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+  .wallet { height: 48px; border-radius: 10px; border: 0; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; justify-content: center; font: 600 1.15rem/1 -apple-system, 'Segoe UI', var(--font-body); }
+  .wallet svg { width: 20px; height: 20px; margin-top: -3px; }
+  .apple { background: #000; color: #fff; }
+  .google { background: #fff; color: #3c4043; box-shadow: inset 0 0 0 1px #dadce0; }
+  .google b { font: 700 1.2rem/1 Arial, sans-serif; }
+  .g1 { font-style: normal; background: conic-gradient(from -45deg, #ea4335 0 25%, #4285f4 0 50%, #34a853 0 75%, #fbbc05 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .or { position: relative; text-align: center; margin: 4px 0; color: var(--muted); font-size: 0.82rem; }
+  .or::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+  .or span { position: relative; padding: 0 10px; background: var(--white); }
+  .card-box { display: grid; gap: 14px; }
+  .field { position: relative; }
+  .brands { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
+  .brands i { font: 800 0.6rem/1 var(--font-body); font-style: normal; padding: 4px 5px; border-radius: 4px; background: var(--white); color: var(--navy); box-shadow: inset 0 0 0 1px var(--line); }
+  .test-card { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .test-card :global(svg) { width: 14px; height: 14px; flex: none; }
+  .pay { width: 100%; min-height: 56px; font-size: 1.05rem; }
+  .secure { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: 0.8rem; }
+
+  .summary { padding: 22px; border-radius: var(--radius-lg); background: var(--bg-soft); }
+  .summary h2 { font-size: 1.4rem; margin: 0 0 12px; color: var(--navy); }
+  .summary ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 12px; }
+  .summary :global(li) { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; }
+  .summary :global(img), .summary :global(.ph) { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; background: var(--white); }
+  .summary :global(.info) { display: grid; gap: 2px; font-size: 0.88rem; color: var(--navy); }
+  .summary :global(.info small) { color: var(--muted); }
+  .summary :global(.amount) { font-weight: 800; color: var(--navy); }
+  .row { display: flex; justify-content: space-between; margin: 6px 0; color: var(--muted); font-size: 0.92rem; }
+  .row.total { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--navy); font-weight: 800; font-size: 1.05rem; }
+  .row.total b { font-size: 1.4rem; }
+
+  .overlay { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background: rgba(1, 20, 36, 0.55); }
+  .overlay[hidden], .processing[hidden], .result[hidden] { display: none; }
+  .modal { width: min(440px, 100%); padding: 28px 24px; border-radius: var(--radius-lg); background: var(--white); text-align: center; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5); }
+  .spinner { display: inline-block; width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--red); animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .processing p { margin: 14px 0 0; font-weight: 700; color: var(--navy); }
+  .warn { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fdecec; color: var(--red); font: 800 1.8rem/1 var(--font-body); }
+  .result h2 { margin: 12px 0 8px; color: var(--navy); font-size: 1.6rem; }
+  .result p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+  .actions { display: grid; gap: 10px; margin-top: 16px; }
+  .actions :global(svg) { width: 18px; height: 18px; }
+  .back-btn { color: var(--navy); }
+</style>

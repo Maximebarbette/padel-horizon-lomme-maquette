@@ -1,0 +1,33 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { copyFile, mkdir } from 'node:fs/promises';
+import { LOMME_PAGES } from './src/data/lomme.mjs';
+
+/**
+ * Version OVH : le site est entièrement fabriqué à l'avance (pages statiques), puis déposé dans l'hébergement
+ * OVH à côté du WordPress. Les 4 fonctions serveur sont en PHP (public/api/), et lisent les mêmes données
+ * que le site : on recopie donc l'inventaire et le classeur des raquettes d'essai à côté d'elles.
+ */
+const donneesPhp = {
+  name: 'donnees-php',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const cible = new URL('api/_lib/data/', dir);
+      await mkdir(cible, { recursive: true });
+      for (const f of ['proshop.json', 'raquettes-test.json']) await copyFile(new URL(`./src/data/${f}`, import.meta.url), new URL(f, cible));
+    },
+  },
+};
+
+export default defineConfig({
+  site: 'https://padel-horizon.com',
+  trailingSlash: 'always',
+  output: 'static',
+  // Anciennes adresses : redirections dans ovh/htaccess-bloc.txt (lu par l'hébergement OVH).
+  integrations: [donneesPhp, sitemap({
+    // Les pages de Lomme (restées sur WordPress) sont dans le plan du site déclaré à Google.
+    customPages: LOMME_PAGES.map((p) => `https://padel-horizon.com${p}`),
+    filter: (page) => !/\/404\/?$/.test(page) && !page.includes('/panier/') && !page.includes('/publier/') })],
+  build: { inlineStylesheets: 'auto' },
+});

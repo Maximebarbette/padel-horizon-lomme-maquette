@@ -1,0 +1,58 @@
+---
+/** Rappel court du partenariat PISTA (page Padel). Le détail est sur /actualites/#pista. */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import badgeApple from '../assets/brand/badge-app-store.svg';
+import badgeGoogle from '../assets/brand/badge-google-play.png';
+import poster from '../assets/photos/pista-video.jpg';
+
+const pista = {
+  appStore: 'https://apps.apple.com/fr/app/pista-joue-plus-au-padel/id6754045866',
+  playStore: 'https://play.google.com/store/apps/details?id=com.pistapadel.app',
+};
+---
+<section class="section">
+  <div class="wrap">
+    <div class="box reveal">
+      <a class="thumb" href="/actualites/#pista" aria-label="Voir la vidéo Padel Horizon × PISTA">
+        <Image src={poster} alt="" width={240} />
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <div class="body">
+        <span class="kicker">Nouveau partenariat</span>
+        <h2>Trouve une partie à ton niveau avec <span>PISTA</span></h2>
+        <p>Les 12 pistes du club dans une seule appli : choisis ta partie, clique sur « Libre », rendez-vous sur la piste. Saisis tes scores et ton niveau évolue automatiquement.</p>
+        <div class="actions">
+          <a class="more" href="/actualites/#pista">Voir la vidéo et les 3 étapes <Icon name="arrow" /></a>
+          <div class="badges">
+            <a href={pista.appStore} target="_blank" rel="noopener"><Image src={badgeApple} alt="PISTA dans l'App Store" height={40} /></a>
+            <a href={pista.playStore} target="_blank" rel="noopener"><Image src={badgeGoogle} alt="PISTA sur Google Play" height={40} /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .box {
+    display: grid; gap: 18px clamp(20px, 3vw, 36px); align-items: center; grid-template-columns: 110px minmax(0, 1fr);
+    padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-lg); color: var(--white); box-shadow: var(--shadow);
+    background: radial-gradient(120% 140% at 100% 0%, #0a4a80 0%, var(--navy) 50%, var(--navy-deep) 100%);
+  }
+  @media (min-width: 700px) { .box { grid-template-columns: 150px minmax(0, 1fr); } }
+  .thumb { position: relative; display: block; align-self: start; border-radius: 14px; overflow: hidden; aspect-ratio: 9 / 16; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; background: rgba(201, 12, 15, 0.92); }
+  .play::after { content: ''; position: absolute; left: 18px; top: 14px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .kicker { display: inline-block; padding: 5px 11px; border-radius: 999px; background: var(--red); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  h2 { margin: 10px 0 8px; color: var(--white); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.1; }
+  h2 span { color: #ff6b6e; }
+  p { margin: 0 0 14px; color: rgba(255, 255, 255, 0.85); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .more { display: inline-flex; gap: 6px; align-items: center; color: var(--white); font-weight: 800; }
+  .more :global(svg) { width: 16px; height: 16px; }
+  .badges { display: flex; gap: 10px; }
+  .badges :global(img) { height: 40px; width: auto; display: block; }
+  @media (max-width: 699px) { .box { grid-template-columns: minmax(0, 1fr); } .thumb { width: 110px; } }
+</style>

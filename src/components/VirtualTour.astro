@@ -1,0 +1,349 @@
+---
+/**
+ * Visite virtuelle guidée (étapes : src/data/visite.ts).
+ *
+ * - Étape sans photo 360° (`pano` vide) : photo du club affichée telle quelle, avec ses repères
+ *   (flèche « suivant », points d'info) placés en % de la photo. Aucun WebGL, fonctionne partout.
+ * - Étape avec photo 360° : visionneuse Pannellum, chargée seulement à ce moment-là.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { stops } from '../data/visite';
+
+const panoStops = stops.filter((s) => s.pano);
+const config = {
+  order: stops.map((s) => s.id),
+  steps: Object.fromEntries(stops.map((s) => [s.id, s.step])),
+  titles: Object.fromEntries(stops.map((s) => [s.id, s.title])),
+  scenes: Object.fromEntries(panoStops.map((s, i) => {
+    const next = stops[stops.indexOf(s) + 1];
+    return [s.id, {
+      type: 'equirectangular', panorama: s.pano, hfov: 100, minHfov: 40, maxHfov: 120,
+      yaw: s.start?.yaw ?? 0, pitch: s.start?.pitch ?? 0,
+      hotSpots: [
+        ...(next && s.next ? [{ kind: 'go', to: next.id, yaw: s.next.yaw ?? 0, pitch: s.next.pitch ?? 0, label: `Aller à : ${next.step}` }] : []),
+        ...s.infos.map((x) => ({ kind: 'info', yaw: x.yaw ?? 0, pitch: x.pitch ?? 0, label: x.text })),
+      ],
+    }];
+  })),
+};
+const poster = stops[1].photo;
+// Infobulle alignée vers l'intérieur de la photo quand le repère est près d'un bord.
+const side = (x: number) => (x > 66 ? 'to-left' : x < 34 ? 'to-right' : '');
+---
+<div class="tour" data-tour tabindex="-1">
+  <div class="stage" data-stage>
+    {stops.map((s, i) => !s.pano && (
+      <div class="flat" data-flat={s.id} data-w={s.photo.width} data-h={s.photo.height}>
+        <Image src={s.photo} alt="" widths={[480]} sizes="480px" class="blur" loading="lazy" />
+        <div class="frame" data-frame>
+          <Image src={s.photo} alt={s.title} widths={[640, 1024, 1600]} sizes="(min-width: 1240px) 1200px, 100vw" class="shot" loading="lazy" />
+          {s.next && stops[i + 1] && (
+            <button type="button" class="hs hs-go" style={`left:${s.next.x}%;top:${s.next.y}%`} data-go={stops[i + 1].id} aria-label={`Étape suivante : ${stops[i + 1].step}`}>
+              <span class="hs-dot"><Icon name="arrow" /></span>
+            </button>
+          )}
+          {s.infos.map((x) => (
+            <button type="button" class={`hs hs-info ${side(x.x)}`} style={`left:${x.x}%;top:${x.y}%`} aria-label={x.text}>
+              <span class="hs-dot">i</span>
+              <span class="hs-label">{x.text}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+    <div class="pano" data-pano hidden></div>
+
+    <div class="poster" data-poster>
+      <Image src={poster} alt="" widths={[640, 1024, 1600]} sizes="(min-width: 1240px) 1200px, 100vw" class="poster-img" loading="eager" />
+      <div class="poster-inner">
+        <span class="badge"><Icon name="sparkle" /> Visite 3D</span>
+        <h2>Faites le tour du club</h2>
+        <p>{stops.length} étapes, dans l’ordre de votre arrivée : de la devanture aux terrains, en passant par le bar, Rest’Horizon et le pro shop.</p>
+        <button type="button" class="btn" data-start>Démarrer la visite <Icon name="arrow" /></button>
+      </div>
+    </div>
+
+    <div class="ui" hidden data-ui>
+      <div class="top">
+        <span class="counter" data-counter>1 / {stops.length}</span>
+        <button type="button" class="round" data-fs aria-label="Plein écran" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+        </button>
+      </div>
+      <button type="button" class="chev prev" data-step="-1" aria-label="Étape précédente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="chev next" data-step="1" aria-label="Étape suivante">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button type="button" class="caption" data-desc-open aria-expanded="false">
+        <span class="cap-i">i</span><span data-caption>{stops[0].title}</span>
+      </button>
+      {stops.map((s) => (
+        <article class="desc" data-desc={s.id} hidden>
+          <button type="button" class="close" data-desc-close aria-label="Fermer la description">×</button>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <div class="links">
+            {s.links.map((l) => (
+              <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label} <Icon name={l.external ? 'external' : 'arrow'} /></a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="debug" hidden data-debug></div>
+  </div>
+</div>
+
+<ol class="steps" aria-label="Étapes de la visite">
+  {stops.map((s, i) => (
+    <li><button type="button" data-go={s.id} aria-current={i === 0 ? 'step' : undefined}><b>{i + 1}</b> {s.step}</button></li>
+  ))}
+</ol>
+
+<script type="application/json" data-tour-config set:html={JSON.stringify(config)} />
+
+<script>
+  type Hotspot = { kind: 'go' | 'info'; to?: string; yaw: number; pitch: number; label: string };
+  type Config = { order: string[]; steps: Record<string, string>; titles: Record<string, string>; scenes: Record<string, { hotSpots: Hotspot[] } & Record<string, unknown>> };
+  type Viewer = {
+    on: (ev: string, fn: (arg: string) => void) => void;
+    loadScene: (id: string) => void;
+    getScene: () => string;
+    mouseEventToCoords: (e: MouseEvent) => [number, number];
+    getContainer: () => HTMLElement;
+  };
+  declare global { interface Window { pannellum: { viewer: (el: HTMLElement, cfg: unknown) => Viewer } } }
+
+  const root = document.querySelector<HTMLElement>('[data-tour]');
+  const cfgEl = document.querySelector('[data-tour-config]');
+  if (root && cfgEl) {
+    const cfg: Config = JSON.parse(cfgEl.textContent || '{}');
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const stage = $('[data-stage]');
+    const flats = [...root.querySelectorAll<HTMLElement>('[data-flat]')];
+    const steps = [...document.querySelectorAll<HTMLButtonElement>('.steps [data-go]')];
+    const debug = new URLSearchParams(location.search).has('reperes');
+    const debugBox = $('[data-debug]');
+    let current = '';
+    let viewer: Viewer | null = null;
+
+    // Photo entière visible (« contain ») : le cadre prend la taille de la photo, les repères suivent.
+    const fit = () => flats.forEach((f) => {
+      const frame = f.querySelector<HTMLElement>('[data-frame]')!;
+      const w = Number(f.dataset.w), h = Number(f.dataset.h);
+      const scale = Math.min(stage.clientWidth / w, stage.clientHeight / h);
+      frame.style.width = `${Math.round(w * scale)}px`;
+      frame.style.height = `${Math.round(h * scale)}px`;
+    });
+    new ResizeObserver(fit).observe(stage);
+
+    // Visionneuse 360° : chargée seulement pour la première étape qui a une photo 360°.
+    const pannellum = async (id: string) => {
+      if (viewer) { if (viewer.getScene() !== id) viewer.loadScene(id); return; }
+      await Promise.all([import('pannellum/build/pannellum.js'), import('pannellum/build/pannellum.css')]);
+      const tooltip = (div: HTMLElement, h: Hotspot) => {
+        const dot = document.createElement('span');
+        dot.className = 'hs-dot';
+        dot.textContent = h.kind === 'go' ? '→' : 'i';
+        const tip = document.createElement('span');
+        tip.className = 'hs-label';
+        tip.textContent = h.label;
+        div.append(dot);
+        if (h.kind === 'info') div.append(tip);
+        div.setAttribute('aria-label', h.label);
+      };
+      const scenes = Object.fromEntries(Object.entries(cfg.scenes).map(([k, s]) => [k, {
+        ...s,
+        hotSpots: s.hotSpots.map((h) => ({
+          type: 'info', yaw: h.yaw, pitch: h.pitch, cssClass: `hs hs-${h.kind}`,
+          createTooltipFunc: tooltip, createTooltipArgs: h,
+          ...(h.kind === 'go' ? { clickHandlerFunc: () => go(h.to!) } : {}),
+        })),
+      }]));
+      viewer = window.pannellum.viewer($('[data-pano]'), {
+        default: { firstScene: id, sceneFadeDuration: 600, autoLoad: true, showFullscreenCtrl: false, mouseZoom: false, compass: false, strings: { loadingLabel: 'Chargement…' } },
+        scenes,
+      });
+      if (debug) viewer.getContainer().addEventListener('mouseup', (e) => {
+        const [pitch, yaw] = viewer!.mouseEventToCoords(e);
+        debugBox.textContent = `${viewer!.getScene()} · yaw: ${yaw.toFixed(1)}, pitch: ${pitch.toFixed(1)}`;
+      });
+    };
+
+    let descOpen = false;
+    const setDesc = (open: boolean) => {
+      descOpen = open;
+      root.querySelectorAll<HTMLElement>('[data-desc]').forEach((d) => (d.hidden = !open || d.dataset.desc !== current));
+      $('[data-desc-open]').hidden = open;
+      $('[data-desc-open]').setAttribute('aria-expanded', String(open));
+    };
+
+    const show = (id: string) => {
+      if (!id || id === current) return;
+      current = id;
+      const i = cfg.order.indexOf(id);
+      const isPano = id in cfg.scenes;
+      flats.forEach((f) => f.classList.toggle('is-on', f.dataset.flat === id));
+      $('[data-pano]').hidden = !isPano;
+      if (isPano) pannellum(id);
+      $('[data-caption]').textContent = cfg.titles[id];
+      setDesc(descOpen);
+      $('[data-counter]').textContent = `${i + 1} / ${cfg.order.length}`;
+      $('.chev.prev').hidden = i === 0;
+      $('.chev.next').hidden = i === cfg.order.length - 1;
+      steps.forEach((b) => (b.dataset.go === id ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+      if (debug) debugBox.textContent = isPano ? 'Repères 360° : cliquez dans la photo' : 'Repères : cliquez dans la photo';
+    };
+
+    const start = (id = cfg.order[0]) => {
+      if (!stage.classList.contains('on')) {
+        stage.classList.add('on');
+        $('[data-poster]').hidden = true;
+        $('[data-ui]').hidden = false;
+        if (document.fullscreenEnabled) $('[data-fs]').hidden = false;
+        debugBox.hidden = !debug;
+        fit();
+      }
+      show(id);
+    };
+    const go = (id: string) => start(id);
+    const step = (d: number) => {
+      const i = cfg.order.indexOf(current) + d;
+      if (i >= 0 && i < cfg.order.length) go(cfg.order[i]);
+    };
+
+    $('[data-start]').addEventListener('click', () => start());
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
+    $('[data-desc-open]').addEventListener('click', () => setDesc(true));
+    root.querySelectorAll<HTMLButtonElement>('[data-desc-close]').forEach((b) => b.addEventListener('click', () => setDesc(false)));
+    root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go || '')));
+    steps.forEach((b) => b.addEventListener('click', () => {
+      go(b.dataset.go || '');
+      root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }));
+    // Infobulles : un appui les affiche (mobile), un autre les masque.
+    root.querySelectorAll<HTMLButtonElement>('.flat .hs-info').forEach((b) => b.addEventListener('click', () => {
+      const open = b.classList.toggle('open');
+      root.querySelectorAll('.flat .hs-info.open').forEach((o) => o !== b && o.classList.remove('open'));
+      if (open) b.focus();
+    }));
+    // Clavier (flèches) et balayage (mobile) pour passer d'une étape à l'autre.
+    root.addEventListener('keydown', (e) => {
+      if (!current || e.target instanceof HTMLInputElement) return;
+      if (e.key === 'ArrowRight' && !(current in cfg.scenes)) step(1);
+      if (e.key === 'ArrowLeft' && !(current in cfg.scenes)) step(-1);
+      if (e.key === 'Escape') setDesc(false);
+    });
+    let x0 = 0, y0 = 0;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (!current || current in cfg.scenes) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    // Mode « repères » (?reperes) : clic dans la photo → position en % à recopier dans src/data/visite.ts.
+    if (debug) flats.forEach((f) => f.querySelector<HTMLElement>('[data-frame]')!.addEventListener('click', (e) => {
+      const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      debugBox.textContent = `${f.dataset.flat} · x: ${Math.round(((e.clientX - r.left) / r.width) * 100)}, y: ${Math.round(((e.clientY - r.top) / r.height) * 100)}`;
+    }));
+    $('[data-fs]').addEventListener('click', () => {
+      document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+    });
+  }
+</script>
+
+<style>
+  .tour { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-deep); box-shadow: var(--shadow); outline: none; }
+  .stage { position: relative; height: min(72vh, 660px); min-height: 420px; overflow: hidden; touch-action: pan-y; background: var(--navy-deep); }
+
+  /* Étapes en photo */
+  .flat { position: absolute; inset: 0; display: none; place-items: center; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s; }
+  .stage.on .flat { display: grid; }
+  .flat.is-on { opacity: 1; visibility: visible; }
+  .flat :global(.blur) { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(0.55) saturate(1.2); }
+  .frame { position: relative; }
+  .frame :global(.shot) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .flat.is-on .frame { animation: drift 16s ease-out both; }
+  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.045); } }
+  .pano { position: absolute; inset: 0; }
+  .pano[hidden] { display: none; }
+
+  .poster { position: absolute; inset: 0; z-index: 5; isolation: isolate; display: grid; align-items: end; color: var(--white); }
+  .poster[hidden] { display: none; }
+  .poster :global(.poster-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .poster::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(1, 37, 64, 0.15) 0%, rgba(1, 37, 64, 0.88) 78%); }
+  .poster-inner { padding: clamp(22px, 5vw, 56px); max-width: 640px; }
+  .poster h2 { color: var(--white); margin: 14px 0 8px; }
+  .poster p { margin: 0 0 22px; color: rgba(255, 255, 255, 0.9); font-size: 1.08rem; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--red); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .badge :global(svg) { width: 16px; height: 16px; }
+
+  .ui[hidden] { display: none; }
+  .top { position: absolute; top: 14px; right: 14px; z-index: 4; display: flex; gap: 8px; align-items: center; }
+  .counter { padding: 8px 14px; border-radius: 999px; background: rgba(1, 37, 64, 0.72); color: var(--white); font-weight: 800; font-size: 0.85rem; }
+  .round { width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: rgba(1, 37, 64, 0.72); color: var(--white); }
+  .round[hidden], .chev[hidden], .caption[hidden], .desc[hidden] { display: none; }
+  .round svg, .chev svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .debug { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 6; padding: 8px 14px; border-radius: 8px; background: #111; color: #9ef0a8; font: 600 0.85rem/1.2 ui-monospace, monospace; }
+  .debug[hidden] { display: none; }
+
+  /* Flèches discrètes sur les bords */
+  .chev { position: absolute; top: 50%; z-index: 4; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: rgba(1, 37, 64, 0.5); color: var(--white); backdrop-filter: blur(4px); transition: background-color 0.2s; }
+  .chev:hover { background: rgba(1, 37, 64, 0.85); }
+  .chev.prev { left: 12px; }
+  .chev.next { right: 12px; }
+
+  /* Légende : cliquer pour lire la description */
+  .caption { position: absolute; left: 14px; bottom: 14px; z-index: 4; max-width: calc(100% - 28px); display: inline-flex; gap: 10px; align-items: center; padding: 6px 16px 6px 6px; border: 0; border-radius: 999px; cursor: pointer; background: rgba(1, 37, 64, 0.78); color: var(--white); font: 800 0.92rem/1.2 var(--font-body); text-align: left; backdrop-filter: blur(4px); }
+  .caption:hover { background: rgba(1, 37, 64, 0.92); }
+  .cap-i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--white); color: var(--navy); font: italic 700 0.95rem/1 Georgia, serif; }
+  .desc { position: absolute; left: 14px; bottom: 14px; z-index: 5; width: min(420px, calc(100% - 28px)); max-height: calc(100% - 28px); overflow: auto; background: rgba(255, 255, 255, 0.97); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); }
+  .desc h3 { margin: 0 32px 6px 0; color: var(--navy); font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+  .desc p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+  .close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer; background: var(--bg-soft); color: var(--navy); font: 700 1.3rem/1 var(--font-body); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .links a { display: inline-flex; gap: 6px; align-items: center; color: var(--red); font-weight: 800; font-size: 0.9rem; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .links :global(svg) { width: 15px; height: 15px; }
+
+  .steps { list-style: none; margin: 16px 0 0; padding: 0 0 4px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .steps button { white-space: nowrap; border: 0; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--bg-soft); color: var(--navy); font: 700 0.88rem/1 var(--font-body); }
+  .steps b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--white); font-size: 0.78rem; }
+  .steps button[aria-current] { background: var(--navy); color: var(--white); }
+  .steps button[aria-current] b { background: var(--red); color: var(--white); }
+
+  /* Repères (photo et 360°) */
+  .tour :global(.hs) { position: absolute; z-index: 2; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tour :global(.hs-dot) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--white); font: 800 1.2rem/1 var(--font-body); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35); }
+  .tour :global(.hs-dot svg) { width: 22px; height: 22px; }
+  .tour :global(.hs-go .hs-dot) { background: var(--red); animation: hs-pulse 2s ease-out infinite; }
+  .tour :global(.hs-info .hs-dot) { background: var(--navy); font-family: Georgia, serif; font-style: italic; width: 34px; height: 34px; margin: 5px; font-size: 1.05rem; }
+  .tour :global(.hs-label) { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); width: max-content; max-width: 240px; padding: 8px 12px; border-radius: 10px; background: rgba(1, 37, 64, 0.94); color: var(--white); font: 600 0.82rem/1.35 var(--font-body); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .tour :global(.hs.to-left .hs-label) { left: auto; right: -6px; transform: none; text-align: right; }
+  .tour :global(.hs.to-right .hs-label) { left: -6px; transform: none; text-align: left; }
+  .tour :global(.hs:hover .hs-label), .tour :global(.hs:focus-visible .hs-label), .tour :global(.hs.open .hs-label) { opacity: 1; }
+  @keyframes hs-pulse { 0% { box-shadow: 0 0 0 0 rgba(201, 12, 15, 0.55), 0 8px 20px rgba(0, 0, 0, 0.35); } 80%, 100% { box-shadow: 0 0 0 16px rgba(201, 12, 15, 0), 0 8px 20px rgba(0, 0, 0, 0.35); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tour :global(.hs-go .hs-dot), .flat.is-on .frame { animation: none; }
+    .flat { transition: none; }
+  }
+
+  .tour:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
+  .tour:fullscreen .stage { flex: 1; height: auto; }
+
+  @media (max-width: 760px) {
+    .stage { height: auto; aspect-ratio: 1; min-height: 0; }
+    .tour :global(.hs-label) { max-width: 170px; }
+    .chev { width: 36px; height: 36px; margin-top: -18px; }
+    .chev.prev { left: 8px; }
+    .chev.next { right: 8px; }
+    .caption { left: 10px; bottom: 10px; font-size: 0.85rem; }
+    .desc { left: 10px; bottom: 10px; width: calc(100% - 20px); max-height: calc(100% - 20px); padding: 14px 16px; }
+    .desc h3 { font-size: 1.25rem; }
+    .desc p { font-size: 0.9rem; }
+    .poster p { font-size: 0.98rem; margin-bottom: 16px; }
+  }
+</style>

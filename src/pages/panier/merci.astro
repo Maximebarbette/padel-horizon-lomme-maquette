@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { club, fullAddress } from '../../data/club';
+// Paiement en ligne coupé (club.proshop.paiementEnLigne) : la page renvoie vers le pro shop.
+if (!club.proshop.paiementEnLigne) return Astro.redirect('/proshop/');
+---
+<Base title="Commande confirmée" description="Merci pour votre commande au pro shop de Padel Horizon." noindex>
+  <section class="section thanks">
+    <div class="wrap">
+      <span class="ok"><Icon name="check" /></span>
+      <h1>Merci pour votre commande !</h1>
+      <p class="lead muted">Votre paiement est confirmé. Vous allez recevoir un reçu par e-mail.</p>
+      <div class="card card--outline box">
+        <h2 class="h3">Retrait au pro shop</h2>
+        <p><Icon name="pin" /> {fullAddress}</p>
+        <p><Icon name="clock" /> {club.hours.summary}</p>
+        <p>Présentez votre reçu à l’accueil. Une question ? <a href={`tel:${club.phoneIntl}`}>{club.phone}</a></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="/proshop/">Retour au pro shop <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" style="color:var(--navy)" href="/nous-trouver/">Nous trouver</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { clearCart } from '../../scripts/cart';
+  // Retour de Stripe après paiement : on vide le panier.
+  if (new URLSearchParams(location.search).has('session_id')) clearCart();
+</script>
+
+<style>
+  .thanks { text-align: center; }
+  .ok { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #e3f4e8; color: #1d7a3b; margin-bottom: 12px; }
+  .ok :global(svg) { width: 36px; height: 36px; }
+  .thanks .lead { margin-inline: auto; }
+  .box { max-width: 520px; margin: 24px auto; text-align: left; }
+  .box p { display: flex; gap: 8px; align-items: center; margin: 8px 0; color: var(--muted); }
+  .box :global(svg) { width: 18px; height: 18px; color: var(--red); flex: none; }
+  .box a { color: var(--red); font-weight: 700; }
+  .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.15rem; color: var(--navy); margin: 0 0 6px; }
+  .btn-row { justify-content: center; }
+</style>

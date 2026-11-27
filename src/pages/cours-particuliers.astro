@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CoachGrid from '../components/CoachGrid.astro';
+import PrivatePrices from '../components/PrivatePrices.astro';
+import { club, euro } from '../data/club';
+import hero from '../assets/photos/padel-match.jpg';
+const d = club.director;
+const l = club.lessons;
+---
+<Base title="Cours particuliers" description={`Cours particuliers de padel à Padel Horizon (Sucy-en-Brie) avec Fabrice Ortiz (directeur sportif), ${club.coaches.map((c) => `${c.first} ${c.last}`).join(', ')} : ${euro(l.private[0].price)} en semaine, ${euro(l.private[1].price)} le week-end, ${euro(l.privateLoyalty.price)} les 10 cours.`}>
+  <PageHero image={hero} eyebrow="Padel" title="Les cours particuliers"
+    lead="Envie d’envoyer des bandejas et des viboras comme sur le Premier Padel ? Nos coachs sont à votre disposition.">
+    <div class="btn-row">
+      <a class="btn" href="#coachs">Choisir mon coach <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={club.links.privateLessons} target="_blank" rel="noopener">Réserver sur l'application <Icon name="arrow" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section" id="coachs">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nos coachs</span>
+        <h2>Nos coachs, en appel direct</h2>
+        <p class="lead muted">Convenez ensemble du créneau qui vous arrange, selon vos disponibilités et les siennes.</p>
+      </div>
+      <CoachGrid />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Tarifs</span>
+        <h2>Le prix d’un cours particulier</h2>
+      </div>
+      <PrivatePrices />
+      <div class="card card--outline director-prices reveal">
+        <h3>Avec {d.first} {d.last}, directeur sportif</h3>
+        <ul class="list">
+          <li><span class="k">{d.prices.weekdayWhen}</span><span class="v">{euro(d.prices.weekday)} TTC</span></li>
+          <li><span class="k">Formule fidélité · {d.prices.loyaltyLabel}</span><span class="v">{euro(d.prices.loyalty)} TTC</span></li>
+        </ul>
+      </div>
+      <p class="notice">Vous pouvez aussi réserver votre cours sur <a href={club.links.privateLessons} target="_blank" rel="noopener">l’application Padel Horizon</a>. En réservant, vous acceptez les <a href={club.links.cgv}>conditions générales de vente</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notice a { color: var(--red); }
+  .director-prices { margin-top: 22px; }
+</style>

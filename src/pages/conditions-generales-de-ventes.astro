@@ -1,0 +1,54 @@
+---
+/** CGV du club (texte du site actuel, mot pour mot : src/data/cgv.ts). Même adresse que l'ancien site. */
+import Base from '../layouts/Base.astro';
+import { club, fullAddress } from '../data/club';
+import { cgv } from '../data/cgv';
+
+const company = club.legal.company;
+// Adresses e-mail et web du texte rendues cliquables.
+const linkify = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/\b([\w.+-]+@padel-horizon\.com)\b/g, '<a href="mailto:$1">$1</a>')
+    .replace(/(https?:\/\/[^\s]+?)(\.?)(?=\s|$)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>$2');
+const id = (t: string) => 'article-' + (t.match(/\d+/)?.[0] ?? '');
+---
+<Base title="Conditions générales de vente" description="Conditions générales de vente des prestations de Padel Horizon (réservations, paiement, annulation).">
+  <section class="section">
+    <div class="wrap prose">
+      <span class="eyebrow">Informations légales</span>
+      <h1 class="title">Conditions générales de vente</h1>
+      <p>
+        www.padel-horizon.com est le site officiel de la marque Padel Horizon détenue par l’entité {company}.
+        Conditions générales de vente des prestations de service du site internet www.padel-horizon.com et/ou de
+        l’application mobile qui est téléchargeable sur toutes les plateformes (App Store, Android, …).
+      </p>
+      <p class="muted">Date de dernière mise à jour : {cgv.updated}</p>
+
+      <nav class="toc" aria-label="Sommaire">
+        <ol>{cgv.sections.map((s) => <li><a href={`#${id(s.title)}`}>{s.title.replace(/^ARTICLE \d+ – /i, '')}</a></li>)}</ol>
+      </nav>
+
+      {cgv.sections.map((s) => (
+        <>
+          <h2 id={id(s.title)}>{s.title}</h2>
+          {s.blocks.map((b) =>
+            'h3' in b ? <h3>{b.h3}</h3>
+            : 'ul' in b ? <ul>{b.ul.map((x) => <li set:html={linkify(x)} />)}</ul>
+            : <p set:html={linkify(b.p)} />
+          )}
+        </>
+      ))}
+
+      <p class="muted" style="margin-top:2em">{club.name} · {fullAddress}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .title { color: var(--navy); }
+  h2 { scroll-margin-top: 110px; }
+  h3 { color: var(--navy); font-size: 1.05rem; margin: 1.4em 0 0.4em; }
+  .toc { margin: 1.5em 0 2em; padding: 16px 20px; border-radius: var(--radius); background: var(--bg-soft); }
+  .toc ol { margin: 0; padding-left: 1.4em; columns: 2 240px; column-gap: 32px; font-size: 0.92rem; }
+  .toc li { margin: 2px 0; break-inside: avoid; }
+</style>

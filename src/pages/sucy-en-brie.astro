@@ -1,0 +1,245 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ClubGallery from '../components/ClubGallery.astro';
+import VisitTeaser from '../components/VisitTeaser.astro';
+import StatsBand from '../components/StatsBand.astro';
+import LedCeiling from '../components/LedCeiling.astro';
+import PromoPack from '../components/PromoPack.astro';
+import { club, euro, fullAddress } from '../data/club';
+import hero from '../assets/photos/padel-terrains.jpg';
+import imgPadel from '../assets/photos/padel-match.jpg';
+import imgBad from '../assets/photos/badminton.jpg';
+import imgResto from '../assets/photos/restaurant.jpg';
+import imgClub from '../assets/photos/club-house-mezzanine.jpg';
+import imgEvent from '../assets/photos/evenementiel.jpg';
+
+const f = club.facilities;
+const s = club.sessions;
+
+const quick = [
+  { icon: 'calendar', title: 'Réserver un terrain', href: club.links.booking, cta: 'Réserver' },
+  { icon: 'trophy', title: 'Inscription tournois', href: club.links.tournamentSignup, cta: "S'inscrire" },
+  { icon: 'updown', title: 'Montantes Descendantes', href: club.links.upDown, cta: "S'inscrire" },
+  { icon: 'whistle', title: 'Cours particuliers', href: '/cours-particuliers/', cta: 'Nos coachs' },
+] as const;
+
+const sports = [
+  { href: '/padel/', img: imgPadel, title: 'Padel', facts: [`${f.padel} terrains panoramiques`, 'Moquettes World Padel Tour'] },
+  { href: '/badminton/', img: imgBad, title: 'Badminton', facts: [`${f.badminton} terrains`, 'Revêtement Taraflex'] },
+  { href: '/resthorizon/', img: imgResto, title: "Rest'Horizon", facts: ['Bar & restauration', 'Découvrir la carte'] },
+];
+
+const faq = [
+  { q: 'Comment réserver un terrain ?', a: 'Les réservations se font uniquement en ligne, sur le site ou sur l’application gratuite Padel Horizon (App Store et Google Play). Vous pouvez payer seul ou partager le paiement entre joueurs.' },
+  { q: 'Combien coûte une heure de padel ?', a: `Le tarif est à la session (1 heure de jeu par personne) : ${euro(s.offPeak.online)} en heures creuses et ${euro(s.peak.online)} en heures pleines en payant en ligne. Des cartes et un abonnement permettent de jouer moins cher.` },
+  { q: 'Je n’ai pas de raquette, comment faire ?', a: `Pas de souci : la location d’une raquette de padel coûte ${euro(club.rental.padelRacket)} (${euro(club.rental.badmintonRacket)} pour le badminton). Le proshop du club propose aussi tout le matériel.` },
+  { q: 'Comment venir au club ?', a: `Le club est au ${fullAddress}. En RER A, arrêt Sucy-Bonneuil (sortie 2 « Portes de Sucy »). En bus : lignes 104, 308 et 393, arrêt Sucy-Bonneuil RER.` },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+};
+---
+<Base title="Accueil" description={club.description} schema={[faqSchema]}>
+  <!-- HERO -->
+  <section class="hero">
+    <Image src={hero} alt="Les terrains de padel panoramiques de Padel Horizon" widths={[768, 1280, 1920]} sizes="100vw" class="hero-bg" loading="eager" fetchpriority="high" />
+    <div class="wrap hero-inner">
+      <span class="tag tag--hero"><Icon name="clock" /> Ouvert tous les jours dès 9h · samedi jusqu’à 1h</span>
+      <h1>Votre centre multiraquettes en <span class="nowrap">Île-de-France</span></h1>
+      <p class="lead">{club.sports} · {f.padel} terrains de padel panoramiques à Sucy-en-Brie, à deux pas du RER A.</p>
+      <div class="btn-row">
+        <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver un terrain <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="/les-tarifs-padel/">Voir les tarifs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCÈS RAPIDES -->
+  <section class="quick">
+    <div class="wrap grid grid-4">
+      {quick.map((q) => (
+        <a class="card quick-card" href={q.href} target={q.href.startsWith('http') ? '_blank' : undefined} rel={q.href.startsWith('http') ? 'noopener' : undefined}>
+          <span class="icon"><Icon name={q.icon} /></span>
+          <h2 class="h3">{q.title}</h2>
+          <span class="more">{q.cta} <Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- APPLICATION : placée haut pour inciter à l'installer -->
+  <CtaBand />
+
+  <!-- SPORTS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Nos activités</span>
+        <h2>Un seul club, toutes les raquettes</h2>
+        <p class="lead muted">12 terrains de padel et 4 terrains de badminton, ouverts tous les jours dès 9h (et jusqu’à 1h le samedi) : il y a toujours un terrain pour vous.</p>
+      </div>
+      <div class="grid grid-3">
+        {sports.map((sp) => (
+          <a class="card photo-card reveal" href={sp.href}>
+            <div class="ph"><Image src={sp.img} alt="" widths={[400, 700]} sizes="(min-width: 1100px) 380px, (min-width: 600px) 50vw, 100vw" /></div>
+            <div class="body">
+              <h3>{sp.title}</h3>
+              {sp.facts.map((x) => <p class="muted">{x}</p>)}
+              <span class="more">En savoir + <Icon name="arrow" /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BANDEAU ROUGE -->
+  <StatsBand />
+
+  <LedCeiling />
+
+  <!-- TARIFS -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Tarifs padel & badminton</span>
+        <h2>Jouez dès {euro(s.offPeak.online)} la session</h2>
+        <p class="lead muted">1 session = 1 heure de jeu par personne. Une partie de padel à 4 en heures creuses revient donc à {euro(s.offPeak.online * 4)} le terrain.</p>
+      </div>
+      <div class="grid grid-2 prices">
+        {[s.offPeak, s.peak].map((p, i) => (
+          <div class={`card reveal ${i ? 'card--navy' : ''}`}>
+            <span class={`tag ${i ? '' : 'tag--red'}`}>{p.label}</span>
+            <p class="price price-xl" style="margin:16px 0 6px">{euro(p.online)}<small>/ session</small></p>
+            <p class="muted" style="margin:0 0 14px">{euro(p.onSite)} en payant sur place</p>
+            <p style="margin:0"><strong>{p.when}</strong></p>
+          </div>
+        ))}
+      </div>
+      <div class="btn-row center-row reveal">
+        <a class="btn btn--navy" href="/les-tarifs-padel/">Cartes & abonnements <Icon name="arrow" /></a>
+        <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <PromoPack />
+
+  <!-- CLUB HOUSE -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Le club house</span>
+        <h2>Un lieu de vie au-dessus des terrains</h2>
+        <p class="lead muted">
+          {f.clubHouse} en mezzanine qui surplombent les terrains : bar, restauration, télévision pour les grands événements sportifs,
+          et un proshop avec les meilleures marques au meilleur prix.
+        </p>
+        <ul class="checks">
+          <li>Rest'Horizon : {club.restaurant.hours.toLowerCase()}</li>
+          <li>Pro shop padel et badminton, moins cher qu’ailleurs</li>
+          <li>Trois grands vestiaires chauffés avec douches individuelles</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--navy" href="/le-club-house/">Découvrir le club house</a>
+          <a class="btn btn--ghost" style="color:var(--navy)" href={club.links.menu} target="_blank" rel="noopener">Voir le menu</a>
+        </div>
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={imgClub} alt="Le club house en mezzanine de Padel Horizon" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <!-- ÉVÉNEMENTS -->
+  <section class="section section--soft">
+    <div class="wrap split split--rev">
+      <div class="reveal">
+        <span class="eyebrow">Événementiel</span>
+        <h2>Entreprises, anniversaires, soirées privées</h2>
+        <p class="lead muted">
+          Team building, séminaire, offre CSE, anniversaire ou privatisation entre amis : la Team PH organise l’événement que vous souhaitez,
+          avec une salle de séminaire de {f.seminar} équipée.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--navy" href="/evenementiel/">Organiser un événement</a>
+          <a class="btn btn--ghost" style="color:var(--navy)" href="/la-salle-de-seminaire/">La salle de séminaire</a>
+        </div>
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={imgEvent} alt="Joueurs de padel au club" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <VisitTeaser />
+
+  <ClubGallery />
+
+  <!-- INFOS PRATIQUES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Infos pratiques</span>
+        <h2>On vous attend</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card card--outline reveal">
+          <span class="icon"><Icon name="clock" /></span>
+          <h3>Horaires</h3>
+          <ul class="list">{club.hours.rows.map((r) => <li><span class="k">{r.label}</span><span class="v">{r.value}</span></li>)}</ul>
+        </div>
+        <div class="card card--outline reveal">
+          <span class="icon"><Icon name="pin" /></span>
+          <h3>Accès</h3>
+          <p>{club.address.street}<br />{club.address.postalCode} {club.address.city}</p>
+          <ul class="checks">{club.access.map((a) => <li><span><strong>{a.mode}</strong> · {a.detail}</span></li>)}</ul>
+          <a class="btn btn--sm btn--navy" href="/nous-trouver/">Nous trouver</a>
+        </div>
+        <div class="card card--outline reveal">
+          <span class="icon"><Icon name="phone" /></span>
+          <h3>Contact</h3>
+          <p><a href={`tel:${club.phoneIntl}`}><strong>{club.phone}</strong></a><br /><a href={`mailto:${club.email}`}>{club.email}</a></p>
+          <div class="faq">
+            {faq.slice(0, 2).map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden; color: var(--white);
+    min-height: 0; display: flex; align-items: center;
+    padding: clamp(24px, 3vw, 36px) 0 clamp(96px, 9vw, 120px);
+    background: var(--navy);
+  }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(0, 37, 64, 0.9) 0%, rgba(0, 55, 97, 0.72) 55%, rgba(0, 55, 97, 0.35) 100%);
+  }
+  .hero h1 { max-width: 30ch; color: var(--white); font-size: clamp(2.1rem, 4.4vw, 3.5rem); margin-bottom: 14px; }
+  .nowrap { white-space: nowrap; }
+  .hero .lead { color: rgba(255, 255, 255, 0.92); margin-bottom: 22px; }
+  .tag--hero { background: rgba(255, 255, 255, 0.14); color: var(--white); margin-bottom: 14px; backdrop-filter: blur(6px); }
+  .tag--hero :global(svg) { width: 15px; height: 15px; }
+
+  .quick { position: relative; z-index: 2; margin-top: clamp(-100px, -8vw, -64px); }
+  .quick-card { border-top: 4px solid var(--red); }
+  .quick-card .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.12rem; color: var(--navy); margin: 0 0 4px; line-height: 1.25; }
+  .quick-card .icon { background: var(--navy); color: var(--white); }
+  @media (max-width: 600px) {
+    .quick .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .quick-card { padding: 16px 14px; }
+    .quick-card .h3 { font-size: 0.95rem; }
+    .quick-card .icon { width: 40px; height: 40px; margin-bottom: 10px; }
+  }
+
+
+  .prices { max-width: 880px; margin-inline: auto; }
+  .center-row { justify-content: center; margin-top: 32px; }
+</style>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pricing from '../components/Pricing.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { club, euro } from '../data/club';
+import img from '../assets/photos/badminton.jpg';
+---
+<Base title="Les tarifs badminton" description={`Tarifs badminton à Padel Horizon (Sucy-en-Brie) : ${euro(club.sessions.offPeak.online)} la session en heures creuses, ${euro(club.sessions.peak.online)} en heures pleines, ${club.facilities.badminton} terrains en Taraflex.`}>
+  <PageHero image={img} eyebrow="Badminton" title="Les tarifs badminton"
+    lead={`${club.facilities.badminton} terrains en Taraflex, ${club.facilities.ceiling} sous plafond, des poteaux fixés au sol pour un filet toujours tendu, dans un espace isolé où il fait bon été comme hiver.`} />
+  <Pricing sport="badminton" />
+  <CtaBand />
+</Base>

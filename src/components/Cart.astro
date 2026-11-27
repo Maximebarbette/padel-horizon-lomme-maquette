@@ -1,0 +1,308 @@
+---
+/**
+ * Panneau « Mon panier » (s'ouvre depuis l'icône panier de l'en-tête) et message « Ajouté au panier ».
+ * Paiement : Stripe Checkout via /api/checkout (carte bancaire, Apple Pay, Google Pay).
+ * Tant que le paiement n'est pas configuré, on propose d'envoyer la commande par e-mail.
+ */
+import Icon from './Icon.astro';
+import { club, fullAddress } from '../data/club';
+---
+<div class="cart-layer" data-cart hidden>
+  <div class="backdrop" data-cart-close></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <header class="head">
+      <h2 id="cart-title">Mon panier</h2>
+      <button type="button" class="x" data-cart-close aria-label="Fermer le panier"><Icon name="close" /></button>
+    </header>
+
+    <div class="empty" data-cart-empty>
+      <span class="empty-ico"><Icon name="cart" /></span>
+      <p>Votre panier est vide.</p>
+      <div class="btn-row">
+        <a class="btn btn--sm" href="/proshop/#raquettes" data-cart-close>Voir les raquettes</a>
+        <a class="btn btn--sm btn--ghost" href="/proshop/#chaussures" data-cart-close>Les chaussures</a>
+      </div>
+    </div>
+
+    <p class="notes" data-cart-notes hidden></p>
+    <ul class="lines" data-cart-lines></ul>
+
+    <footer class="foot" data-cart-foot>
+      <p class="total"><span>Total</span><b data-cart-total>0,00 €</b></p>
+      <p class="pickup"><Icon name="pin" /> Retrait au pro shop du club, {fullAddress}.</p>
+      <button type="button" class="btn pay" data-cart-pay>
+        <Icon name="lock" /> <span data-cart-pay-label>Payer</span>
+      </button>
+      <p class="methods">Carte bancaire · Apple Pay · Google Pay — paiement sécurisé par Stripe</p>
+      <div class="off" data-cart-off hidden>
+        <p>Démonstration : le paiement en ligne n’est pas encore activé. Vous pouvez aussi envoyer votre commande au club et la régler sur place.</p>
+        <a class="mail-link" data-cart-mail href="#">Envoyer ma commande par e-mail</a>
+      </div>
+      <p class="err" data-cart-err hidden></p>
+    </footer>
+  </aside>
+</div>
+
+<div class="toast" data-cart-toast hidden role="status">
+  <span><Icon name="check" /> <b data-toast-text>Ajouté au panier</b></span>
+  <button type="button" data-cart-open>Voir le panier</button>
+</div>
+
+<script define:vars={{ email: club.email, clubName: club.name }}>
+  window.__phCart = { email, clubName };
+</script>
+
+<script>
+  import { getCart, setQty, removeItem, cartCount, cartTotal, onCartChange, refreshCart, euro, type CartItem } from '../scripts/cart';
+  import { liveShop } from '../scripts/shop-live';
+
+  const layer = document.querySelector<HTMLElement>('[data-cart]')!;
+  const $ = <T extends HTMLElement>(s: string) => layer.querySelector<T>(s)!;
+  const linesEl = $('[data-cart-lines]');
+  const toast = document.querySelector<HTMLElement>('[data-cart-toast]')!;
+  const { email } = (window as unknown as { __phCart: { email: string } }).__phCart;
+  let enabled: boolean | null = null;
+  let lastFocus: Element | null = null;
+  let savedY = 0;
+
+  // Blocage du défilement pendant que le panier est ouvert, sans faire bouger la page :
+  // on fige le corps de page à sa position, puis on revient exactement au même endroit
+  // (évite le saut dû à la barre d'adresse de Safari sur iPhone).
+  const lockScroll = () => {
+    savedY = window.scrollY;
+    const b = document.body.style;
+    b.position = 'fixed'; b.top = `-${savedY}px`; b.left = '0'; b.right = '0'; b.width = '100%';
+  };
+  const unlockScroll = () => {
+    const b = document.body.style;
+    b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.width = '';
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, savedY);
+    html.style.scrollBehavior = prev;
+  };
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  // Pastille du nombre d'articles sur l'icône de l'en-tête.
+  const badge = (cart: CartItem[]) => document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((b) => {
+    const n = cartCount(cart);
+    b.textContent = String(n);
+    b.hidden = n === 0;
+    b.closest('button')?.setAttribute('aria-label', n ? `Panier : ${n} article${n > 1 ? 's' : ''}` : 'Panier vide');
+  });
+
+  const mailBody = (cart: CartItem[]) => {
+    const lines = cart.map((l) => `- ${l.qty} × ${l.brand} ${l.name}${l.size ? ` (pointure ${l.size})` : ''} : ${euro(l.price * l.qty)}`);
+    return `Bonjour,\n\nJe souhaite réserver ces articles du pro shop et les régler au club en venant les chercher :\n\n${lines.join('\n')}\n\nTotal : ${euro(cartTotal(cart))}\n\nJour de passage prévu :\nMon nom et téléphone :\n\nMerci !`;
+  };
+
+  const render = (cart = getCart()) => {
+    badge(cart);
+    const empty = cart.length === 0;
+    $('[data-cart-empty]').hidden = !empty;
+    $('[data-cart-foot]').hidden = empty;
+    linesEl.innerHTML = cart.map((l) => `
+      <li class="line" data-key="${esc(l.key)}">
+        ${l.img ? `<img src="${esc(l.img)}" alt="" width="64" height="64" loading="lazy" />` : '<span class="ph"></span>'}
+        <div class="info">
+          <p class="b">${esc(l.brand)}</p>
+          <p class="n">${esc(l.name)}${l.size ? ` <span>· pointure ${esc(l.size)}</span>` : ''}</p>
+          <div class="qty" role="group" aria-label="Quantité">
+            <button type="button" data-dec aria-label="Retirer un">−</button>
+            <span>${l.qty}</span>
+            <button type="button" data-inc aria-label="Ajouter un" ${l.qty >= l.max ? 'disabled' : ''}>+</button>
+          </div>
+          ${l.qty >= l.max ? '<p class="max">Stock maximum atteint</p>' : ''}
+        </div>
+        <div class="right">
+          <b>${euro(l.price * l.qty)}</b>
+          <button type="button" class="rm" data-rm>Retirer</button>
+        </div>
+      </li>`).join('');
+    $('[data-cart-total]').textContent = euro(cartTotal(cart));
+    $('[data-cart-pay-label]').textContent = `Payer ${euro(cartTotal(cart))}`;
+    $<HTMLAnchorElement>('[data-cart-mail]').href = `mailto:${email}?subject=${encodeURIComponent('Commande pro shop')}&body=${encodeURIComponent(mailBody(cart))}`;
+  };
+
+  // Le paiement en ligne est-il configuré (clé Stripe présente côté serveur) ?
+  const checkEnabled = async () => {
+    if (enabled !== null) return enabled;
+    try {
+      const r = await fetch('/api/checkout/', { headers: { accept: 'application/json' } });
+      enabled = r.ok && (await r.json()).enabled === true;
+    } catch { enabled = false; }
+    // Paiement pas encore activé : le bouton mène au parcours de démonstration (/panier/paiement/).
+    $('[data-cart-off]').hidden = enabled;
+    return enabled;
+  };
+
+  const open = () => {
+    lastFocus = document.activeElement;
+    render();
+    if (layer.hidden) lockScroll();
+    layer.hidden = false;
+    requestAnimationFrame(() => layer.classList.add('show'));
+    $<HTMLElement>('.drawer').focus({ preventScroll: true });
+    toast.hidden = true;
+    checkEnabled();
+    // Prix et stock du moment (Google Sheet) : le panier est corrigé si besoin.
+    liveShop().then((data) => {
+      if (!data) return;
+      const notes = refreshCart((l) => {
+        if (l.kind === 'racket') {
+          const r = data.rackets.find((x) => x.slug === l.slug);
+          return r ? { price: r.price, stock: r.qty } : null;
+        }
+        const s = data.shoes.find((x) => x.slug === l.slug);
+        const size = s?.sizes.find((x) => x.size === l.size);
+        return s ? { price: s.price, stock: size?.qty ?? 0 } : null;
+      });
+      const box = $('[data-cart-notes]');
+      box.hidden = !notes.length;
+      box.textContent = notes.length ? `Panier mis à jour : ${notes.join(' ; ')}.` : '';
+    });
+  };
+  let closing = 0;
+  // immediate : fermeture sans animation (lien cliqué dans le panier, la page doit pouvoir défiler tout de suite).
+  const close = (immediate = false) => {
+    if (layer.hidden) return;
+    layer.classList.remove('show');
+    clearTimeout(closing);
+    const done = () => {
+      layer.hidden = true;
+      unlockScroll();
+      if (!immediate) (lastFocus as HTMLElement | null)?.focus?.({ preventScroll: true });
+    };
+    if (immediate) done(); else closing = window.setTimeout(done, 250);
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-cart-open]')) { e.preventDefault(); open(); return; }
+    const closer = t.closest('[data-cart-close]');
+    if (closer) { close(closer.tagName === 'A'); return; }
+    const line = t.closest<HTMLElement>('.line');
+    if (line) {
+      const key = line.dataset.key!;
+      const cur = getCart().find((l) => l.key === key);
+      if (!cur) return;
+      if (t.closest('[data-inc]')) setQty(key, cur.qty + 1);
+      if (t.closest('[data-dec]')) setQty(key, cur.qty - 1);
+      if (t.closest('[data-rm]')) removeItem(key);
+    }
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !layer.hidden) close(); });
+
+  // Paiement : le serveur crée la session Stripe et renvoie l'adresse de la page de paiement.
+  $('[data-cart-pay]').addEventListener('click', async () => {
+    if (!(await checkEnabled())) { location.href = '/panier/paiement/'; return; }
+    const btn = $<HTMLButtonElement>('[data-cart-pay]');
+    const err = $('[data-cart-err]');
+    err.hidden = true;
+    btn.disabled = true;
+    try {
+      const items = getCart().map(({ kind, slug, size, qty }) => ({ kind, slug, size, qty }));
+      const r = await fetch('/api/checkout/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.url) { location.href = data.url; return; }
+      throw new Error(data.message || 'Le paiement n’a pas pu démarrer.');
+    } catch (e) {
+      err.textContent = `${(e as Error).message} Vous pouvez aussi appeler le club.`;
+      err.hidden = false;
+      btn.disabled = false;
+    }
+  });
+
+  // Message « Ajouté au panier » (déclenché par le catalogue).
+  let toastTimer = 0;
+  addEventListener('cart:added', (e) => {
+    const { name } = (e as CustomEvent<{ name: string }>).detail;
+    toast.querySelector('[data-toast-text]')!.textContent = `${name} ajouté au panier`;
+    toast.hidden = false;
+    toast.classList.remove('pop');
+    void toast.offsetWidth;
+    toast.classList.add('pop');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 4000);
+  });
+
+  onCartChange(render);
+  render();
+  // Retour depuis la page de paiement annulée : on rouvre le panier.
+  if (new URLSearchParams(location.search).get('panier') === 'ouvert') open();
+</script>
+
+<style>
+  .cart-layer { position: fixed; inset: 0; z-index: 200; }
+  .cart-layer[hidden] { display: none; }
+  .backdrop { position: absolute; inset: 0; background: rgba(1, 20, 36, 0.5); opacity: 0; transition: opacity 0.25s ease; }
+  .drawer {
+    position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+    display: flex; flex-direction: column; background: var(--white); color: var(--text);
+    box-shadow: -20px 0 60px -20px rgba(0, 37, 64, 0.45);
+    transform: translateX(100%); transition: transform 0.25s ease; outline: none;
+  }
+  .cart-layer.show .backdrop { opacity: 1; }
+  .cart-layer.show .drawer { transform: none; }
+  .head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .head h2 { margin: 0; font-size: 1.5rem; color: var(--navy); }
+  .x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg-soft); color: var(--navy); cursor: pointer; display: grid; place-items: center; }
+  .x :global(svg) { width: 20px; height: 20px; }
+
+  .empty { padding: 48px 24px; text-align: center; color: var(--muted); }
+  .empty[hidden] { display: none; }
+  .empty-ico { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--bg-soft); color: var(--navy); margin-bottom: 8px; }
+  .empty-ico :global(svg) { width: 30px; height: 30px; }
+  .empty .btn-row { justify-content: center; }
+  .empty .btn--ghost { color: var(--navy); }
+
+  .notes { margin: 12px 20px 0; padding: 10px 12px; border-radius: 10px; background: #fff3d6; color: #8a5a00; font-size: 0.85rem; font-weight: 600; }
+  .notes[hidden] { display: none; }
+  .lines { list-style: none; margin: 0; padding: 4px 20px; overflow-y: auto; flex: 1; }
+  .lines :global(.line) { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .lines :global(img), .lines :global(.ph) { width: 64px; height: 64px; object-fit: contain; border-radius: 10px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+  .lines :global(.b) { margin: 0; color: var(--red); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .lines :global(.n) { margin: 2px 0 8px; color: var(--navy); font-weight: 800; font-size: 0.92rem; line-height: 1.25; }
+  .lines :global(.n span) { color: var(--muted); font-weight: 600; }
+  .lines :global(.qty) { display: inline-flex; align-items: center; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+  .lines :global(.qty button) { width: 32px; height: 32px; border: 0; background: none; color: var(--navy); font: 800 1rem/1 var(--font-body); cursor: pointer; border-radius: 50%; }
+  .lines :global(.qty button:disabled) { opacity: 0.3; cursor: default; }
+  .lines :global(.qty span) { min-width: 22px; text-align: center; font-weight: 800; color: var(--navy); }
+  .lines :global(.max) { margin: 4px 0 0; font-size: 0.75rem; color: var(--muted); }
+  .lines :global(.right) { text-align: right; display: grid; gap: 6px; justify-items: end; }
+  .lines :global(.right b) { color: var(--navy); }
+  .lines :global(.rm) { border: 0; background: none; padding: 0; color: var(--muted); font: 600 0.8rem var(--font-body); text-decoration: underline; cursor: pointer; }
+
+  .foot { padding: 16px 20px 20px; border-top: 1px solid var(--line); background: var(--bg-soft); }
+  .foot[hidden] { display: none; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 8px; color: var(--navy); font-weight: 700; }
+  .total b { font-size: 1.4rem; }
+  .pickup { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 14px; color: var(--muted); font-size: 0.85rem; }
+  .pickup :global(svg) { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--red); }
+  .pay { width: 100%; }
+  .pay[hidden], .methods[hidden], .off[hidden], .err[hidden] { display: none; }
+  .pay:disabled { opacity: 0.6; cursor: wait; }
+  .methods { margin: 8px 0 0; text-align: center; font-size: 0.78rem; color: var(--muted); }
+  .off p { margin: 0 0 10px; font-size: 0.88rem; color: var(--muted); }
+  .off .btn { width: 100%; }
+  .off { margin-top: 12px; }
+  .mail-link { color: var(--navy); font-weight: 700; font-size: 0.85rem; }
+  .err { margin: 10px 0 0; color: var(--red); font-size: 0.85rem; font-weight: 600; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 20px; z-index: 150; transform: translateX(-50%);
+    display: flex; gap: 14px; align-items: center; padding: 10px 10px 10px 16px; border-radius: 999px;
+    background: var(--navy); color: var(--white); box-shadow: 0 16px 40px -12px rgba(0, 37, 64, 0.6);
+    font-size: 0.9rem; max-width: calc(100% - 24px);
+  }
+  .toast[hidden] { display: none; }
+  .toast.pop { animation: pop 0.3s ease; }
+  .toast span { display: inline-flex; gap: 8px; align-items: center; min-width: 0; }
+  .toast b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toast :global(svg) { flex: none; width: 18px; height: 18px; color: #7be39a; }
+  .toast button { flex: none; border: 0; border-radius: 999px; padding: 8px 14px; background: var(--white); color: var(--navy); font: 800 0.85rem var(--font-body); cursor: pointer; }
+  @keyframes pop { from { transform: translate(-50%, 12px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .drawer, .backdrop { transition: none; } .toast.pop { animation: none; } }
+</style>

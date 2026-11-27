@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { club, euro } from '../data/club';
+import hero from '../assets/photos/padel-terrains.jpg';
+import app from '../assets/brand/app_ph.png';
+import badgeApple from '../assets/brand/badge-app-store.svg';
+import badgeGoogle from '../assets/brand/badge-google-play.png';
+const s = club.sessions;
+---
+<Base title="Réserver un terrain" description="Réservez votre terrain de padel ou de badminton à Padel Horizon (Sucy-en-Brie), en ligne ou sur l'application Padel Horizon.">
+  <PageHero image={hero} eyebrow="Réservation" title="Réserver un terrain"
+    lead="Les réservations se font uniquement en ligne : sur le site ou sur l’application Padel Horizon.">
+    <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver un terrain <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="card reveal">
+        <span class="icon"><Icon name="calendar" /></span>
+        <h2 class="h3">Sur le web</h2>
+        <p class="muted">Choisissez votre sport, votre créneau et payez seul ou en partageant entre joueurs.</p>
+        <ul class="list">
+          <li><span class="k">Heures creuses</span><span class="v">{euro(s.offPeak.online)} / session</span></li>
+          <li><span class="k">Heures pleines</span><span class="v">{euro(s.peak.online)} / session</span></li>
+        </ul>
+        <a class="btn" style="margin-top:18px" href={club.links.booking} target="_blank" rel="noopener" data-keep-web>Réserver en ligne <Icon name="external" /></a>
+      </div>
+      <div class="card card--navy reveal app">
+        <div>
+          <span class="icon"><Icon name="phone" /></span>
+          <h2 class="h3">Sur l’application</h2>
+          <p class="muted">Réservez, achetez des sessions, trouvez ou créez une partie avec la communauté #TeamPH.</p>
+          <div class="badges">
+            <a href={club.links.appStore} target="_blank" rel="noopener"><Image src={badgeApple} alt="Télécharger dans l'App Store" height={44} /></a>
+            <a href={club.links.playStore} target="_blank" rel="noopener"><Image src={badgeGoogle} alt="Disponible sur Google Play" height={44} /></a>
+          </div>
+        </div>
+        <Image src={app} alt="" width={260} class="phone" />
+      </div>
+    </div>
+    <div class="wrap"><p class="notice">{s.cancel}. <a href={club.links.cgv}>Conditions générales de vente</a>.</p></div>
+  </section>
+</Base>
+
+<style>
+  .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.3rem; color: inherit; margin: 0 0 8px; }
+  .card:not(.card--navy) .h3 { color: var(--navy); }
+  .app { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+  .phone { width: 170px; height: auto; margin-bottom: -40px; }
+  @media (max-width: 560px) { .app { grid-template-columns: 1fr; } .phone { display: none; } }
+  .notice a { color: var(--red); }
+</style>

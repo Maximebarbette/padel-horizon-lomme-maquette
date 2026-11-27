@@ -1,0 +1,765 @@
+[
+ {
+  "brand": "Adidas",
+  "model": "ARROW IT CARBONE",
+  "slug": "adidas-arrow-it-carbone",
+  "page": 1,
+  "position": 1
+ },
+ {
+  "brand": "Adidas",
+  "model": "CROSS IT CTRL",
+  "slug": "adidas-cross-it-ctrl",
+  "page": 1,
+  "position": 2
+ },
+ {
+  "brand": "Adidas",
+  "model": "METALBONE COFFRET",
+  "slug": "adidas-metalbone-coffret",
+  "page": 2,
+  "position": 1
+ },
+ {
+  "brand": "Adidas",
+  "model": "METALBONE CTRL",
+  "slug": "adidas-metalbone-ctrl",
+  "page": 2,
+  "position": 2
+ },
+ {
+  "brand": "Adidas",
+  "model": "METALBONE RESERVE EDT BLANCHE",
+  "slug": "adidas-metalbone-reserve-edt-blanche",
+  "page": 3,
+  "position": 1
+ },
+ {
+  "brand": "Adidas",
+  "model": "METALBONE SUPER LIGHT",
+  "slug": "adidas-metalbone-super-light",
+  "page": 3,
+  "position": 2
+ },
+ {
+  "brand": "Babolat",
+  "model": "COUNTER VIPER 25",
+  "slug": "babolat-counter-viper-25",
+  "page": 4,
+  "position": 1
+ },
+ {
+  "brand": "Babolat",
+  "model": "LAMBORGHINI BRONZE",
+  "slug": "babolat-lamborghini-bronze",
+  "page": 4,
+  "position": 2
+ },
+ {
+  "brand": "Babolat",
+  "model": "LAMBORGHINI ORANGE",
+  "slug": "babolat-lamborghini-orange",
+  "page": 5,
+  "position": 1
+ },
+ {
+  "brand": "Babolat",
+  "model": "TECHNICAL ORIGIN +",
+  "slug": "babolat-technical-origin-plus",
+  "page": 5,
+  "position": 2
+ },
+ {
+  "brand": "Babolat",
+  "model": "VERON LEBRON 3.1",
+  "slug": "babolat-veron-lebron-3-1",
+  "page": 6,
+  "position": 1
+ },
+ {
+  "brand": "Babolat",
+  "model": "VIPER JL FW",
+  "slug": "babolat-viper-jl-fw",
+  "page": 6,
+  "position": 2
+ },
+ {
+  "brand": "Babolat",
+  "model": "VIPER LEBRON 3.1",
+  "slug": "babolat-viper-lebron-3-1",
+  "page": 7,
+  "position": 1
+ },
+ {
+  "brand": "Babolat",
+  "model": "VIPER SOFT LEBRON 3.1",
+  "slug": "babolat-viper-soft-lebron-3-1",
+  "page": 7,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "ELITE WOMEN 27",
+  "slug": "bullpadel-elite-women-27",
+  "page": 8,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "FLOW LEGEND",
+  "slug": "bullpadel-flow-legend",
+  "page": 8,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "FLOW WOMEN 25",
+  "slug": "bullpadel-flow-women-25",
+  "page": 9,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "HACK 05 27",
+  "slug": "bullpadel-hack-05-27",
+  "page": 9,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "HACK 05 CFM",
+  "slug": "bullpadel-hack-05-cfm",
+  "page": 10,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "HACK HYBRID",
+  "slug": "bullpadel-hack-hybrid",
+  "page": 10,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "IONIC CTRL",
+  "slug": "bullpadel-ionic-ctrl",
+  "page": 11,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "IONIC LIGHT 25",
+  "slug": "bullpadel-ionic-light-25",
+  "page": 11,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "IONIC LIGHT 26",
+  "slug": "bullpadel-ionic-light-26",
+  "page": 12,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "IONIC POWER 25",
+  "slug": "bullpadel-ionic-power-25",
+  "page": 12,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "NEURON 02 CMF 27",
+  "slug": "bullpadel-neuron-02-cmf-27",
+  "page": 13,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "NEURON CLOUD",
+  "slug": "bullpadel-neuron-cloud",
+  "page": 13,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "NEURON EDGE 27",
+  "slug": "bullpadel-neuron-edge-27",
+  "page": 14,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "VERTEX 05",
+  "slug": "bullpadel-vertex-05",
+  "page": 14,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "VERTEX 05 GEO",
+  "slug": "bullpadel-vertex-05-geo",
+  "page": 15,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "VERTEX 05 HYBRID",
+  "slug": "bullpadel-vertex-05-hybrid",
+  "page": 15,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "VERTEX 05 W",
+  "slug": "bullpadel-vertex-05-w",
+  "page": 16,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "VERTEX W 27",
+  "slug": "bullpadel-vertex-w-27",
+  "page": 16,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "WONDER 27",
+  "slug": "bullpadel-wonder-27",
+  "page": 17,
+  "position": 1
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "WONDER PALA",
+  "slug": "bullpadel-wonder-pala",
+  "page": 17,
+  "position": 2
+ },
+ {
+  "brand": "Bullpadel",
+  "model": "XPLO 27",
+  "slug": "bullpadel-xplo-27",
+  "page": 18,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "ALPHA + 2025",
+  "slug": "head-alpha-plus-2025",
+  "page": 19,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "COELLO JUNIOR 2026",
+  "slug": "head-coello-junior-2026",
+  "page": 19,
+  "position": 2
+ },
+ {
+  "brand": "Head",
+  "model": "COELLO TEAM 2026",
+  "slug": "head-coello-team-2026",
+  "page": 20,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "DELTA JR",
+  "slug": "head-delta-jr",
+  "page": 20,
+  "position": 2
+ },
+ {
+  "brand": "Head",
+  "model": "ELITE LTD 2025",
+  "slug": "head-elite-ltd-2025",
+  "page": 21,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "EXTREME MOTION 2026",
+  "slug": "head-extreme-motion-2026",
+  "page": 21,
+  "position": 2
+ },
+ {
+  "brand": "Head",
+  "model": "EXTREME ONE 2025",
+  "slug": "head-extreme-one-2025",
+  "page": 22,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "EXTREME PRO 2026",
+  "slug": "head-extreme-pro-2026",
+  "page": 22,
+  "position": 2
+ },
+ {
+  "brand": "Head",
+  "model": "EXTREME TEAM 2025",
+  "slug": "head-extreme-team-2025",
+  "page": 23,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "RADICAL PRO 2026",
+  "slug": "head-radical-pro-2026",
+  "page": 23,
+  "position": 2
+ },
+ {
+  "brand": "Head",
+  "model": "RADICAL TEAM 2026",
+  "slug": "head-radical-team-2026",
+  "page": 24,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "RADICAL TEAM LIGHT",
+  "slug": "head-radical-team-light",
+  "page": 24,
+  "position": 2
+ },
+ {
+  "brand": "Head",
+  "model": "RADICALE MOTION",
+  "slug": "head-radicale-motion",
+  "page": 25,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "SPEED JUNIOR 2025",
+  "slug": "head-speed-junior-2025",
+  "page": 25,
+  "position": 2
+ },
+ {
+  "brand": "Head",
+  "model": "SPEED MOTION 2025",
+  "slug": "head-speed-motion-2025",
+  "page": 26,
+  "position": 1
+ },
+ {
+  "brand": "Head",
+  "model": "SPEED ONE X 2025",
+  "slug": "head-speed-one-x-2025",
+  "page": 26,
+  "position": 2
+ },
+ {
+  "brand": "Nox",
+  "model": "AT10 ATTACK 18K 27",
+  "slug": "nox-at10-attack-18k-27",
+  "page": 27,
+  "position": 1
+ },
+ {
+  "brand": "Nox",
+  "model": "AT10 GENIUS 12K 27",
+  "slug": "nox-at10-genius-12k-27",
+  "page": 27,
+  "position": 2
+ },
+ {
+  "brand": "Nox",
+  "model": "AT10 GENIUS 12K LITE 27",
+  "slug": "nox-at10-genius-12k-lite-27",
+  "page": 28,
+  "position": 1
+ },
+ {
+  "brand": "Nox",
+  "model": "AT10 GENIUS 18K 27",
+  "slug": "nox-at10-genius-18k-27",
+  "page": 28,
+  "position": 2
+ },
+ {
+  "brand": "Nox",
+  "model": "AT10 GENIUS ATTACK 12K",
+  "slug": "nox-at10-genius-attack-12k",
+  "page": 29,
+  "position": 1
+ },
+ {
+  "brand": "Nox",
+  "model": "EQUATION HARD ADVANCED",
+  "slug": "nox-equation-hard-advanced",
+  "page": 29,
+  "position": 2
+ },
+ {
+  "brand": "Nox",
+  "model": "EQUATION SOFT",
+  "slug": "nox-equation-soft",
+  "page": 30,
+  "position": 1
+ },
+ {
+  "brand": "Nox",
+  "model": "NEXTGEN PRO ATTACK",
+  "slug": "nox-nextgen-pro-attack",
+  "page": 30,
+  "position": 2
+ },
+ {
+  "brand": "Nox",
+  "model": "PREMIUM FR",
+  "slug": "nox-premium-fr",
+  "page": 31,
+  "position": 1
+ },
+ {
+  "brand": "Nox",
+  "model": "PRO CUP HARD 27",
+  "slug": "nox-pro-cup-hard-27",
+  "page": 31,
+  "position": 2
+ },
+ {
+  "brand": "Nox",
+  "model": "SIGNATURE FR",
+  "slug": "nox-signature-fr",
+  "page": 32,
+  "position": 1
+ },
+ {
+  "brand": "Oxdog",
+  "model": "HYPER TOUR X",
+  "slug": "oxdog-hyper-tour-x",
+  "page": 33,
+  "position": 1
+ },
+ {
+  "brand": "Oxdog",
+  "model": "NEXTGEN ULTIMATE",
+  "slug": "oxdog-nextgen-ultimate",
+  "page": 33,
+  "position": 2
+ },
+ {
+  "brand": "Oxdog",
+  "model": "ULTIMATE TOUR X",
+  "slug": "oxdog-ultimate-tour-x",
+  "page": 34,
+  "position": 1
+ },
+ {
+  "brand": "Pallap",
+  "model": "EVOFORCE BRIGHTSTAR",
+  "slug": "pallap-evoforce-brightstar",
+  "page": 35,
+  "position": 1
+ },
+ {
+  "brand": "Pallap",
+  "model": "EVOFORCE DARKSTAR",
+  "slug": "pallap-evoforce-darkstar",
+  "page": 35,
+  "position": 2
+ },
+ {
+  "brand": "Pallap",
+  "model": "EVOFORCE ELITE",
+  "slug": "pallap-evoforce-elite",
+  "page": 36,
+  "position": 1
+ },
+ {
+  "brand": "Pallap",
+  "model": "EVOFORCE PRO",
+  "slug": "pallap-evoforce-pro",
+  "page": 36,
+  "position": 2
+ },
+ {
+  "brand": "Pallap",
+  "model": "EVOFORCE TEAM",
+  "slug": "pallap-evoforce-team",
+  "page": 37,
+  "position": 1
+ },
+ {
+  "brand": "Pallap",
+  "model": "PALLAP JR BLEUE",
+  "slug": "pallap-pallap-jr-bleue",
+  "page": 37,
+  "position": 2
+ },
+ {
+  "brand": "Pallap",
+  "model": "PALLAP JR ROSE",
+  "slug": "pallap-pallap-jr-rose",
+  "page": 38,
+  "position": 1
+ },
+ {
+  "brand": "Pallap",
+  "model": "POWER ELITE",
+  "slug": "pallap-power-elite",
+  "page": 38,
+  "position": 2
+ },
+ {
+  "brand": "Pallap",
+  "model": "POWER PRO",
+  "slug": "pallap-power-pro",
+  "page": 39,
+  "position": 1
+ },
+ {
+  "brand": "Pallap",
+  "model": "POWER STAR",
+  "slug": "pallap-power-star",
+  "page": 39,
+  "position": 2
+ },
+ {
+  "brand": "Pallap",
+  "model": "POWER TEAM",
+  "slug": "pallap-power-team",
+  "page": 40,
+  "position": 1
+ },
+ {
+  "brand": "Pallap",
+  "model": "VELOCITY PRO",
+  "slug": "pallap-velocity-pro",
+  "page": 40,
+  "position": 2
+ },
+ {
+  "brand": "Pallap",
+  "model": "VELOCITY TEAM",
+  "slug": "pallap-velocity-team",
+  "page": 41,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "ASTRA",
+  "slug": "siux-astra",
+  "page": 42,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "DIABLO ELITE",
+  "slug": "siux-diablo-elite",
+  "page": 42,
+  "position": 2
+ },
+ {
+  "brand": "Siux",
+  "model": "DIABLO PRO 25",
+  "slug": "siux-diablo-pro-25",
+  "page": 43,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "DIABLO PRO 27 MARINE",
+  "slug": "siux-diablo-pro-27-marine",
+  "page": 43,
+  "position": 2
+ },
+ {
+  "brand": "Siux",
+  "model": "DIABLO PRO 27 METALLIC",
+  "slug": "siux-diablo-pro-27-metallic",
+  "page": 44,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "ELECTRA ELITE",
+  "slug": "siux-electra-elite",
+  "page": 44,
+  "position": 2
+ },
+ {
+  "brand": "Siux",
+  "model": "ELECTRA PRO 27 BLANCHE",
+  "slug": "siux-electra-pro-27-blanche",
+  "page": 45,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "ELECTRA PRO 27 ROUGE",
+  "slug": "siux-electra-pro-27-rouge",
+  "page": 45,
+  "position": 2
+ },
+ {
+  "brand": "Siux",
+  "model": "FENIX ELITE",
+  "slug": "siux-fenix-elite",
+  "page": 46,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "FENIX ELITE 2026",
+  "slug": "siux-fenix-elite-2026",
+  "page": 46,
+  "position": 2
+ },
+ {
+  "brand": "Siux",
+  "model": "FENIX PRO NOIRE",
+  "slug": "siux-fenix-pro-noire",
+  "page": 47,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "FENIX PRO VIOLETTE",
+  "slug": "siux-fenix-pro-violette",
+  "page": 47,
+  "position": 2
+ },
+ {
+  "brand": "Siux",
+  "model": "PEGASUS ELITE",
+  "slug": "siux-pegasus-elite",
+  "page": 48,
+  "position": 1
+ },
+ {
+  "brand": "Siux",
+  "model": "VALKIRIA ELITE",
+  "slug": "siux-valkiria-elite",
+  "page": 48,
+  "position": 2
+ },
+ {
+  "brand": "Siux",
+  "model": "VALKIRIA PRO",
+  "slug": "siux-valkiria-pro",
+  "page": 49,
+  "position": 1
+ },
+ {
+  "brand": "Tecnifibre",
+  "model": "BOMBA MAX",
+  "slug": "tecnifibre-bomba-max",
+  "page": 50,
+  "position": 1
+ },
+ {
+  "brand": "Tecnifibre",
+  "model": "BOMBA SOFT",
+  "slug": "tecnifibre-bomba-soft",
+  "page": 50,
+  "position": 2
+ },
+ {
+  "brand": "Tecnifibre",
+  "model": "BOMBA SPEED",
+  "slug": "tecnifibre-bomba-speed",
+  "page": 51,
+  "position": 1
+ },
+ {
+  "brand": "Tecnifibre",
+  "model": "CURVA POWER",
+  "slug": "tecnifibre-curva-power",
+  "page": 51,
+  "position": 2
+ },
+ {
+  "brand": "Tecnifibre",
+  "model": "CURVA SOFT",
+  "slug": "tecnifibre-curva-soft",
+  "page": 52,
+  "position": 1
+ },
+ {
+  "brand": "Tecnifibre",
+  "model": "CURVA SPEED",
+  "slug": "tecnifibre-curva-speed",
+  "page": 52,
+  "position": 2
+ },
+ {
+  "brand": "Tecnifibre",
+  "model": "CURVA TEAM",
+  "slug": "tecnifibre-curva-team",
+  "page": 53,
+  "position": 1
+ },
+ {
+  "brand": "Wilson",
+  "model": "BELA LS V3 PADEL 2",
+  "slug": "wilson-bela-ls-v3-padel-2",
+  "page": 54,
+  "position": 1
+ },
+ {
+  "brand": "Wilson",
+  "model": "BLADE LS ROSE",
+  "slug": "wilson-blade-ls-rose",
+  "page": 54,
+  "position": 2
+ },
+ {
+  "brand": "Wilson",
+  "model": "BLADE LS V4 VERTE",
+  "slug": "wilson-blade-ls-v4-verte",
+  "page": 55,
+  "position": 1
+ },
+ {
+  "brand": "Wilson",
+  "model": "BLADE V4 VERT FONCE",
+  "slug": "wilson-blade-v4-vert-fonce",
+  "page": 55,
+  "position": 2
+ },
+ {
+  "brand": "Wilson",
+  "model": "DEFY LS V1 2025",
+  "slug": "wilson-defy-ls-v1-2025",
+  "page": 56,
+  "position": 1
+ },
+ {
+  "brand": "Wilson",
+  "model": "DEFY PRO V1 SE 26",
+  "slug": "wilson-defy-pro-v1-se-26",
+  "page": 56,
+  "position": 2
+ },
+ {
+  "brand": "Wilson",
+  "model": "DEFY V1 2025",
+  "slug": "wilson-defy-v1-2025",
+  "page": 57,
+  "position": 1
+ },
+ {
+  "brand": "Wilson",
+  "model": "DEFY V1 SE 2",
+  "slug": "wilson-defy-v1-se-2",
+  "page": 57,
+  "position": 2
+ },
+ {
+  "brand": "Wilson",
+  "model": "ENDURE PRO V1",
+  "slug": "wilson-endure-pro-v1",
+  "page": 58,
+  "position": 1
+ }
+]

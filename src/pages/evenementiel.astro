@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { club } from '../data/club';
+import hero from '../assets/photos/evenementiel.jpg';
+import imgPro from '../assets/photos/seminaire-2.jpg';
+import imgPart from '../assets/photos/club-house-mezzanine.jpg';
+---
+<Base title="Événementiel" description="Organisez votre événement à Padel Horizon (Sucy-en-Brie) : team building, séminaire, CSE, anniversaire, pot de départ ou privatisation du centre.">
+  <PageHero image={hero} eyebrow="Le club" title="Événementiel"
+    lead="Padel Horizon, votre centre multiraquettes en Île-de-France : le lieu idéal pour vos événements d’entreprise, anniversaires et soirées privées." />
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="card photo-card reveal">
+        <div class="ph"><Image src={imgPro} alt="La salle de séminaire" widths={[500, 900]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+        <div class="body">
+          <span class="tag tag--red">Entreprises</span>
+          <h2 class="h3">Renforcez les liens de votre équipe</h2>
+          <p class="muted">Team building, séminaire, conférence, mais aussi offre CSE ou partenariat : Padel Horizon répond à votre demande.</p>
+          <div class="btn-row" style="margin-top:14px">
+            <a class="btn btn--sm btn--navy" href="/entreprises/">Les offres entreprises</a>
+            <a class="btn btn--sm btn--ghost" style="color:var(--navy)" href="/la-salle-de-seminaire/">La salle de séminaire</a>
+          </div>
+        </div>
+      </div>
+      <div class="card photo-card reveal">
+        <div class="ph"><Image src={imgPart} alt="Le club house" widths={[500, 900]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+        <div class="body">
+          <span class="tag">Particuliers</span>
+          <h2 class="h3">Une soirée, un anniversaire, un pot de départ ?</h2>
+          <p class="muted">Ou simplement l’envie de privatiser le centre entre amis : la Team PH est à votre disposition pour organiser l’événement que vous souhaitez.</p>
+          <div class="btn-row" style="margin-top:14px">
+            <a class="btn btn--sm" href={`mailto:${club.email}?subject=${encodeURIComponent('Événement privé')}`}><Icon name="mail" /> Nous contacter</a>
+            <a class="btn btn--sm btn--ghost" style="color:var(--navy)" href={`tel:${club.phoneIntl}`}><Icon name="phone" /> {club.phone}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.25rem; color: var(--navy); margin: 8px 0 4px; }
+</style>

@@ -1,0 +1,484 @@
+---
+/**
+ * Catalogue du pro shop (raquettes ou chaussures), d'après l'inventaire du club
+ * (src/data/proshop.json, généré par scripts/import-inventaire.py).
+ * Selon club.proshop.paiementEnLigne : « Réserver » (e-mail pré-rempli, paiement au club)
+ * ou « Ajouter au panier » (src/scripts/cart.ts, paiement en ligne). Article en rupture : « Commander » par e-mail.
+ */
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { club } from '../data/club';
+import shop from '../data/proshop.json';
+
+interface Props { kind: 'rackets' | 'shoes' }
+const { kind } = Astro.props;
+const isShoe = kind === 'shoes';
+
+type Size = { size: string; qty: number };
+type Item = {
+  brand: string; model: string; slug: string; qty: number;
+  price: number | null; was: number | null; off: number | null;
+  gender?: string; sizes?: Size[];
+};
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/{raquettes,chaussures}/*.jpg', { eager: true });
+// Photos ajoutées dans la colonne « photo » du Google Sheet (téléchargées au build, prioritaires).
+const sheetPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos-sheet/*/*.{jpg,png,webp}', { eager: true });
+const folder = isShoe ? 'chaussures' : 'raquettes';
+const photoOf = (slug: string) =>
+  (['jpg', 'png', 'webp'].map((x) => sheetPhotos[`../assets/photos-sheet/${folder}/${slug}.${x}`]).find(Boolean) ?? photos[`../assets/${folder}/${slug}.jpg`])?.default;
+
+// « PREMURA 3 LEBRON NV » → « Premura 3 Lebron NV » : sigles et références (NV, 26I, 1.5) gardés tels quels.
+const nice = (s: string) => s.split(/\s+/).map((w) => (w.length <= 2 || /\d/.test(w) ? w : w[0] + w.slice(1).toLowerCase())).join(' ');
+const items = (shop[kind] as Item[])
+  .map((r) => {
+    const sizes = (r.sizes ?? []).filter((s) => s.qty > 0);
+    return { ...r, label: nice(r.model), inStock: r.qty > 0, sizes };
+  })
+  .sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.brand.localeCompare(b.brand) || a.label.localeCompare(b.label, 'fr'));
+const thumbs = Object.fromEntries(await Promise.all(items.map(async (r) => {
+  const p = photoOf(r.slug);
+  return [r.slug, p ? (await getImage({ src: p, width: 128, format: 'webp' })).src : ''];
+})));
+const brands = [...new Set(items.map((r) => r.brand))].sort();
+const prices = items.map((r) => r.price).filter((p): p is number => p != null);
+const pMin = Math.floor(Math.min(...prices) / 10) * 10;
+const pMax = Math.ceil(Math.max(...prices) / 10) * 10;
+const sizeValue = (s: string) => parseFloat(s) + ({ '½': 0.5, '⅓': 0.33, '⅔': 0.66 }[s.slice(2)] ?? 0);
+const allSizes = [...new Set(items.flatMap((r) => r.sizes.map((s) => s.size)))].sort((a, b) => sizeValue(a) - sizeValue(b));
+const updated = new Date(shop.updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Prix du shop toujours avec centimes (425,00 € comme 349,90 €).
+const euro = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 }).format(n);
+const mailto = (subject: string, body: string) =>
+  `mailto:${club.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// Article en rupture de stock : commande par e-mail.
+const orderMail = (r: (typeof items)[number]) => {
+  const what = `${isShoe ? 'les chaussures' : 'la raquette'} ${r.brand} ${r.label}${r.price != null ? ` (${euro(r.price)})` : ''}`;
+  return mailto(`Commande ${isShoe ? 'chaussures' : 'raquette'} ${r.brand} ${r.label}`,
+    `Bonjour,\n\nJe souhaite commander ${what}.${isShoe ? '\n\nMa pointure :' : ''}\n\nMon nom et téléphone :\n\nMerci !`);
+};
+const stock = (r: (typeof items)[number]) =>
+  !r.inStock ? { cls: 'out', text: 'Sur commande' } : !isShoe && r.qty === 1 ? { cls: 'last', text: 'Dernière pièce' } : { cls: 'in', text: 'En stock' };
+const STEP = 12;
+const pay = club.proshop.paiementEnLigne;
+---
+<div class="catalog" data-step={STEP} data-kind={kind} data-pay={pay ? '1' : '0'} data-email={club.email}>
+  <div class="tools">
+    <div class="chips" role="group" aria-label="Filtrer par marque">
+      <button type="button" class="chip is-on" data-brand="" aria-pressed="true">Toutes <span>{items.length}</span></button>
+      {brands.map((b) => (
+        <button type="button" class="chip" data-brand={b} aria-pressed="false">{b} <span>{items.filter((r) => r.brand === b).length}</span></button>
+      ))}
+    </div>
+    <div class="row">
+      <label class="search">
+        <input type="search" aria-label={isShoe ? 'Rechercher une chaussure' : 'Rechercher une raquette'}
+          placeholder={isShoe ? 'Rechercher un modèle (Premura, Hack…)' : 'Rechercher un modèle (Viper, Metalbone…)'} autocomplete="off" />
+      </label>
+      {isShoe && (
+        <label class="size-pick">Ma pointure
+          <select data-size>
+            <option value="">Toutes</option>
+            {allSizes.map((s) => <option value={s}>{s}</option>)}
+          </select>
+        </label>
+      )}
+      <div class="range" data-range data-lo={pMin} data-hi={pMax}>
+        <div class="range-head">
+          <span class="range-label">Prix</span>
+          <label class="num"><input type="number" inputmode="numeric" min={pMin} max={pMax} step="1" value={pMin} data-nmin aria-label="Prix minimum en euros" /> €</label>
+          <span class="dash">–</span>
+          <label class="num"><input type="number" inputmode="numeric" min={pMin} max={pMax} step="1" value={pMax} data-nmax aria-label="Prix maximum en euros" /> €</label>
+        </div>
+        <div class="range-track">
+          <input type="range" min={pMin} max={pMax} step="10" value={pMin} data-pmin aria-label="Prix minimum" tabindex="-1" />
+          <input type="range" min={pMin} max={pMax} step="10" value={pMax} data-pmax aria-label="Prix maximum" tabindex="-1" />
+        </div>
+      </div>
+      <label class="toggle"><input type="checkbox" data-instock /> En stock uniquement</label>
+    </div>
+    <div class="count-row">
+      <p class="count" aria-live="polite"><b>{items.length}</b> {isShoe ? 'modèles' : 'raquettes'}</p>
+      <label class="sort">Trier par
+        <select data-sort>
+          <option value="">Disponibilité</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <ul class="grid-r">
+    {items.map((r, i) => {
+      const st = stock(r);
+      return (
+        <li class="item" data-slug={r.slug} data-brand={r.brand} data-text={`${r.brand} ${r.label} ${r.gender ?? ''}`.toLowerCase()}
+          data-instock={r.inStock ? '1' : '0'} data-sizes={r.sizes.map((s) => s.size).join(' ')} data-price={r.price ?? ''} hidden={i >= STEP}>
+          <div class={`ph ${isShoe ? 'ph--shoe' : ''}`}>
+            <span class={`stock ${st.cls}`}>{st.text}</span>
+            <span class="off" hidden={!r.off}>{r.off ? `-${r.off} %` : ''}</span>
+            {photoOf(r.slug)
+              ? <Image src={photoOf(r.slug)!} alt={`${isShoe ? 'Chaussures de padel' : 'Raquette de padel'} ${r.brand} ${r.label}`} widths={[220, 360]} sizes="(min-width: 1100px) 260px, (min-width: 640px) 30vw, 46vw" loading="lazy" />
+              : <span class="nophoto"><Icon name={isShoe ? 'bag' : 'racket'} /> Photo à venir</span>}
+          </div>
+          <div class="body">
+            <p class="brand">{r.brand}{r.gender && <span class="gender"> · {r.gender}</span>}</p>
+            <h3 class="name">{r.label}</h3>
+            {isShoe && (
+              <div class="sizes" role="group" aria-label="Choisir la pointure">{r.sizes.map((s) => (
+                <button type="button" data-s={s.size} data-q={s.qty} aria-pressed="false">{s.size}</button>
+              ))}</div>
+            )}
+            <p class="price">
+              <b class={r.price == null ? 'ask' : ''}>{r.price != null ? euro(r.price) : 'Prix au club'}</b>
+              <s hidden={!r.was}>{r.was ? euro(r.was) : ''}</s>
+            </p>
+            <button type="button" class="btn btn--sm add" data-add data-kind={isShoe ? 'shoe' : 'racket'} data-slug={r.slug}
+              data-brand={r.brand} data-name={r.label} data-price={r.price ?? ''} data-img={thumbs[r.slug]} data-max={r.qty}
+              hidden={!(r.inStock && r.price != null)}>
+              {pay
+                ? <Fragment><Icon name="cart" /> <span class="long">Ajouter au panier</span><span class="short">Ajouter</span></Fragment>
+                : <Fragment><Icon name="mail" /> <span class="long">Réserver</span><span class="short">Réserver</span></Fragment>}
+            </button>
+            <a class="btn btn--sm btn--navy order" href={orderMail(r)} hidden={r.inStock && r.price != null}>Commander</a>
+            {isShoe && <p class="pick" hidden>Choisissez votre pointure</p>}
+            <a class="btn btn--sm btn--ghost contact" href={`tel:${club.phoneIntl}`}><Icon name="phone" /> <span class="long">Contacter le club</span><span class="short">Contacter</span></a>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <p class="empty" hidden>Rien ne correspond à votre recherche. <a href={`tel:${club.phoneIntl}`}>Appelez le club</a> : la Team PH vous conseille et peut commander pour vous.</p>
+  <div class="more-row"><button type="button" class="btn btn--navy more">Voir plus</button></div>
+
+  <p class="notice">
+    Prix Padel Horizon. Prix barré : prix de vente initial. Stock du {updated}.
+    {pay ? 'Ajoutez vos articles au panier, payez en ligne et récupérez-les au pro shop du club.'
+      : 'Réservez par e-mail : l’article est mis de côté, vous le payez et le récupérez au pro shop du club.'}
+  </p>
+</div>
+
+<script>
+  import { addToCart, getCart, itemKey, euro } from '../scripts/cart';
+  import { liveShop, type LiveRacket, type LiveShoe } from '../scripts/shop-live';
+
+  document.querySelectorAll<HTMLElement>('.catalog').forEach((root) => {
+    const step = Number(root.dataset.step) || 12;
+    const items = [...root.querySelectorAll<HTMLElement>('.item')];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
+    const input = root.querySelector<HTMLInputElement>('input[type=search]')!;
+    const inStock = root.querySelector<HTMLInputElement>('[data-instock]')!;
+    const sizeSel = root.querySelector<HTMLSelectElement>('[data-size]');
+    const range = root.querySelector<HTMLElement>('[data-range]')!;
+    const pmin = range.querySelector<HTMLInputElement>('[data-pmin]')!;
+    const pmax = range.querySelector<HTMLInputElement>('[data-pmax]')!;
+    const nmin = range.querySelector<HTMLInputElement>('[data-nmin]')!;
+    const nmax = range.querySelector<HTMLInputElement>('[data-nmax]')!;
+    const more = root.querySelector<HTMLButtonElement>('.more')!;
+    const sortSel = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const list = root.querySelector<HTMLElement>('.grid-r')!;
+    // Ordre d'origine (en stock d'abord, puis marque) pour revenir au tri « Disponibilité ».
+    items.forEach((el, i) => (el.dataset.order = String(i)));
+    const count = root.querySelector('.count b')!;
+    const empty = root.querySelector<HTMLElement>('.empty')!;
+    const lo = Number(range.dataset.lo), hi = Number(range.dataset.hi);
+    let brand = '';
+    let limit = step;
+    // Tranche de prix choisie (curseur ou saisie) : fa = minimum, fb = maximum.
+    let fa = lo, fb = hi;
+    const clamp = (n: number) => Math.min(hi, Math.max(lo, n));
+
+    // Met le curseur et les champs à jour ; un champ en cours de saisie n'est pas réécrit.
+    const paint = () => {
+      range.style.setProperty('--a', `${((fa - lo) / (hi - lo)) * 100}%`);
+      range.style.setProperty('--b', `${((fb - lo) / (hi - lo)) * 100}%`);
+      pmin.value = String(fa);
+      pmax.value = String(fb);
+      if (document.activeElement !== nmin) nmin.value = String(fa);
+      if (document.activeElement !== nmax) nmax.value = String(fb);
+      // Le curseur du haut reste attrapable quand les deux se touchent à droite.
+      pmin.style.zIndex = fa > hi - (hi - lo) * 0.1 ? '3' : '';
+    };
+    // Curseur double : le minimum ne dépasse jamais le maximum.
+    const fromSlider = (moved: HTMLInputElement) => {
+      let a = Number(pmin.value), b = Number(pmax.value);
+      if (a > b) { if (moved === pmin) b = a; else a = b; }
+      fa = a; fb = b;
+      paint();
+    };
+    // Saisie : filtre au fil de la frappe ; à la validation, valeurs remises dans l'ordre.
+    const fromTyping = (final: boolean) => {
+      const a = nmin.value === '' ? lo : clamp(Math.round(Number(nmin.value)));
+      const b = nmax.value === '' ? hi : clamp(Math.round(Number(nmax.value)));
+      if (Number.isNaN(a) || Number.isNaN(b)) return;
+      [fa, fb] = a <= b ? [a, b] : final ? [b, a] : [a, a];
+      if (final) { nmin.value = String(fa); nmax.value = String(fb); }
+      paint();
+    };
+
+    const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const render = () => {
+      const q = norm(input.value);
+      const size = sizeSel?.value ?? '';
+      const a = fa, b = fb;
+      const match = items.filter((el) => {
+        const price = Number(el.dataset.price);
+        return (!brand || el.dataset.brand === brand) &&
+          (!inStock.checked || el.dataset.instock === '1') &&
+          (!size || (el.dataset.sizes || '').split(' ').includes(size)) &&
+          (!el.dataset.price || (price >= a && price <= b)) &&
+          (!q || q.split(/\s+/).every((w) => norm(el.dataset.text || '').includes(w)));
+      });
+      items.forEach((el) => (el.hidden = true));
+      // Pointure choisie dans le filtre : présélectionnée sur chaque chaussure.
+      if (size) items.forEach((el) => pick(el, size));
+      // Tri : par prix (sans prix en dernier), sinon ordre d'origine ; les cartes sont réordonnées dans la page.
+      const dir = sortSel.value === 'asc' ? 1 : sortSel.value === 'desc' ? -1 : 0;
+      const price = (el: HTMLElement) => (el.dataset.price ? Number(el.dataset.price) : null);
+      const order = (el: HTMLElement) => Number(el.dataset.order);
+      match.sort((x, y) => {
+        if (!dir) return order(x) - order(y);
+        const px = price(x), py = price(y);
+        if (px == null || py == null) return px == null ? (py == null ? 0 : 1) : -1;
+        return (px - py) * dir || order(x) - order(y);
+      });
+      const sorted = dir ? match : [...items].sort((x, y) => order(x) - order(y));
+      if (dir) list.append(...match, ...items.filter((el) => !match.includes(el)));
+      else list.append(...sorted);
+      match.slice(0, limit).forEach((el) => (el.hidden = false));
+      count.textContent = String(match.length);
+      empty.hidden = match.length > 0;
+      more.hidden = match.length <= limit;
+      more.textContent = `Voir plus (${match.length - limit})`;
+    };
+    const reset = () => { limit = step; render(); };
+
+    // Choix de la pointure sur une carte chaussure.
+    const pick = (el: HTMLElement, size: string) => {
+      el.querySelectorAll<HTMLButtonElement>('.sizes button').forEach((b) => {
+        const on = b.dataset.s === size;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      const p = el.querySelector<HTMLElement>('.pick');
+      if (p) p.hidden = true;
+    };
+
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const sizeBtn = t.closest<HTMLButtonElement>('.sizes button');
+      if (sizeBtn) { pick(sizeBtn.closest('.item')!, sizeBtn.dataset.s!); return; }
+      const add = t.closest<HTMLButtonElement>('[data-add]');
+      if (!add) return;
+      const el = add.closest<HTMLElement>('.item')!;
+      const d = add.dataset;
+      let size: string | undefined;
+      let max = Number(d.max);
+      if (d.kind === 'shoe') {
+        const chosen = el.querySelector<HTMLButtonElement>('.sizes button.is-on');
+        if (!chosen) {
+          const p = el.querySelector<HTMLElement>('.pick')!;
+          p.hidden = false;
+          p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake');
+          return;
+        }
+        size = chosen.dataset.s;
+        max = Number(chosen.dataset.q);
+      }
+      // Paiement en ligne coupé : e-mail de réservation pré-rempli (article, prix, pointure), paiement au club.
+      if (root.dataset.pay !== '1') {
+        const what = `${d.kind === 'shoe' ? 'les chaussures' : 'la raquette'} ${d.brand} ${d.name}${size ? `, pointure ${size}` : ''}${d.price ? ` (${euro(Number(d.price))})` : ''}`;
+        const subject = `Réservation ${d.kind === 'shoe' ? 'chaussures' : 'raquette'} ${d.brand} ${d.name}${size ? ` (${size})` : ''}`;
+        const le = d.kind === 'shoe' ? 'les' : 'la';
+        const body = `Bonjour,\n\nJe souhaite réserver ${what} au pro shop.\n\nJe passerai ${le} récupérer et ${le} payer au club le :\n\nMon nom et téléphone :\n\nMerci !`;
+        location.href = `mailto:${root.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      const ok = addToCart({ kind: d.kind as 'racket' | 'shoe', slug: d.slug!, size, brand: d.brand!, name: d.name!, price: Number(d.price), img: d.img || undefined, max });
+      if (ok) {
+        dispatchEvent(new CustomEvent('cart:added', { detail: { name: `${d.brand} ${d.name}${size ? ` (${size})` : ''}` } }));
+        add.classList.remove('added'); void add.offsetWidth; add.classList.add('added');
+      } else {
+        const line = getCart().find((l) => l.key === itemKey(d.kind!, d.slug!, size));
+        dispatchEvent(new CustomEvent('cart:added', { detail: { name: `Stock maximum atteint (${line?.qty ?? max}) :` } }));
+      }
+    });
+
+    chips.forEach((c) => c.addEventListener('click', () => {
+      brand = c.dataset.brand || '';
+      chips.forEach((x) => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+      reset();
+    }));
+    input.addEventListener('input', reset);
+    inStock.addEventListener('change', reset);
+    sizeSel?.addEventListener('change', reset);
+    sortSel.addEventListener('change', reset);
+    [pmin, pmax].forEach((r) => r.addEventListener('input', () => { fromSlider(r); reset(); }));
+    [nmin, nmax].forEach((n) => {
+      n.addEventListener('input', () => { fromTyping(false); reset(); });
+      n.addEventListener('change', () => { fromTyping(true); reset(); });
+      n.addEventListener('focus', () => n.select());
+    });
+    more.addEventListener('click', () => { limit += step * 2; render(); });
+    paint();
+    render();
+
+    // Prix et stock à jour (Google Sheet du club) : appliqués dès qu'ils arrivent.
+    const isShoe = root.dataset.kind === 'shoes';
+    liveShop().then((data) => {
+      if (!data) return;
+      const map = new Map<string, LiveRacket | LiveShoe>((isShoe ? data.shoes : data.rackets).map((x) => [x.slug, x]));
+      items.forEach((el) => {
+        const d = map.get(el.dataset.slug!);
+        if (!d) return;
+        const sizes = 'sizes' in d ? d.sizes.filter((x) => x.qty > 0) : [];
+        const qty = 'qty' in d ? d.qty : sizes.reduce((n, x) => n + x.qty, 0);
+        const inStock = qty > 0;
+        el.dataset.price = d.price != null ? String(d.price) : '';
+        el.dataset.instock = inStock ? '1' : '0';
+        const b = el.querySelector<HTMLElement>('.price b')!;
+        b.textContent = d.price != null ? euro(d.price) : 'Prix au club';
+        b.classList.toggle('ask', d.price == null);
+        const was = el.querySelector<HTMLElement>('.price s')!;
+        was.hidden = !d.was;
+        was.textContent = d.was ? euro(d.was) : '';
+        const off = el.querySelector<HTMLElement>('.off')!;
+        off.hidden = !d.off;
+        off.textContent = d.off ? `-${d.off} %` : '';
+        const st = el.querySelector<HTMLElement>('.stock')!;
+        const [cls, text] = !inStock ? ['out', 'Sur commande'] : !isShoe && qty === 1 ? ['last', 'Dernière pièce'] : ['in', 'En stock'];
+        st.className = `stock ${cls}`;
+        st.textContent = text;
+        const add = el.querySelector<HTMLButtonElement>('[data-add]')!;
+        add.hidden = !(inStock && d.price != null);
+        add.dataset.price = d.price != null ? String(d.price) : '';
+        add.dataset.max = String(qty);
+        el.querySelector<HTMLElement>('.order')!.hidden = !add.hidden;
+        if (isShoe) {
+          const box = el.querySelector<HTMLElement>('.sizes')!;
+          const chosen = box.querySelector<HTMLButtonElement>('button.is-on')?.dataset.s;
+          box.innerHTML = '';
+          sizes.forEach((x) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.s = x.size;
+            btn.dataset.q = String(x.qty);
+            btn.textContent = x.size;
+            btn.setAttribute('aria-pressed', String(x.size === chosen));
+            if (x.size === chosen) btn.classList.add('is-on');
+            box.append(btn);
+          });
+          el.dataset.sizes = sizes.map((x) => x.size).join(' ');
+        }
+      });
+      render();
+    });
+  });
+</script>
+
+<style>
+  .tools { display: grid; gap: 14px; margin-bottom: 26px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 0; cursor: pointer; padding: 8px 14px; border-radius: 999px; background: var(--white); color: var(--navy); font: 800 0.86rem/1 var(--font-body); transition: background-color 0.2s, color 0.2s; box-shadow: inset 0 0 0 1px var(--line); }
+  .chip span { font-weight: 600; opacity: 0.6; margin-left: 2px; }
+  .chip:hover { background: #e3e9f1; }
+  .chip.is-on { background: var(--navy); color: var(--white); box-shadow: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .search { flex: 1 1 280px; max-width: 460px; }
+  .search input, .size-pick select { height: 46px; border-radius: 999px; border: 2px solid var(--line); font: 500 0.95rem var(--font-body); color: var(--text); background: var(--white); }
+  .search input { width: 100%; padding: 0 18px; }
+  .search input:focus, .size-pick select:focus { outline: none; border-color: var(--navy); }
+  .size-pick { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; color: var(--navy); font-size: 0.92rem; }
+  .size-pick select { padding: 0 16px; font-weight: 700; color: var(--navy); }
+  .toggle { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--navy); font-size: 0.92rem; cursor: pointer; }
+  .toggle input { width: 18px; height: 18px; accent-color: var(--red); }
+  .count { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .count-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .sort { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--navy); font-size: 0.9rem; }
+  .sort select { height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); font: 700 0.9rem var(--font-body); color: var(--navy); background: var(--white); }
+  .sort select:focus { outline: none; border-color: var(--navy); }
+  .sort select, .size-pick select {
+    -webkit-appearance: none; appearance: none; padding-right: 40px; cursor: pointer;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23003761' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+  }
+  .count b { color: var(--navy); }
+
+  .grid-r { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(12px, 2vw, 22px); grid-template-columns: repeat(auto-fill, minmax(min(46%, 230px), 1fr)); }
+  .item { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+  .item[hidden] { display: none; }
+  .ph { position: relative; background: #fff; aspect-ratio: 4 / 5; display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .ph--shoe { aspect-ratio: 5 / 4; }
+  .ph :global(img) { position: absolute; inset: 34px 18px 8px; width: calc(100% - 36px); height: calc(100% - 42px); object-fit: contain; transition: transform 0.35s ease; }
+  .item:hover .ph :global(img) { transform: scale(1.04); }
+  .nophoto { display: grid; place-items: center; gap: 8px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+  .nophoto :global(svg) { width: 48px; height: 48px; opacity: 0.5; }
+  .stock, .off { position: absolute; top: 12px; z-index: 1; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+  .stock { left: 12px; }
+  .stock.in { background: #e3f4e8; color: #1d7a3b; }
+  .stock.last { background: #fff3d6; color: #8a5a00; }
+  .stock.out { background: #eef1f5; color: var(--muted); }
+  .off { right: 12px; background: var(--red); color: var(--white); }
+  .body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .brand { margin: 0; color: var(--red); font-weight: 800; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .gender { color: var(--muted); }
+  .name { margin: 0; font-family: var(--font-body); font-weight: 800; font-size: 1rem; line-height: 1.25; color: var(--navy); }
+  .sizes { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .sizes :global(button) { border: 0; cursor: pointer; font: 700 0.76rem/1 var(--font-body); color: var(--navy); background: var(--bg-soft); border-radius: 6px; padding: 6px 7px; transition: background-color 0.15s, color 0.15s; }
+  .sizes :global(button:hover) { background: #e3e9f1; }
+  .sizes :global(button.is-on) { background: var(--navy); color: var(--white); }
+  .pick { margin: 0; color: var(--red); font-size: 0.8rem; font-weight: 700; text-align: center; }
+  .pick[hidden], .off[hidden], .price s[hidden], .body .btn[hidden], .sizes:empty { display: none; }
+  .pick.shake { animation: shake 0.35s ease; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .add :global(svg) { width: 17px; height: 17px; }
+  .add.added { animation: added 0.5s ease; }
+  @keyframes added { 40% { transform: scale(0.96); background: #1d7a3b; } }
+
+  /* Filtre de prix : deux curseurs sur la même piste */
+  .range { --a: 0%; --b: 100%; display: grid; gap: 4px; flex: 1 1 300px; max-width: 420px; }
+  .range-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--navy); font-size: 0.9rem; }
+  .num input { width: 78px; height: 38px; padding: 0 10px; border-radius: 10px; border: 2px solid var(--line); font: 700 0.95rem var(--font-body); color: var(--navy); background: var(--white); text-align: right; -moz-appearance: textfield; }
+  .num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .num input:focus { outline: none; border-color: var(--navy); }
+  .dash { color: var(--muted); font-weight: 700; }
+  .range-label { font-weight: 700; color: var(--navy); font-size: 0.92rem; }
+  .range-track { position: relative; flex: 1; height: 28px; }
+  .range-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--line) var(--a), var(--red) var(--a) var(--b), var(--line) var(--b)); }
+  .range-track input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .range-track input::-webkit-slider-runnable-track { background: none; height: 28px; }
+  .range-track input::-moz-range-track { background: none; }
+  .range-track input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: grab; }
+  .range-track input::-moz-range-thumb { pointer-events: auto; width: 16px; height: 16px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: grab; }
+  .range-track input:focus-visible::-webkit-slider-thumb { outline: 3px solid rgba(201, 12, 15, 0.35); }
+  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: auto 0 8px; padding-top: 6px; }
+  .price b { font-size: 1.3rem; color: var(--navy); }
+  .price b.ask { font-size: 1rem; }
+  .price s { color: var(--muted); font-size: 0.88rem; }
+  .body .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.15; padding-inline: 10px; }
+  .contact { color: var(--navy); }
+  .contact :global(svg) { width: 16px; height: 16px; }
+  .short { display: none; }
+
+  .more-row { display: flex; justify-content: center; margin-top: 28px; }
+  .more { color: var(--white); }
+  .more[hidden], .empty[hidden] { display: none; }
+  .empty { text-align: center; color: var(--muted); padding: 24px 0; }
+  .empty a { color: var(--red); }
+  @media (max-width: 520px) {
+    .long { display: none; }
+    .short { display: inline; }
+    .body { padding: 12px 12px 14px; }
+    .ph :global(img) { inset: 36px 10px 6px; width: calc(100% - 20px); height: calc(100% - 42px); }
+    .stock, .off { top: 8px; font-size: 0.62rem; padding: 4px 7px; }
+    .stock { left: 8px; }
+    .off { right: 8px; }
+    .body .btn { font-size: 0.8rem; min-height: 38px; }
+    .price b { font-size: 1.12rem; }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+/** Bandeau final : réservation + application. */
+import { Image } from 'astro:assets';
+import { club } from '../data/club';
+import Icon from './Icon.astro';
+import app from '../assets/brand/app_ph.png';
+import badgeApple from '../assets/brand/badge-app-store.svg';
+import badgeGoogle from '../assets/brand/badge-google-play.png';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Téléchargez notre application',
+  text = 'L’application gratuite Padel Horizon : l’outil idéal pour réserver votre terrain, acheter des sessions, trouver ou créer une partie. Rejoignez la communauté #TeamPH !',
+} = Astro.props;
+---
+<section class="section section--navy app-band">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Réservation</span>
+      <h2>{title}</h2>
+      <p class="lead muted">{text}</p>
+      <div class="badges">
+        <a href={club.links.appStore} target="_blank" rel="noopener"><Image src={badgeApple} alt="Télécharger dans l'App Store" height={48} /></a>
+        <a href={club.links.playStore} target="_blank" rel="noopener"><Image src={badgeGoogle} alt="Disponible sur Google Play" height={48} /></a>
+      </div>
+      <p class="or">ou directement en ligne :</p>
+      <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver un terrain <Icon name="arrow" /></a>
+    </div>
+    <div class="reveal phone"><Image src={app} alt="L'application Padel Horizon sur smartphone" width={460} /></div>
+  </div>
+</section>
+
+<style>
+  .app-band { overflow: hidden; }
+  .or { margin: 22px 0 12px; font-size: 0.9rem; color: var(--muted-on-navy); }
+  .phone { display: flex; justify-content: center; }
+  .phone :global(img) { width: min(100%, 420px); height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.35)); }
+  @media (max-width: 760px) { .phone :global(img) { width: min(60%, 240px); } }
+</style>

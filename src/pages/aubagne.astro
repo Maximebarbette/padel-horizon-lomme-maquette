@@ -1,0 +1,113 @@
+---
+/**
+ * Padel Horizon Aubagne : centre en projet (ouverture prévue en 2027).
+ * Infos tirées des annonces publiques du projet (presse padel, Le Moniteur, page LinkedIn du projet) :
+ * à faire valider par le club, voir docs/audit-et-points-a-valider.md.
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { club } from '../data/club';
+import logo from '../assets/brand/logo-padel-horizon.png';
+
+const figures = [
+  { n: '13', t: 'terrains de padel', d: '10 couverts et 3 en extérieur' },
+  { n: '12 m', t: 'sous plafond', d: 'dans la halle couverte' },
+  { n: '2027', t: 'ouverture prévue', d: 'la date exacte sera annoncée' },
+];
+const extras = ['Une piscine couverte de 25 m', 'Des terrains de beach-volley', 'Des terrains de pétanque', 'Des studios et un espace bureaux / coworking'];
+---
+<Base title="Aubagne : bientôt" bare
+  description="Padel Horizon arrive à Aubagne (Bouches-du-Rhône) : 13 terrains de padel, dont 10 couverts sous 12 m de plafond. Ouverture prévue en 2027.">
+  <section class="soon">
+    <svg class="court" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect x="10" y="10" width="180" height="80" />
+      <line x1="100" y1="6" x2="100" y2="94" class="net" />
+      <line x1="40" y1="10" x2="40" y2="90" /><line x1="160" y1="10" x2="160" y2="90" />
+      <line x1="40" y1="50" x2="160" y2="50" />
+    </svg>
+
+    <div class="wrap inner">
+      <a class="back" href="/"><Icon name="arrow" /> Tous les centres</a>
+      <Image class="logo" src={logo} alt="Padel Horizon" width={420} loading="eager" />
+      <span class="badge"><Icon name="sparkle" /> Bientôt dans le Sud</span>
+      <h1>Padel Horizon arrive à <span>Aubagne</span></h1>
+      <p class="lead">
+        Après Sucy-en-Brie et Lille-Lomme, Padel Horizon prépare un nouveau centre à Aubagne, dans les Bouches-du-Rhône.
+        Un grand complexe dédié au padel, avec des terrains couverts et en extérieur : ouverture prévue en 2027.
+      </p>
+
+      <ul class="figures">
+        {figures.map((f) => (
+          <li><b>{f.n}</b><span>{f.t}</span><small>{f.d}</small></li>
+        ))}
+      </ul>
+
+      <div class="cols">
+        <div class="card-dark">
+          <h2><Icon name="pin" /> Où ?</h2>
+          <p>À Aubagne, à proximité de la zone d’activités des Paluds et des autoroutes A50 et A52.</p>
+        </div>
+        <div class="card-dark">
+          <h2><Icon name="star" /> Autour du padel</h2>
+          <p>Le complexe sportif prévoit aussi :</p>
+          <ul>{extras.map((e) => <li><Icon name="check" /> {e}</li>)}</ul>
+        </div>
+      </div>
+
+      <div class="cta">
+        <p>En attendant l’ouverture, retrouve Padel Horizon dans nos autres centres :</p>
+        <div class="links">
+          <a class="btn" href="/sucy-en-brie/">Sucy-en-Brie (94) <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={club.links.lomme}>Lille-Lomme (59) <Icon name="arrow" /></a>
+        </div>
+      </div>
+
+      <p class="note">Informations issues des annonces du projet, susceptibles d’évoluer d’ici l’ouverture.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .soon {
+    position: relative; overflow: hidden; min-height: 100svh; color: var(--white);
+    padding: clamp(24px, 5vw, 56px) 0 24px;
+    background:
+      radial-gradient(70% 55% at 100% 0%, rgba(255, 140, 40, 0.38) 0%, rgba(201, 12, 15, 0.22) 35%, transparent 70%),
+      radial-gradient(120% 90% at 20% 100%, #0b4f8c 0%, var(--navy) 45%, var(--navy-deep) 100%);
+  }
+  .court { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.08; }
+  .court * { fill: none; stroke: #fff; stroke-width: 0.5; }
+  .court .net { stroke-width: 0.9; stroke-dasharray: 1.2 1; }
+  .inner { position: relative; max-width: 960px; }
+
+  .back { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 22px; color: rgba(255, 255, 255, 0.8); font-weight: 700; font-size: 0.9rem; }
+  .back :global(svg) { width: 16px; height: 16px; transform: rotate(180deg); }
+  .logo { display: block; width: min(260px, 64vw); height: auto; padding: 10px 16px; background: var(--white); border-radius: 14px; box-shadow: var(--shadow); }
+  .badge { display: inline-flex; gap: 8px; align-items: center; margin-top: 26px; padding: 6px 12px; border-radius: 999px; background: var(--red); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .badge :global(svg) { width: 15px; height: 15px; }
+  h1 { margin: 14px 0 12px; color: var(--white); font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1; }
+  h1 span { color: #ffb15c; }
+  .lead { margin: 0 0 28px; max-width: 60ch; font-size: 1.08rem; color: rgba(255, 255, 255, 0.88); }
+
+  .figures { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .figures li { display: grid; padding: 18px 20px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+  .figures b { font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: 1; }
+  .figures span { font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; margin-top: 4px; }
+  .figures small { color: rgba(255, 255, 255, 0.7); }
+
+  .cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-bottom: 28px; }
+  .card-dark { padding: 20px 22px; border-radius: var(--radius); background: rgba(0, 20, 40, 0.45); border: 1px solid rgba(255, 255, 255, 0.12); }
+  .card-dark h2 { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; color: var(--white); font-size: 1.3rem; }
+  .card-dark h2 :global(svg) { width: 20px; height: 20px; color: #ffb15c; }
+  .card-dark p { margin: 0 0 8px; color: rgba(255, 255, 255, 0.85); }
+  .card-dark ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .card-dark li { display: flex; gap: 8px; align-items: center; }
+  .card-dark li :global(svg) { width: 16px; height: 16px; flex: none; color: #7be39a; }
+
+  .cta p { margin: 0 0 12px; font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .links :global(svg) { width: 16px; height: 16px; }
+  .btn--ghost { background: transparent; border: 2px solid rgba(255, 255, 255, 0.6); color: var(--white); }
+  .note { margin: 28px 0 0; font-size: 0.78rem; color: rgba(255, 255, 255, 0.55); }
+</style>

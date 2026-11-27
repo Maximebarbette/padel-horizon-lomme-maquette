@@ -1,0 +1,806 @@
+{
+ "updated": "2026-11-27",
+ "tournaments": [
+  {
+   "id": 6934,
+   "date": "2026-02-10",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 16594,
+   "date": "2026-03-17",
+   "time": null,
+   "type": "P500",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P500 Senior Homme"
+  },
+  {
+   "id": 16715,
+   "date": "2026-03-24",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 66516,
+   "date": "2026-09-25",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66517,
+   "date": "2026-09-26",
+   "time": null,
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 66518,
+   "date": "2026-09-26",
+   "time": null,
+   "type": "P250",
+   "category": "Femme",
+   "age": "Senior",
+   "name": "P250 Senior Femme"
+  },
+  {
+   "id": 66519,
+   "date": "2026-09-29",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 66520,
+   "date": "2026-10-02",
+   "time": null,
+   "type": "P250",
+   "category": "Mixte",
+   "age": "Senior",
+   "name": "P250 Senior Mixte"
+  },
+  {
+   "id": 66521,
+   "date": "2026-10-02",
+   "time": null,
+   "type": "P100",
+   "category": "Mixte",
+   "age": "Senior",
+   "name": "P100 Senior Mixte"
+  },
+  {
+   "id": 66522,
+   "date": "2026-10-02",
+   "time": null,
+   "type": "P50",
+   "category": "Mixte",
+   "age": "Senior",
+   "name": "P50 Senior Mixte"
+  },
+  {
+   "id": 66523,
+   "date": "2026-10-03",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66524,
+   "date": "2026-10-03",
+   "time": null,
+   "type": "P25",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P25 Senior Homme"
+  },
+  {
+   "id": 66526,
+   "date": "2026-10-04",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66525,
+   "date": "2026-10-06",
+   "time": null,
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 66683,
+   "date": "2026-10-08",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66684,
+   "date": "2026-10-08",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66685,
+   "date": "2026-10-09",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 66686,
+   "date": "2026-10-10",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66687,
+   "date": "2026-10-13",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 66688,
+   "date": "2026-10-15",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66689,
+   "date": "2026-10-16",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 66690,
+   "date": "2026-10-16",
+   "time": null,
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 66691,
+   "date": "2026-10-17",
+   "time": null,
+   "type": "P250",
+   "category": "Femme",
+   "age": "Senior",
+   "name": "P250 Senior Femme"
+  },
+  {
+   "id": 66692,
+   "date": "2026-10-17",
+   "time": null,
+   "type": "P25",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P25 Senior Homme"
+  },
+  {
+   "id": 66693,
+   "date": "2026-10-20",
+   "time": "09:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 66694,
+   "date": "2026-10-22",
+   "time": "09:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66695,
+   "date": "2026-10-23",
+   "time": "17:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 66696,
+   "date": "2026-10-23",
+   "time": "17:00",
+   "type": "P25",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P25 Senior Homme"
+  },
+  {
+   "id": 66697,
+   "date": "2026-10-24",
+   "time": "18:00",
+   "type": "P250",
+   "category": "Mixte",
+   "age": "Senior",
+   "name": "P250 Senior Mixte"
+  },
+  {
+   "id": 66698,
+   "date": "2026-10-24",
+   "time": "18:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 66699,
+   "date": "2026-10-27",
+   "time": null,
+   "type": "P500",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P500 Senior Homme"
+  },
+  {
+   "id": 66700,
+   "date": "2026-10-29",
+   "time": "08:45",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66701,
+   "date": "2026-10-30",
+   "time": null,
+   "type": "P100",
+   "category": "Mixte",
+   "age": "Senior",
+   "name": "P100 Senior Mixte"
+  },
+  {
+   "id": 66702,
+   "date": "2026-10-30",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 66703,
+   "date": "2026-10-31",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 67987,
+   "date": "2026-11-03",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 67988,
+   "date": "2026-11-05",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 67989,
+   "date": "2026-11-06",
+   "time": "17:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 PISTA"
+  },
+  {
+   "id": 67990,
+   "date": "2026-11-06",
+   "time": "17:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 PISTA"
+  },
+  {
+   "id": 67992,
+   "date": "2026-11-07",
+   "time": null,
+   "type": "P25",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P25 Senior Homme"
+  },
+  {
+   "id": 67991,
+   "date": "2026-11-07",
+   "time": "18:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 67993,
+   "date": "2026-11-10",
+   "time": null,
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 68347,
+   "date": "2026-11-11",
+   "time": "11:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 67994,
+   "date": "2026-11-12",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 67995,
+   "date": "2026-11-13",
+   "time": "17:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 67996,
+   "date": "2026-11-13",
+   "time": "17:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 67997,
+   "date": "2026-11-14",
+   "time": null,
+   "type": "P500",
+   "category": "Femme",
+   "age": "Senior",
+   "name": "P500 Senior Femme"
+  },
+  {
+   "id": 67998,
+   "date": "2026-11-14",
+   "time": null,
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 67999,
+   "date": "2026-11-14",
+   "time": "12:00",
+   "type": "P500",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P500 Senior Homme"
+  },
+  {
+   "id": 68000,
+   "date": "2026-11-17",
+   "time": "08:30",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 68001,
+   "date": "2026-11-19",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 68002,
+   "date": "2026-11-20",
+   "time": "17:00",
+   "type": "P250",
+   "category": "Mixte",
+   "age": "Senior",
+   "name": "P250 Senior Mixte"
+  },
+  {
+   "id": 68003,
+   "date": "2026-11-20",
+   "time": "17:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 68004,
+   "date": "2026-11-21",
+   "time": null,
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 68005,
+   "date": "2026-11-21",
+   "time": null,
+   "type": "P25",
+   "category": "Homme",
+   "age": "11/12 ans",
+   "name": "Challenge JIDF U10/U12"
+  },
+  {
+   "id": 68006,
+   "date": "2026-11-21",
+   "time": "12:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "13/14 ans",
+   "name": "Challenge JIDF U14"
+  },
+  {
+   "id": 68173,
+   "date": "2026-11-21",
+   "time": "12:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "17/18 ans",
+   "name": "Challenge JIDF U16/U18"
+  },
+  {
+   "id": 68007,
+   "date": "2026-11-24",
+   "time": "08:30",
+   "type": "P500",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P500 Senior Homme"
+  },
+  {
+   "id": 68008,
+   "date": "2026-11-26",
+   "time": "09:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 68009,
+   "date": "2026-11-27",
+   "time": "17:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 68010,
+   "date": "2026-11-27",
+   "time": "17:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 68011,
+   "date": "2026-11-28",
+   "time": "18:00",
+   "type": "P100",
+   "category": "Femme",
+   "age": "Senior",
+   "name": "P100 Senior Femme"
+  },
+  {
+   "id": 68012,
+   "date": "2026-11-28",
+   "time": "18:00",
+   "type": "P25",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P25 Senior Homme"
+  },
+  {
+   "id": 68338,
+   "date": "2026-12-01",
+   "time": "08:30",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 68339,
+   "date": "2026-12-03",
+   "time": "08:30",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 77172,
+   "date": "2026-12-04",
+   "time": "17:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 77173,
+   "date": "2026-12-04",
+   "time": "17:00",
+   "type": "P250",
+   "category": "Mixte",
+   "age": "Senior",
+   "name": "P250 Senior Mixte"
+  },
+  {
+   "id": 76912,
+   "date": "2026-12-05",
+   "time": "12:00",
+   "type": "P25",
+   "category": "Homme",
+   "age": "11/12 ans",
+   "name": "Challenge JIDF U10/U12"
+  },
+  {
+   "id": 77174,
+   "date": "2026-12-05",
+   "time": "12:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "13/14 ans",
+   "name": "P50 13/14 ans Homme"
+  },
+  {
+   "id": 77175,
+   "date": "2026-12-05",
+   "time": "12:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "15/16 ans",
+   "name": "P100 15/16 ans Homme"
+  },
+  {
+   "id": 77176,
+   "date": "2026-12-05",
+   "time": "18:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 77177,
+   "date": "2026-12-08",
+   "time": "08:30",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 77178,
+   "date": "2026-12-10",
+   "time": "08:30",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 77179,
+   "date": "2026-12-11",
+   "time": "17:00",
+   "type": "P25",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P25 Senior Homme"
+  },
+  {
+   "id": 77180,
+   "date": "2026-12-11",
+   "time": "17:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 77181,
+   "date": "2026-12-12",
+   "time": "12:00",
+   "type": "P500",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P500 Senior Homme"
+  },
+  {
+   "id": 77182,
+   "date": "2026-12-12",
+   "time": "18:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 77512,
+   "date": "2026-12-15",
+   "time": "08:30",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 77513,
+   "date": "2026-12-17",
+   "time": "08:30",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 77514,
+   "date": "2026-12-18",
+   "time": "17:00",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 77515,
+   "date": "2026-12-19",
+   "time": "18:00",
+   "type": "P100",
+   "category": "Femme",
+   "age": "Senior",
+   "name": "P100 Senior Femme"
+  },
+  {
+   "id": 77516,
+   "date": "2026-12-19",
+   "time": "18:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 77517,
+   "date": "2026-12-22",
+   "time": "08:30",
+   "type": "P500",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P500 Senior Homme"
+  },
+  {
+   "id": 77518,
+   "date": "2026-12-24",
+   "time": "08:30",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 77519,
+   "date": "2026-12-26",
+   "time": "18:00",
+   "type": "P50",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P50 Senior Homme"
+  },
+  {
+   "id": 77520,
+   "date": "2026-12-26",
+   "time": "18:00",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 77521,
+   "date": "2026-12-29",
+   "time": "08:30",
+   "type": "P250",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P250 Senior Homme"
+  },
+  {
+   "id": 77522,
+   "date": "2026-12-31",
+   "time": "08:30",
+   "type": "P100",
+   "category": "Homme",
+   "age": "Senior",
+   "name": "P100 Senior Homme"
+  },
+  {
+   "id": 67908,
+   "date": "2027-03-05",
+   "time": null,
+   "type": "P1000",
+   "category": "Femme",
+   "age": "Senior",
+   "name": "P1000 Senior Femme"
+  }
+ ]
+}

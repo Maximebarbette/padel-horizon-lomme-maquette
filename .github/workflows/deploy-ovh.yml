@@ -1,0 +1,71 @@
+# Mise en ligne du site sur l'hébergement OVH (version OVH, voir docs/ovh.md).
+# GitHub construit le site puis le dépose par FTP dans le dossier « nouveau-site » de l'hébergement.
+# Déclenchée : à chaque modification validée sur la branche main, par le bouton « Publier » du site, et chaque nuit.
+# Tant que les accès OVH ne sont pas enregistrés dans GitHub, le site est seulement construit (rien n'est déposé).
+name: Mise en ligne OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *' # 3 h UTC (4 h à Paris l'hiver) ; ne fonctionne que depuis la branche principale du dépôt
+
+concurrency:
+  group: mise-en-ligne-ovh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mise-en-ligne:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
+
+      - name: Construction du site
+        run: npm run build
+        env:
+          PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}
+          PROSHOP_SHEET_ID: ${{ vars.PROSHOP_SHEET_ID }} # Google Sheet du pro shop (vide = celui écrit dans src/lib/inventaire.mjs)
+
+      - name: Dépôt chez OVH
+        env:
+          HOTE: ${{ secrets.OVH_FTP_HOST }}
+          UTILISATEUR: ${{ secrets.OVH_FTP_USER }}
+          MOT_DE_PASSE: ${{ secrets.OVH_FTP_PASSWORD }}
+          PROTOCOLE: ${{ vars.OVH_FTP_PROTOCOL || 'sftp' }}
+          DOSSIER: ${{ vars.OVH_FTP_DIR }}
+          INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}
+        run: |
+          if [ -z "$HOTE" ] || [ -z "$UTILISATEUR" ] || [ -z "$MOT_DE_PASSE" ] || [ -z "$DOSSIER" ]; then
+            echo "Accès OVH pas encore enregistrés dans GitHub : le site est construit, rien n'est déposé."
+            exit 0
+          fi
+          # Sécurités : on ne dépose QUE dans un dossier « nouveau-site » (jamais à la racine de WordPress),
+          # et jamais une maquette non indexable sur le vrai site (elle interdirait Google, Lomme comprise).
+          case "$DOSSIER" in */nouveau-site|nouveau-site) ;; *) echo "OVH_FTP_DIR doit se terminer par « nouveau-site »."; exit 1 ;; esac
+          case "$DOSSIER" in www/*|/www/*) [ "$INDEXABLE" = "true" ] || { echo "Dépôt dans www refusé : PUBLIC_INDEXABLE n'est pas « true »."; exit 1; } ;; esac
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # Fichiers de style et scripts d'abord, pages ensuite : le site ne s'affiche jamais à moitié.
+          # --delete ne s'applique qu'au dossier nouveau-site (jamais au cache des fonctions PHP ni aux anciens styles).
+          lftp -u "$UTILISATEUR","$MOT_DE_PASSE" "$PROTOCOLE://$HOTE" <<FIN
+          set sftp:auto-confirm yes
+          set ftp:ssl-allow yes
+          set net:max-retries 3
+          mkdir -p -f $DOSSIER
+          mirror --reverse --no-perms --parallel=4 dist/_astro $DOSSIER/_astro
+          mirror --reverse --no-perms --parallel=4 --delete --exclude ^_astro/ --exclude ^api/_lib/cache/ dist $DOSSIER
+          bye
+          FIN
+          echo "Site déposé dans $DOSSIER."

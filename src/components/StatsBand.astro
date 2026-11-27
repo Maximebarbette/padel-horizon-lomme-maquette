@@ -1,0 +1,18 @@
+---
+/** Bandeau rouge des atouts du complexe (accueil et installations). */
+import { club } from '../data/club';
+import Icon from './Icon.astro';
+const f = club.facilities;
+---
+<section class="section--red band">
+  <div class="wrap stats">
+    <div class="stat"><Icon name="star" /><strong>Terrains</strong><span>de dernière génération</span></div>
+    <div class="stat"><Icon name="height" /><strong>{f.ceiling}</strong><span>de hauteur sous plafond</span></div>
+    <div class="stat"><Icon name="thermo" /><strong>{f.climate} clims</strong><span>réversibles : chaud l’hiver, frais l’été</span></div>
+    <div class="stat"><Icon name="light" /><strong>LED</strong><span>au plafond, pour les meilleures conditions de jeu</span></div>
+  </div>
+</section>
+
+<style>
+  .band { padding-block: clamp(44px, 6vw, 64px); }
+</style>
