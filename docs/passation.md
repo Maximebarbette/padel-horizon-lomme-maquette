@@ -275,7 +275,6 @@ Ils sont **tous créés par le club** : compte OVH, SFTP, fichier `padel-config.
 
 - **GitHub :** Anthony ne figure plus dans les accès du dépôt, ni dans l'organisation du club.
 - **Google :** le site lit le tableau du club. Anthony n'a plus d'accès en modification sur ce tableau ni sur le dossier des photos.
-- **La maquette d'Anthony** (adresse de démonstration, invisible pour Google) est mise hors ligne après la bascule, pour éviter une copie du site ailleurs.
 
 ## 9. Décisions à prendre pendant l'appel
 
