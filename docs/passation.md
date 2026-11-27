@@ -239,12 +239,51 @@ Le nouveau site est installé **dans le même hébergement que le WordPress**, q
 
 ---
 
-## 8. Décisions à prendre pendant l'appel
+## 8. Fin de la passation : le club seul propriétaire
+
+À la fin de la passation, le site doit appartenir entièrement au club, et **Anthony ne doit plus avoir aucun accès**. Voici ce qu'il faut faire, dans l'ordre.
+
+### 1. Le code (GitHub)
+
+Deux possibilités :
+- **Transfert du dépôt (recommandé).** Anthony transfère le dépôt `padel-horizon-site` au compte ou à l'organisation GitHub du club (Settings → Danger Zone → Transfer ownership). L'historique, les réglages et la mise en ligne automatique sont conservés, et l'ancienne adresse redirige vers la nouvelle.
+- **Nouveau dépôt du club.** Le club crée son propre dépôt et y met le code (copie du dépôt ou ZIP). Anthony supprime ensuite le sien.
+
+Dans les deux cas, le club vérifie la liste des accès (Settings → Collaborators and teams) et **retire Anthony** s'il y apparaît.
+
+### 2. Le stock du pro shop (indispensable avant la mise en ligne)
+
+**Aujourd'hui, le pro shop lit un Google Sheet situé dans le Google Drive d'Anthony.** Tant que c'est le cas, Anthony garde la main sur les prix et le stock affichés sur le site. Le club doit donc reprendre son stock de l'une des deux façons suivantes.
+
+**Option A : le Google Sheet dans le Drive du club** (le plus simple, rien à développer)
+1. Recopier le tableau dans le Google Drive du club, avec les mêmes noms d'onglets (`Raquettes padel`, `Chaussures`) et les mêmes en-têtes de colonnes.
+2. Le partager en « Toute personne disposant du lien : Lecteur ».
+3. Recopier aussi les **photos** liées dans la colonne `photo` dans le Drive du club, et mettre à jour les liens.
+4. Renseigner l'identifiant du nouveau tableau (la partie entre `/d/` et `/edit` dans son adresse) à deux endroits : la variable GitHub `PROSHOP_SHEET_ID` et `padel-config.php` chez OVH. Détail dans `docs/inventaire-google-sheet.md`.
+5. Lancer une mise en ligne, puis vérifier sur le site qu'un changement de prix fait dans le nouveau tableau apparaît bien.
+
+**Option B : connecter le stock autrement** (logiciel de caisse, autre outil de gestion, export de fichier…)
+- Le site a besoin, pour chaque article : marque, désignation, quantité (et pointures pour les chaussures), prix initial et prix réduit.
+- La lecture du stock se trouve à deux endroits, à adapter ensemble : `src/lib/inventaire.mjs` (au moment de la construction) et `public/api/_lib/inventaire.php` (en direct). C'est un travail pour le développeur du club, ou une demande à Claude Code.
+- Solution d'attente possible : couper la lecture automatique et tenir à jour le fichier `src/data/proshop.json` par des modifications du code.
+
+### 3. Les accès et les mots de passe
+
+Ils sont **tous créés par le club** : compte OVH, SFTP, fichier `padel-config.php` (mot de passe « Publier », clé GitHub, plus tard clé Stripe), secrets GitHub. Anthony n'en connaît aucun : il n'y a donc rien à changer après son départ.
+
+### 4. Dernières vérifications
+
+- **GitHub :** Anthony ne figure plus dans les accès du dépôt, ni dans l'organisation du club.
+- **Google :** le site lit le tableau du club. Anthony n'a plus d'accès en modification sur ce tableau ni sur le dossier des photos.
+- **La maquette d'Anthony** (adresse de démonstration, invisible pour Google) est mise hors ligne après la bascule, pour éviter une copie du site ailleurs.
+
+## 9. Décisions à prendre pendant l'appel
 
 | Sujet | Question | Qui |
 |---|---|---|
 | Propriété | Quel compte GitHub et quel compte Google reçoivent le site et le Sheet ? | Direction |
 | Validation | Qui relit et valide les modifications avant leur mise en ligne ? | Direction / manager |
+| Stock du pro shop | Google Sheet recopié dans le Drive du club, ou stock connecté autrement (logiciel de caisse…) ? Qui s'en charge, et pour quand ? | Manager / développeur |
 | Hébergement | Offre OVH, version de PHP, création de l'accès SFTP et de l'adresse de test | Développeur |
 | Sécurité | Qui fait le nettoyage du WordPress (partie 7), et quand ? | Développeur |
 | Fonctions | On démarre en pages seules, ou avec le pro shop et les tournois en direct (PHP) ? | Développeur / manager |
