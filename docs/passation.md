@@ -47,7 +47,7 @@ Ce guide est destiné au club : la direction, le manager et le développeur. Il 
 ### Ce que le personnel peut faire sans développeur
 
 - **Pro shop :** changer un prix, un stock, ajouter un article ou une photo dans le Google Sheet, puis cliquer sur « Publier ». Le site est à jour 3 à 5 minutes plus tard. Sans clic, la mise à jour se fait seule chaque nuit.
-- Tout le reste (textes, tarifs, horaires, actualités, affiches, photos du site) passe par une modification du code. Voir la partie 6 : avec Claude Code, il suffit de le demander en français.
+- Tout le reste (textes, tarifs, horaires, actualités, affiches, photos du site) passe par une modification du code. Voir la partie 5 : avec Claude Code, il suffit de le demander en français.
 
 ### Ce qui reste à valider par le club
 
@@ -128,9 +128,64 @@ GitHub (code du club) ── modification validée / chaque nuit / bouton « Pub
 
 ---
 
-## 5. Mise en ligne, étape par étape
+## 5. Brancher Claude Code (à faire en premier)
 
-Le détail technique est dans `docs/ovh.md`. Voici le déroulé.
+### Pourquoi commencer par là
+
+Claude Code est un assistant qui lit tout le code et toute la documentation du site. Une fois branché sur le dépôt, il peut **guider pas à pas chaque étape de la mise en ligne** (partie 6), répondre aux questions sur le fonctionnement du site, puis faire les modifications futures. On le branche donc **avant** de commencer l'installation : le développeur s'appuie sur lui à chaque étape.
+
+### Ce qu'il faut
+
+- Un **compte GitHub** avec accès au dépôt du site.
+- Un **abonnement Claude** incluant Claude Code (compte du club ou du développeur).
+- Rien à installer si on l'utilise dans le navigateur. Il existe aussi une application de bureau et une version pour le terminal (documentation officielle : code.claude.com).
+
+### Le brancher, étape par étape (version navigateur)
+
+1. Ouvrir **claude.ai/code** et se connecter avec le compte Claude.
+2. **Relier le compte GitHub** quand Claude le propose, et autoriser l'accès au dépôt du site (`padel-horizon-site`).
+3. Choisir ce dépôt et démarrer une session.
+4. Claude lit automatiquement le fichier `CLAUDE.md` du dépôt : il connaît alors les règles du site, la charte, les faits confirmés du club et l'emplacement de chaque contenu.
+
+### La première demande à lui faire
+
+> « Lis `docs/passation.md` et `docs/ovh.md`. Je dois installer ce site sur notre hébergement OVH sans toucher aux pages de Lille-Lomme. Guide-moi étape par étape, en commençant par la sauvegarde et la sécurité. Attends que je te confirme chaque étape avant de passer à la suivante. »
+
+### Ce que Claude Code fait, et ce qu'il ne fait pas
+
+- **Il fait :** expliquer, vérifier le code, préparer les fichiers, dire où cliquer et quoi vérifier, modifier le site sur demande, vérifier que le site se construit.
+- **Il ne fait pas :** il n'a **aucun accès à OVH** et n'en a pas besoin. Les clics dans l'espace client OVH, le dépôt du bloc `.htaccess` et les réglages secrets sont faits par une personne du club, guidée par Claude.
+- **Ne jamais lui donner de mot de passe** (OVH, SFTP, WordPress, Stripe…). Les accès se saisissent directement chez OVH et dans les réglages secrets de GitHub.
+
+### Ensuite, pour toutes les modifications du site
+
+```
+Demande en français (« Change le tarif heures creuses à 9 € »)
+   → Claude Code modifie le code, vérifie que le site se construit, et propose la modification sur GitHub
+   → une personne du club relit et valide (« Merge »)
+   → GitHub met le site en ligne tout seul (3 à 5 minutes)
+```
+
+### Exemples de demandes
+
+- « Mets à jour les horaires du 24 décembre : fermeture à 18h. »
+- « Ajoute une actualité sur le tournoi du 14 décembre, avec cette affiche. »
+- « Remplace la photo de la page Rest'Horizon par celle-ci. »
+- « Ajoute l'abonnement heures creuses à 6 mois à 290 € sur la page des tarifs padel. »
+- « Réactive le paiement en ligne du pro shop. » Il faudra aussi la clé Stripe du club, à ajouter dans `padel-config.php` et non dans le code.
+
+### Bonnes pratiques
+
+- **Toujours relire avant de valider.** Toute modification passe par une proposition sur GitHub, validée par une personne du club. Recommandation : activer la protection de la branche `main` dans GitHub (Settings → Branches), pour que rien ne parte en ligne sans validation.
+- **Ne jamais donner de mot de passe à Claude.** Claude Code n'a besoin d'aucun accès OVH : il modifie le code, et GitHub s'occupe de la mise en ligne.
+- **Vérifier les faits.** Claude ne doit pas inventer d'informations sur le club. Donnez-lui les bons chiffres, les dates et les tarifs.
+- **En cas d'erreur en ligne,** annuler la modification dans GitHub (« Revert »). Le site précédent revient en quelques minutes.
+
+---
+
+## 6. Mise en ligne, étape par étape
+
+Le détail technique est dans `docs/ovh.md`. Voici le déroulé. **À chaque étape, demander à Claude Code de guider** (« Guide-moi pour l'étape 2 », « Qu'est-ce que je dois vérifier maintenant ? »).
 
 ### Étape 1 : préparer et sécuriser (club, avant toute installation)
 
@@ -169,40 +224,6 @@ Supprimer le bloc dans `www/.htaccess`, de `# BEGIN Nouveau site Padel Horizon` 
 
 - **Google Search Console :** déclarer le plan du site `https://padel-horizon.com/sitemap-index.xml`, puis surveiller les erreurs pendant 2 à 4 semaines.
 - **Personnel :** prévenir que les anciennes pages de Sucy restent visibles dans l'administration WordPress, mais ne s'affichent plus sur le site.
-
----
-
-## 6. Modifier le site soi-même (avec Claude Code)
-
-### Le principe
-
-```
-Demande en français (« Change le tarif heures creuses à 9 € »)
-   → Claude Code modifie le code, vérifie que le site se construit, et propose la modification sur GitHub
-   → une personne du club relit et valide (« Merge »)
-   → GitHub met le site en ligne tout seul (3 à 5 minutes)
-```
-
-### Ce qu'il faut
-
-- Un accès au dépôt GitHub du club.
-- Un abonnement Claude incluant Claude Code. On peut s'en servir dans le navigateur (claude.ai/code, relié au compte GitHub, sans rien installer), dans l'application de bureau ou dans un terminal.
-- Le fichier **`CLAUDE.md`** à la racine du dépôt. C'est le « briefing » que Claude lit avant chaque demande : charte, faits confirmés du club, fichiers à modifier pour chaque sujet, règles (ne pas toucher à Lomme, ne jamais écrire de mot de passe dans le code, garder les adresses des pages).
-
-### Exemples de demandes
-
-- « Mets à jour les horaires du 24 décembre : fermeture à 18h. »
-- « Ajoute une actualité sur le tournoi du 14 décembre, avec cette affiche. »
-- « Remplace la photo de la page Rest'Horizon par celle-ci. »
-- « Ajoute l'abonnement heures creuses à 6 mois à 290 € sur la page des tarifs padel. »
-- « Réactive le paiement en ligne du pro shop. » Il faudra aussi la clé Stripe du club, à ajouter dans `padel-config.php` et non dans le code.
-
-### Bonnes pratiques
-
-- **Toujours relire avant de valider.** Toute modification passe par une proposition sur GitHub, validée par une personne du club. Recommandation : activer la protection de la branche `main` dans GitHub (Settings → Branches), pour que rien ne parte en ligne sans validation.
-- **Ne jamais donner de mot de passe à Claude.** Claude Code n'a besoin d'aucun accès OVH : il modifie le code, et GitHub s'occupe de la mise en ligne.
-- **Vérifier les faits.** Claude ne doit pas inventer d'informations sur le club. Donnez-lui les bons chiffres, les dates et les tarifs.
-- **En cas d'erreur en ligne,** annuler la modification dans GitHub (« Revert »). Le site précédent revient en quelques minutes.
 
 ---
 
