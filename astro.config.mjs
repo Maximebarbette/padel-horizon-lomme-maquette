@@ -1,8 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { copyFile, mkdir } from 'node:fs/promises';
+import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { LOMME_PAGES } from './src/data/lomme.mjs';
+import { PROSHOP_ACTIF } from './src/data/proshop-reglage.mjs';
+
+/** Pages et fonctions PHP du pro shop en ligne, retirées du site quand il est coupé (src/data/proshop-reglage.mjs). */
+const PROSHOP_DOSSIERS = ['proshop/', 'panier/', 'publier/', 'api/proshop/', 'api/checkout/', 'api/publier/'];
 
 /**
  * Version OVH : le site est entièrement fabriqué à l'avance (pages statiques), puis déposé dans l'hébergement
@@ -13,6 +17,10 @@ const donneesPhp = {
   name: 'donnees-php',
   hooks: {
     'astro:build:done': async ({ dir }) => {
+      if (!PROSHOP_ACTIF) {
+        for (const d of PROSHOP_DOSSIERS) await rm(new URL(d, dir), { recursive: true, force: true });
+        return; // les données ci-dessous ne servent qu'aux fonctions PHP du pro shop
+      }
       const cible = new URL('api/_lib/data/', dir);
       await mkdir(cible, { recursive: true });
       for (const f of ['proshop.json', 'raquettes-test.json']) await copyFile(new URL(`./src/data/${f}`, import.meta.url), new URL(f, cible));
@@ -28,6 +36,7 @@ export default defineConfig({
   integrations: [donneesPhp, sitemap({
     // Les pages de Lomme (restées sur WordPress) sont dans le plan du site déclaré à Google.
     customPages: LOMME_PAGES.map((p) => `https://padel-horizon.com${p}`),
-    filter: (page) => !/\/404\/?$/.test(page) && !page.includes('/panier/') && !page.includes('/publier/') })],
+    filter: (page) => !/\/404\/?$/.test(page) && !page.includes('/panier/') && !page.includes('/publier/')
+      && (PROSHOP_ACTIF || !page.includes('/proshop/')) })],
   build: { inlineStylesheets: 'auto' },
 });

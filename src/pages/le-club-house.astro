@@ -49,7 +49,7 @@ const features = [
         <h2>Le matériel au tarif le plus bas du marché</h2>
         <p class="lead muted">Un espace spécialisé padel et badminton : raquettes, balles, textile, chaussures et bagagerie.</p>
         <div class="brands">{club.proshopBrands.map((b) => <span>{b}</span>)}<span>…</span></div>
-        <a class="btn btn--white" href="/proshop/">Découvrir le pro shop</a>
+        {club.proshop.actif && <a class="btn btn--white" href="/proshop/">Découvrir le pro shop</a>}
       </div>
       <div class="photo ratio-43 reveal"><Image src={imgShop} alt="Le proshop de Padel Horizon" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
     </div>

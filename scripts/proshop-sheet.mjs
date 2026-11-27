@@ -6,8 +6,13 @@
  */
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { fetchShop } from '../src/lib/inventaire.mjs';
+import { PROSHOP_ACTIF } from '../src/data/proshop-reglage.mjs';
 
 const OUT = new URL('../src/data/proshop.json', import.meta.url);
+if (!PROSHOP_ACTIF) {
+  console.log('Pro shop en ligne coupé (src/data/proshop-reglage.mjs) : Google Sheet non lu.');
+  process.exit(0);
+}
 try {
   const test = JSON.parse(await readFile(new URL('../src/data/raquettes-test.json', import.meta.url), 'utf8'));
   const shop = await fetchShop(test);

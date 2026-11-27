@@ -80,4 +80,4 @@ export const news: News[] = [
     image: visite,
     link: { label: 'Démarrer la visite', href: '/visite-virtuelle/' },
   },
-];
+].filter((n) => club.proshop.actif || n.tag !== 'Pro shop'); // actualité du pro shop masquée quand il est coupé
