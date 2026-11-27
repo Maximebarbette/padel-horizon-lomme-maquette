@@ -1,0 +1,47 @@
+# Vérification d'une demande de modification (pull request) avant sa validation.
+# Construit le site exactement comme la mise en ligne, mais ne dépose RIEN chez OVH et n'utilise aucun secret.
+# Si la construction échoue, la demande affiche une croix rouge : corriger avant de valider sur main.
+name: Vérification PR
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: verification-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  construction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
+
+      - name: Construction du site
+        run: npm run build
+        env:
+          PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}
+          PROSHOP_SHEET_ID: ${{ vars.PROSHOP_SHEET_ID }}
+
+      - name: Contrôle des pages de Lille-Lomme
+        # Le nouveau site ne doit jamais créer une page à l'une des adresses de Lille-Lomme (restées sur WordPress).
+        run: |
+          node --input-type=module -e "
+            import { existsSync } from 'node:fs';
+            import { LOMME_PAGES } from './src/data/lomme.mjs';
+            const enTrop = LOMME_PAGES.filter((p) => existsSync('dist' + p + (p.endsWith('/') ? '' : '/') + 'index.html'));
+            if (enTrop.length) { console.error('Pages créées à une adresse de Lille-Lomme : ' + enTrop.join(', ')); process.exit(1); }
+            console.log(LOMME_PAGES.length + ' adresses de Lille-Lomme vérifiées : aucune page du nouveau site à ces adresses.');
+          "
