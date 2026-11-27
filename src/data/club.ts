@@ -5,6 +5,8 @@
  * ⚠️ Les lignes marquées `// À VALIDER` présentent une incohérence sur le site actuel.
  */
 
+import { PROSHOP_ACTIF } from './proshop-reglage.mjs';
+
 export const club = {
   name: 'Padel Horizon',
   baseline: 'Votre centre multiraquettes en Île-de-France',
@@ -152,8 +154,9 @@ export const club = {
    * Pro shop : location d'essai déduite de l'achat, alignement sur le prix internet français.
    * `paiementEnLigne` : false = bouton « Réserver » qui ouvre un e-mail pré-rempli, paiement au club (pas de panier) ;
    * true = panier et paiement en ligne (Stripe, voir docs/paiement-en-ligne.md).
+   * `actif` : affiche ou masque tout le pro shop en ligne. Se change dans src/data/proshop-reglage.mjs.
    */
-  proshop: { testRental: 15, paiementEnLigne: false as boolean },
+  proshop: { actif: PROSHOP_ACTIF as boolean, testRental: 15, paiementEnLigne: false as boolean },
   proshopBrands: ['Adidas', 'Babolat', 'Bullpadel', 'Head', 'Nox', 'Oxdog', 'Pallap', 'Siux', 'Tecnifibre', 'Wilson'],
 
   legal: {
@@ -189,14 +192,15 @@ export const nav = [
       { label: 'Cours particuliers', href: '/cours-particuliers/' },
     ],
   },
-  {
+  // Rubrique masquée tant que le pro shop en ligne est coupé (src/data/proshop-reglage.mjs).
+  ...(PROSHOP_ACTIF ? [{
     label: 'Pro shop',
     children: [
       { label: 'Le pro shop', href: '/proshop/' },
       { label: 'Raquettes', href: '/proshop/#raquettes' },
       { label: 'Chaussures', href: '/proshop/#chaussures' },
     ],
-  },
+  }] : []),
   {
     label: 'Badminton',
     children: [

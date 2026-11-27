@@ -83,7 +83,7 @@ export const stops: Stop[] = [
     photo: proshop,
     next: { x: 52, y: 72 },
     infos: [{ x: 40, y: 24, text: `Plus de ${club.proshopBrands.length} marques de raquettes de padel.` }],
-    links: [{ label: 'Voir le catalogue', href: '/proshop/#catalogue' }],
+    links: club.proshop.actif ? [{ label: 'Voir le catalogue', href: '/proshop/#catalogue' }] : [],
   },
   {
     id: 'padel', step: 'Padel', title: `${club.facilities.padel} terrains de padel`,
