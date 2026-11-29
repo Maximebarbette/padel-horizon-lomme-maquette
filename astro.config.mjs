@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { LOMME_PAGES } from './src/data/lomme.mjs';
 import { PROSHOP_ACTIF } from './src/data/proshop-reglage.mjs';
+import { VISITE_ACTIVE } from './src/data/visite-reglage.mjs';
 
 /** Pages et fonctions PHP du pro shop en ligne, retirées du site quand il est coupé (src/data/proshop-reglage.mjs). */
 const PROSHOP_DOSSIERS = ['proshop/', 'panier/', 'publier/', 'api/proshop/', 'api/checkout/', 'api/publier/'];
@@ -17,6 +18,8 @@ const donneesPhp = {
   name: 'donnees-php',
   hooks: {
     'astro:build:done': async ({ dir }) => {
+      // Visite 3D coupée (src/data/visite-reglage.mjs) : page et dossier des photos 360° retirés du site.
+      if (!VISITE_ACTIVE) for (const d of ['visite-virtuelle/', 'visite/']) await rm(new URL(d, dir), { recursive: true, force: true });
       if (!PROSHOP_ACTIF) {
         for (const d of PROSHOP_DOSSIERS) await rm(new URL(d, dir), { recursive: true, force: true });
         return; // les données ci-dessous ne servent qu'aux fonctions PHP du pro shop
@@ -37,6 +40,6 @@ export default defineConfig({
     // Les pages de Lomme (restées sur WordPress) sont dans le plan du site déclaré à Google.
     customPages: LOMME_PAGES.map((p) => `https://padel-horizon.com${p}`),
     filter: (page) => !/\/404\/?$/.test(page) && !page.includes('/panier/') && !page.includes('/publier/')
-      && (PROSHOP_ACTIF || !page.includes('/proshop/')) })],
+      && (PROSHOP_ACTIF || !page.includes('/proshop/')) && (VISITE_ACTIVE || !page.includes('/visite-virtuelle/')) })],
   build: { inlineStylesheets: 'auto' },
 });

@@ -80,4 +80,4 @@ export const news: News[] = [
     image: visite,
     link: { label: 'Démarrer la visite', href: '/visite-virtuelle/' },
   },
-].filter((n) => club.proshop.actif || n.tag !== 'Pro shop'); // actualité du pro shop masquée quand il est coupé
+].filter((n) => (club.proshop.actif || n.tag !== 'Pro shop') && (club.visite.actif || n.tag !== 'Visite 3D')); // actualités masquées avec leur rubrique

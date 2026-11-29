@@ -6,6 +6,7 @@
  */
 
 import { PROSHOP_ACTIF } from './proshop-reglage.mjs';
+import { VISITE_ACTIVE } from './visite-reglage.mjs';
 
 export const club = {
   name: 'Padel Horizon',
@@ -29,8 +30,8 @@ export const club = {
       { label: 'Lundi au vendredi', value: '9h – 23h' },
       { label: 'Samedi', value: '9h – 1h' },
       { label: 'Dimanche', value: '9h – 23h' },
-      { label: 'Jours fériés', value: '9h – 23h' },
-      { label: '25 décembre & 1er janvier', value: 'Fermé' },
+      { label: 'Jours fériés (dont le 1er janvier)', value: '9h – 23h' },
+      { label: '25 décembre', value: 'Fermé' },
     ],
   },
 
@@ -157,6 +158,8 @@ export const club = {
    * `actif` : affiche ou masque tout le pro shop en ligne. Se change dans src/data/proshop-reglage.mjs.
    */
   proshop: { actif: PROSHOP_ACTIF as boolean, testRental: 15, paiementEnLigne: false as boolean },
+  /** Visite 3D : affichée ou masquée. Se change dans src/data/visite-reglage.mjs. */
+  visite: { actif: VISITE_ACTIVE as boolean },
   proshopBrands: ['Adidas', 'Babolat', 'Bullpadel', 'Head', 'Nox', 'Oxdog', 'Pallap', 'Siux', 'Tecnifibre', 'Wilson'],
 
   legal: {
@@ -208,7 +211,8 @@ export const nav = [
       { label: 'Tarifs badminton', href: '/les-tarifs-badminton/' },
     ],
   },
-  { label: 'Visite 3D', href: '/visite-virtuelle/' },
+  // Onglet masqué tant que la visite 3D est coupée (src/data/visite-reglage.mjs).
+  ...(VISITE_ACTIVE ? [{ label: 'Visite 3D', href: '/visite-virtuelle/' }] : []),
   { label: "Rest'Horizon", href: '/resthorizon/' },
   { label: 'Nous trouver', href: '/nous-trouver/' },
 ] as const;

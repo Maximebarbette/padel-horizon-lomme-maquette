@@ -4,7 +4,9 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { stops } from '../data/visite';
 import img from '../assets/photos/padel-terrains.jpg';
+import { club } from '../data/club';
 ---
+{club.visite.actif && (
 <section class="section">
   <div class="wrap">
     <a class="teaser reveal" href="/visite-virtuelle/">
@@ -19,6 +21,7 @@ import img from '../assets/photos/padel-terrains.jpg';
     </a>
   </div>
 </section>
+)}
 
 <style>
   .teaser { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(240px, 28vw, 340px); border-radius: var(--radius-lg); overflow: hidden; color: var(--white); text-decoration: none; box-shadow: var(--shadow); }

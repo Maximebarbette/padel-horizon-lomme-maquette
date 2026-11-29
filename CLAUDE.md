@@ -43,6 +43,7 @@ Guide complet (fonctionnel, technique, sécurité) : `docs/passation.md`. Instal
 |---|---|
 | Infos du club, horaires, tarifs, formules, coachs, liens, menu, offre du moment | `src/data/club.ts` |
 | Afficher ou masquer tout le pro shop en ligne (pages, menu, liens, lecture du Sheet, fonctions PHP) — **masqué actuellement** | `PROSHOP_ACTIF` dans `src/data/proshop-reglage.mjs` (repris dans `club.proshop.actif`) |
+| Afficher ou masquer la visite 3D (menu, page, encarts, bouton, actualité) — **masquée actuellement** | `VISITE_ACTIVE` dans `src/data/visite-reglage.mjs` (repris dans `club.visite.actif`) |
 | Activer ou couper le paiement en ligne du pro shop (coupé : bouton « Réserver » par e-mail) | `club.proshop.paiementEnLigne` dans `src/data/club.ts` (+ clé Stripe dans `padel-config.php`, voir `docs/paiement-en-ligne.md`) |
 | Carte de choix du centre (`/`) | `src/pages/index.astro` + `src/data/carte-france.ts` |
 | Accueil de Sucy | `src/pages/sucy-en-brie.astro` |

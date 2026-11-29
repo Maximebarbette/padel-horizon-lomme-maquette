@@ -35,7 +35,7 @@ const PER_ROW = 5;
     </ul>
     <div class="btn-row">
       <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver un terrain <Icon name="arrow" /></a>
-      <a class="btn btn--ghost" href="/visite-virtuelle/">Visite 3D du club</a>
+      {club.visite.actif && <a class="btn btn--ghost" href="/visite-virtuelle/">Visite 3D du club</a>}
     </div>
   </div>
 </section>
