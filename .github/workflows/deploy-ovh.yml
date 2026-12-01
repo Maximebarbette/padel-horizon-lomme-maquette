@@ -39,6 +39,31 @@ jobs:
           PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}
           PROSHOP_SHEET_ID: ${{ vars.PROSHOP_SHEET_ID }} # Google Sheet du pro shop (vide = celui écrit dans src/lib/inventaire.mjs)
 
+      - name: Validation par Yasser
+        # Seules les modifications validées par une personne autorisée sont mises en ligne sur le vrai site.
+        # Autorisé si la dernière modification de main a été validée (merge) par une personne de la variable
+        # PUBLIEURS_AUTORISES, ou si cette personne lance elle-même la mise en ligne (Actions → Run workflow).
+        # Garde-fou contre les erreurs (un collègue qui valide par mégarde), pas contre une action volontaire.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTORISES: ${{ vars.PUBLIEURS_AUTORISES }}
+          EVENEMENT: ${{ github.event_name }}
+          LANCE_PAR: ${{ github.actor }}
+        run: |
+          if [ -z "$AUTORISES" ]; then
+            echo "Variable PUBLIEURS_AUTORISES vide : mise en ligne bloquée par sécurité."; exit 1
+          fi
+          AUTEUR=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}" -q '.author.login // ""')
+          for p in $AUTORISES; do
+            if [ "$AUTEUR" = "$p" ]; then echo "Modification validée par $AUTEUR : mise en ligne."; exit 0; fi
+            if [ "$EVENEMENT" = "workflow_dispatch" ] && [ "$LANCE_PAR" = "$p" ]; then echo "Mise en ligne lancée par $LANCE_PAR : autorisée."; exit 0; fi
+          done
+          echo "Mise en ligne BLOQUÉE : la dernière modification de main (${{ github.sha }}) a été validée par « ${AUTEUR:-inconnu} »,"
+          echo "qui n'est pas dans PUBLIEURS_AUTORISES ($AUTORISES). Le vrai site n'a pas changé."
+          echo "Après vérification : Actions → Mise en ligne OVH → Run workflow (par une personne autorisée), ou annuler la modification (Revert)."
+          echo "### Mise en ligne bloquée : modification validée par « ${AUTEUR:-inconnu} », non autorisé" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
       - name: Dépôt chez OVH
         env:
           HOTE: ${{ secrets.OVH_FTP_HOST }}

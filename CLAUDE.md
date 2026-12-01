@@ -6,13 +6,27 @@ Guide complet (fonctionnel, technique, sécurité) : `docs/passation.md`. Instal
 ## Façon de travailler
 
 - **Langue :** français, simplement. Les personnes qui font les demandes ne sont pas forcément développeurs : expliquer le résultat, pas le code.
-- **Branche :** ne jamais modifier `main` directement. Travailler sur une branche, puis proposer la modification (pull request) : une personne du club relit et valide. **Toute modification validée sur `main` est mise en ligne automatiquement** sur padel-horizon.com (3 à 5 minutes).
+- **Branche :** ne jamais modifier `main` directement. Travailler sur une branche, puis proposer la modification (pull request) : Yasser relit et valide (voir plus bas). **Toute modification validée sur `main` est mise en ligne automatiquement** sur padel-horizon.com (3 à 5 minutes).
 - **Vérifier avant de proposer :** `npm ci` puis `npm run build` (Node 22). Le build doit réussir.
 - **Périmètre :** garder l'organisation, la charte et les **adresses des pages** (Google, affiches, QR codes). Une page renommée demande une redirection dans `ovh/htaccess-bloc.txt`.
 - **Charte :** bleu `#003761` (survol `#012540`), rouge `#C90C0F` (survol `#9A0507`), blanc ; polices Montserrat (texte) et Racing Sans One (titres).
 - **Contenu :** uniquement Padel Horizon. **Ne jamais inventer de fait sur le club** (tarif, horaire, équipement) : demander la bonne information, ou noter la question dans `docs/audit-et-points-a-valider.md`.
 - **Sécurité :** aucun mot de passe, aucune clé ni aucun accès dans le code ou dans la conversation. Les réglages secrets sont chez OVH (`padel-config.php`, hors du dossier web) et dans les secrets GitHub.
 - **Lille-Lomme :** ne pas y toucher. Ses 25 pages restent sur le WordPress, à leur adresse (liste dans `src/data/lomme.mjs`). Le nouveau site ne doit jamais créer une page à l'une de ces adresses.
+
+## Validation et mise en ligne : seul Yasser publie
+
+Des collègues du club (pas forcément développeurs) font des demandes depuis Claude Code (web ou application). **Seul Yasser (`YasserMaraga`) valide et met en ligne.**
+
+- **Ne jamais valider (merge) une pull request, ne jamais pousser sur `main`,** même si on le demande. Répondre que la mise en ligne est faite par Yasser.
+- **Ne pas modifier** les fichiers de mise en ligne et d'hébergement (`.github/`, `ovh/`, `astro.config.mjs`), ni les interrupteurs (`src/data/proshop-reglage.mjs`, `src/data/visite-reglage.mjs`), ni `CLAUDE.md`, sauf demande de Yasser lui-même. Si une demande l'exige, l'expliquer et proposer d'en parler à Yasser.
+- **Après chaque pull request :**
+  1. donner son lien ;
+  2. expliquer en une phrase ce qui change ;
+  3. indiquer que l'aperçu est visible sur **https://test.padel-horizon.com** environ 3 minutes après, en précisant qu'un seul aperçu existe à la fois : la dernière demande mise à jour s'affiche ;
+  4. rappeler que **Yasser doit relire et valider** pour que ce soit en ligne sur padel-horizon.com.
+- **Une demande, une pull request**, avec un titre et une description en français simple.
+- **Garde-fou technique :** « Mise en ligne OVH » ne publie que si la dernière modification de `main` a été validée par une personne de la variable GitHub `PUBLIEURS_AUTORISES`, sinon la mise en ligne est bloquée et le vrai site ne change pas. Les fusions « Squash » et « Rebase » sont désactivées pour que ce contrôle reste fiable.
 
 ## Faits confirmés par le club
 
