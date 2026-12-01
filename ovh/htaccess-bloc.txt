@@ -15,16 +15,17 @@ RewriteRule ^(.*)$ https://padel-horizon.com/$1 [R=301,L]
 
 # Accès direct au dossier technique : renvoyé vers l'adresse normale (pas de doublon pour Google)
 RewriteCond %{THE_REQUEST} \s/nouveau-site/([^\s?]*) [NC]
-RewriteRule ^ /%1 [R=301,L]
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L]
 
 # Anciennes adresses du site actuel
-RewriteRule ^accueil/?$ /sucy-en-brie/ [R=301,L]
-RewriteRule ^squash/?$ /les-installations/ [R=301,L]
-RewriteRule ^comment-payer-en-ligne/?$ /reservation/ [R=301,L]
-RewriteRule ^le-club/?$ /les-installations/ [R=301,L]
-RewriteRule ^carrieres/?$ /nous-trouver/ [R=301,L]
-RewriteRule ^main5/?$ / [R=301,L]
-RewriteRule ^wp-sitemap.*\.xml$ /sitemap-index.xml [R=301,L]
+# (adresse complète https://%{HTTP_HOST}/… : sinon le serveur ajoute « :443 » à l'adresse de destination)
+RewriteRule ^accueil/?$ https://%{HTTP_HOST}/sucy-en-brie/ [R=301,L]
+RewriteRule ^squash/?$ https://%{HTTP_HOST}/les-installations/ [R=301,L]
+RewriteRule ^comment-payer-en-ligne/?$ https://%{HTTP_HOST}/reservation/ [R=301,L]
+RewriteRule ^le-club/?$ https://%{HTTP_HOST}/les-installations/ [R=301,L]
+RewriteRule ^carrieres/?$ https://%{HTTP_HOST}/nous-trouver/ [R=301,L]
+RewriteRule ^main5/?$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^wp-sitemap.*\.xml$ https://%{HTTP_HOST}/sitemap-index.xml [R=301,L]
 
 # Fichiers du nouveau site (images, styles, robots.txt, plan du site…)
 RewriteCond %{REQUEST_URI} !^/nouveau-site/
@@ -35,7 +36,7 @@ RewriteRule ^ nouveau-site%{REQUEST_URI} [L]
 RewriteCond %{REQUEST_URI} !^/nouveau-site/
 RewriteCond %{REQUEST_URI} !/$
 RewriteCond %{DOCUMENT_ROOT}/nouveau-site%{REQUEST_URI}/index.html -f
-RewriteRule ^ %{REQUEST_URI}/ [R=301,L]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
 RewriteCond %{REQUEST_URI} !^/nouveau-site/
 RewriteCond %{REQUEST_URI} /$
 RewriteCond %{DOCUMENT_ROOT}/nouveau-site%{REQUEST_URI}index.html -f
