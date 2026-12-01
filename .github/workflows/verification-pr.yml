@@ -68,7 +68,11 @@ jobs:
           # Sécurités : seulement un dossier « nouveau-site », et jamais dans www (le vrai site).
           case "$DOSSIER" in */nouveau-site|nouveau-site) ;; *) echo "OVH_FTP_DIR_TEST doit se terminer par « nouveau-site »."; exit 1 ;; esac
           case "$DOSSIER" in www|www/*|/www|/www/*) echo "OVH_FTP_DIR_TEST ne doit jamais être dans www (le vrai site)."; exit 1 ;; esac
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # Une source de logiciels préinstallée sur les machines GitHub peut être indisponible (ex. 403 de Microsoft) :
+          # on continue quand même, lftp vient des sources Ubuntu. On vérifie ensuite qu'il est bien installé.
+          sudo apt-get update -qq || echo "Mise à jour des sources incomplète : on continue."
+          sudo apt-get install -y -qq lftp
+          command -v lftp >/dev/null || { echo "lftp n'a pas pu être installé : rien n'est déposé."; exit 1; }
           lftp -u "$UTILISATEUR","$MOT_DE_PASSE" "$PROTOCOLE://$HOTE" <<FIN
           set sftp:auto-confirm yes
           set ftp:ssl-allow yes
