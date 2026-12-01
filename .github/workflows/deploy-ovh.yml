@@ -81,7 +81,11 @@ jobs:
           # et jamais une maquette non indexable sur le vrai site (elle interdirait Google, Lomme comprise).
           case "$DOSSIER" in */nouveau-site|nouveau-site) ;; *) echo "OVH_FTP_DIR doit se terminer par « nouveau-site »."; exit 1 ;; esac
           case "$DOSSIER" in www/*|/www/*) [ "$INDEXABLE" = "true" ] || { echo "Dépôt dans www refusé : PUBLIC_INDEXABLE n'est pas « true »."; exit 1; } ;; esac
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # Une source de logiciels préinstallée sur les machines GitHub peut être indisponible (ex. 403 de Microsoft) :
+          # on continue quand même, lftp vient des sources Ubuntu. On vérifie ensuite qu'il est bien installé.
+          sudo apt-get update -qq || echo "Mise à jour des sources incomplète : on continue."
+          sudo apt-get install -y -qq lftp
+          command -v lftp >/dev/null || { echo "lftp n'a pas pu être installé : rien n'est déposé."; exit 1; }
           # Fichiers de style et scripts d'abord, pages ensuite : le site ne s'affiche jamais à moitié.
           # --delete ne s'applique qu'au dossier nouveau-site (jamais au cache des fonctions PHP ni aux anciens styles).
           lftp -u "$UTILISATEUR","$MOT_DE_PASSE" "$PROTOCOLE://$HOTE" <<FIN
