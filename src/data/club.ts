@@ -30,8 +30,9 @@ export const club = {
       { label: 'Lundi au vendredi', value: '9h – 23h' },
       { label: 'Samedi', value: '9h – 1h' },
       { label: 'Dimanche', value: '9h – 23h' },
-      { label: 'Jours fériés (dont le 1er janvier)', value: '9h – 23h' },
+      { label: 'Jours fériés', value: '9h – 23h' },
       { label: '25 décembre', value: 'Fermé' },
+      { label: '1er janvier', value: '12h – 23h' },
     ],
   },
 
