@@ -99,9 +99,9 @@ export const club = {
     { kind: 'Carte', name: '40 sessions heures pleines', price: 360, unit: '9 € / session', highlight: true },
     { kind: 'Carte', name: 'Carte Saint-Maur', price: 90, unit: '9 € / session', notes: ['Sur présentation d’une licence ou d’un justificatif de domicile'] },
     // Abonnements heures creuses (affiche du club) : padel uniquement.
-    { kind: 'Abonnement', name: 'Heures creuses · 1 an', price: 500, unit: 'par an', sports: ['padel'],
+    { kind: 'Abonnement', name: 'Heures creuses · 1 an', price: 500, unit: 'par an', sports: ['padel'],
       notes: ['Accès illimité aux 12 terrains de padel', 'Du lundi au vendredi, 9h – 17h (hors jours fériés)'] },
-    { kind: 'Abonnement', name: 'Heures creuses · 3 mois', price: 160, unit: 'pour 3 mois', sports: ['padel'],
+    { kind: 'Abonnement', name: 'Heures creuses · 3 mois', price: 160, unit: 'pour 3 mois', sports: ['padel'],
       notes: ['Accès illimité aux 12 terrains de padel', 'Du lundi au vendredi, 9h – 17h (hors jours fériés)'] },
   ],
   rental: { padelRacket: 5, badmintonRacket: 3 },
