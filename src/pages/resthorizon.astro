@@ -7,7 +7,16 @@ import { club } from '../data/club';
 import hero from '../assets/photos/restaurant.jpg';
 import imgBar from '../assets/photos/bar.jpg';
 import imgClub from '../assets/photos/club-house.jpg';
+import imgCurry from '../assets/photos/plat-curry.jpg';
+import imgTartiflette from '../assets/photos/plat-tartiflette.jpg';
+import imgPoulet from '../assets/photos/plat-poulet-frites.jpg';
 import logo from '../assets/brand/rest-horizon-logo.png';
+
+const plats = [
+  { src: imgCurry, alt: 'Curry de poulet et riz' },
+  { src: imgTartiflette, alt: 'Tartiflette et salade verte' },
+  { src: imgPoulet, alt: 'Poulet sauce crème et frites' },
+];
 ---
 <Base title="Rest'Horizon" description={`Rest'Horizon, le bar-restaurant de Padel Horizon à Sucy-en-Brie. ${club.restaurant.hours}.`}>
   <PageHero image={hero} eyebrow="Bar & restauration" title="Rest'Horizon"
@@ -39,6 +48,15 @@ import logo from '../assets/brand/rest-horizon-logo.png';
         <div class="photo ratio-43"><Image src={hero} alt="La salle du restaurant" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" /></div>
       </div>
     </div>
+
+    <div class="wrap plats reveal">
+      <h2>Quelques plats du chef</h2>
+      <div class="plats-grid">
+        {plats.map((p) => (
+          <div class="photo"><Image src={p.src} alt={p.alt} widths={[300, 500, 800]} sizes="(min-width: 900px) 33vw, 33vw" /></div>
+        ))}
+      </div>
+    </div>
   </section>
 </Base>
 
@@ -47,4 +65,11 @@ import logo from '../assets/brand/rest-horizon-logo.png';
   .hours { display: flex; gap: 16px; align-items: center; margin: 6px 0 22px; padding: 20px 22px; }
   .hours .icon { margin: 0; flex: none; }
   .hours h3 { margin: 0 0 2px; }
+  .plats { margin-top: 56px; }
+  .plats-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+  .plats-grid .photo { aspect-ratio: 3 / 4; } /* photos des plats : format portrait */
+  @media (max-width: 600px) {
+    .plats { margin-top: 40px; }
+    .plats-grid { gap: 8px; }
+  }
 </style>
