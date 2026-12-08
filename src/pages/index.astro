@@ -14,12 +14,12 @@ import terrain from '../assets/photos/padel-terrains.jpg';
 
 type Centre = {
   id: string; title: string; label: string; area: string; href: string;
-  pin: readonly [number, number]; region?: string; squash?: boolean; soon?: boolean; left?: boolean;
+  pin: readonly [number, number]; region?: string; squash?: boolean; badminton?: boolean; soon?: boolean; left?: boolean;
 };
 // Sucy et Squash Horizon sont à quelques kilomètres : leurs repères sont écartés pour rester lisibles et faciles à viser.
 const centres: Centre[] = [
-  { id: 'lomme', title: 'Padel Horizon Lille-Lomme', label: 'Lille-Lomme', area: 'Nord (59)', href: club.links.lomme, pin: carte.lomme, region: '32' },
-  { id: 'sucy', title: 'Padel Horizon Sucy-en-Brie', label: 'Sucy-en-Brie', area: 'Val-de-Marne (94)', href: '/sucy-en-brie/', pin: [carte.sucy[0] + 8, carte.sucy[1] + 8], region: '11' },
+  { id: 'lomme', title: 'Padel Horizon Lille-Lomme', label: 'Lille-Lomme', area: 'Nord (59)', href: club.links.lomme, pin: carte.lomme, region: '32', badminton: true },
+  { id: 'sucy', title: 'Padel Horizon Sucy-en-Brie', label: 'Sucy-en-Brie', area: 'Val-de-Marne (94)', href: '/sucy-en-brie/', pin: [carte.sucy[0] + 8, carte.sucy[1] + 8], region: '11', badminton: true },
   { id: 'squash', title: 'Squash Horizon', label: 'Squash · Paris 15e', area: 'Paris 15e (75)', href: 'https://squash-horizon.fr/', pin: [carte.paris15[0] - 14, carte.paris15[1] - 13], region: '11', squash: true, left: true },
   { id: 'aubagne', title: 'Padel Horizon Aubagne', label: 'Aubagne · bientôt', area: 'Bouches-du-Rhône (13)', href: '/aubagne/', pin: carte.aubagne, region: '93', soon: true, left: true },
 ];
@@ -48,7 +48,16 @@ const w = (c: Centre) => c.label.length * 12.4 + 28;
         <div class="choices">
           {centres.map((c) => (
             <a class="choice" href={c.href} data-c={c.id} {...ext(c.href)}>
-              <span class={`ball ${c.squash ? 'ball--squash' : ''}`} aria-hidden="true"></span>
+              <span class="sports" aria-hidden="true">
+                <span class={`ball ${c.squash ? 'ball--squash' : ''}`}></span>
+                {c.badminton && (
+                  <svg class="shuttle" viewBox="-12 -13 24 26"><g transform="rotate(35)">
+                    <path class="shuttle-skirt" d="M-8.5 -10 L-3.5 4 L3.5 4 L8.5 -10 Z" />
+                    <path class="shuttle-rib" d="M-3 -10 L-1.2 4 M0 -10 V4 M3 -10 L1.2 4" />
+                    <circle class="shuttle-head" cy="6.6" r="4.4" />
+                  </g></svg>
+                )}
+              </span>
               <span class="txt"><b>{c.title}{c.soon && <em>Bientôt</em>}</b><small>{c.area}</small></span>
               <Icon name="arrow" />
             </a>
@@ -90,9 +99,16 @@ const w = (c: Centre) => c.label.length * 12.4 + 28;
                   <>
                     <circle class="ball-svg" r="11" />
                     <path class="seam" d="M-7.5 -8 C -2 -3 -2 3 -7.5 8 M7.5 -8 C 2 -3 2 3 7.5 8" />
+                    {c.badminton && (
+                      <g class="shuttle-pin" transform="translate(29 0) rotate(35)">
+                        <path class="shuttle-skirt" d="M-8.5 -10 L-3.5 4 L3.5 4 L8.5 -10 Z" />
+                        <path class="shuttle-rib" d="M-3 -10 L-1.2 4 M0 -10 V4 M3 -10 L1.2 4" />
+                        <circle class="shuttle-head" cy="6.6" r="4.4" />
+                      </g>
+                    )}
                   </>
                 )}
-                <g class="label" transform={`translate(${c.left ? -20 - w(c) : 20} 0)`}>
+                <g class="label" transform={`translate(${c.left ? -20 - w(c) : c.badminton ? 48 : 20} 0)`}>
                   <rect x="0" y="-15" width={w(c)} height="30" rx="15" />
                   <text x="13" y="6">{c.label}</text>
                 </g>
@@ -160,6 +176,8 @@ const w = (c: Centre) => c.label.length * 12.4 + 28;
   .choice em { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--white); color: var(--red); font-style: normal; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 2px; }
   .choice small { color: rgba(255, 255, 255, 0.75); font-weight: 600; }
   .choice :global(svg) { width: 18px; height: 18px; flex: none; }
+  .sports { display: flex; align-items: center; gap: 6px; flex: none; }
+  .shuttle { width: 22px; height: 24px; flex: none; overflow: visible; }
   .ball { width: 22px; height: 22px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f4ff8a, #c9e02c 60%, #a9bd17); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15); }
   .ball--squash { background: radial-gradient(circle at 32% 50%, #f5d000 0 3px, transparent 3.5px), radial-gradient(circle at 68% 50%, #f5d000 0 3px, transparent 3.5px), #151515; }
 
@@ -175,6 +193,10 @@ const w = (c: Centre) => c.label.length * 12.4 + 28;
   .zone-multi { fill: #2f86e6; stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; transition: fill 0.2s; }
 
   .ball-svg { fill: #d4ec34; stroke: #fff; stroke-width: 2.5; }
+  .shuttle-skirt { fill: #fff; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+  .shuttle-rib { fill: none; stroke: #9fb6cf; stroke-width: 1; stroke-linecap: round; }
+  .shuttle-head { fill: var(--red); stroke: #fff; stroke-width: 1.8; }
+  .shuttle-pin .shuttle-skirt { stroke-width: 2; }
   .seam { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
   .squash-svg { fill: #151515; stroke: #fff; stroke-width: 2.5; }
   .dot { fill: #f5d000; }
