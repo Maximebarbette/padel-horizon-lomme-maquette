@@ -1,0 +1,13 @@
+---
+/**
+ * Accueil du nouveau site de Padel Horizon Lille-Lomme (en préparation).
+ * Visible seulement sur le site de test tant que LOMME_ACTIVE est à false (src/data/lomme-reglage.mjs).
+ * Contenu à écrire avec les informations confirmées par le club (voir CLAUDE.md, « Lille-Lomme »).
+ */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import hero from '../../assets/photos/lomme/terrains.jpg';
+---
+<Base title="Padel Horizon Lille-Lomme" description="Padel Horizon Lille-Lomme : nouveau site en préparation." ficheSucy={false}>
+  <PageHero image={hero} eyebrow="Lille-Lomme" title="Padel Horizon Lille-Lomme" lead="Nouvelle version des pages de Lille-Lomme, en préparation." alt="Les terrains de padel de Padel Horizon Lille-Lomme" />
+</Base>
