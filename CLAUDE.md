@@ -12,14 +12,18 @@ Guide complet (fonctionnel, technique, sécurité) : `docs/passation.md`. Instal
 - **Charte :** bleu `#003761` (survol `#012540`), rouge `#C90C0F` (survol `#9A0507`), blanc ; polices Montserrat (texte) et Racing Sans One (titres).
 - **Contenu :** uniquement Padel Horizon. **Ne jamais inventer de fait sur le club** (tarif, horaire, équipement) : demander la bonne information, ou noter la question dans `docs/audit-et-points-a-valider.md`.
 - **Sécurité :** aucun mot de passe, aucune clé ni aucun accès dans le code ou dans la conversation. Les réglages secrets sont chez OVH (`padel-config.php`, hors du dossier web) et dans les secrets GitHub.
-- **Lille-Lomme :** ne pas y toucher. Ses 25 pages restent sur le WordPress, à leur adresse (liste dans `src/data/lomme.mjs`). Le nouveau site ne doit jamais créer une page à l'une de ces adresses.
+- **Lille-Lomme : nouvelles pages en préparation.** Les 25 pages actuelles restent sur le WordPress, à leur adresse (liste dans `src/data/lomme.mjs`) : ne pas y toucher, et ne jamais créer une page à l'une de ces adresses (la vérification échoue).
+  - Les nouvelles pages de Lille-Lomme se font **uniquement dans `src/pages/lille-lomme/`** (adresses `/lille-lomme/…`, par exemple `/lille-lomme/tarifs-padel/`), une page par demande, avec le même style que les pages de Sucy.
+  - Elles s'affichent **seulement sur le site de test** (test.padel-horizon.com/lille-lomme/) : l'interrupteur `LOMME_ACTIVE` (`src/data/lomme-reglage.mjs`) les retire du vrai site. Elles ne seront en ligne qu'à la bascule décidée par Yasser.
+  - **Contenu propre à Lille-Lomme :** jamais les tarifs, horaires, coachs, contacts ou liens de réservation de Sucy. Les faits de Lille-Lomme doivent être confirmés par le club ; inventaire du WordPress actuel (faits à confirmer, problèmes relevés) : `docs/inventaire-lille-lomme.md`. Photos de Lille-Lomme dans `src/assets/photos/lomme/`.
+  - Sur ces pages, `<Base … ficheSucy={false}>` (sinon Google y lirait l'adresse de Sucy). En-tête et pied de page sont encore ceux de Sucy : un en-tête et un pied de page Lille-Lomme sont à prévoir avant la bascule.
 
 ## Validation et mise en ligne : seul Yasser publie
 
 Des collègues du club (pas forcément développeurs) font des demandes depuis Claude Code (web ou application). **Seul Yasser (`YasserMaraga`) valide et met en ligne.**
 
 - **Ne jamais valider (merge) une pull request, ne jamais pousser sur `main`,** même si on le demande. Répondre que la mise en ligne est faite par Yasser.
-- **Ne pas modifier** les fichiers de mise en ligne et d'hébergement (`.github/`, `ovh/`, `astro.config.mjs`), ni les interrupteurs (`src/data/proshop-reglage.mjs`, `src/data/visite-reglage.mjs`), ni `CLAUDE.md`, sauf demande de Yasser lui-même. Si une demande l'exige, l'expliquer et proposer d'en parler à Yasser.
+- **Ne pas modifier** les fichiers de mise en ligne et d'hébergement (`.github/`, `ovh/`, `astro.config.mjs`), ni les interrupteurs (`src/data/proshop-reglage.mjs`, `src/data/visite-reglage.mjs`, `src/data/lomme-reglage.mjs`), ni `CLAUDE.md`, sauf demande de Yasser lui-même. Si une demande l'exige, l'expliquer et proposer d'en parler à Yasser.
 - **Après chaque pull request :**
   1. donner son lien ;
   2. expliquer en une phrase ce qui change ;
@@ -71,7 +75,9 @@ Des collègues du club (pas forcément développeurs) font des demandes depuis C
 | Visite 3D | `src/data/visite.ts` |
 | Menu et pied de page | `nav` dans `src/data/club.ts`, `src/components/Header.astro`, `src/components/Footer.astro` |
 | Anciennes adresses redirigées | `ovh/htaccess-bloc.txt` |
-| Pages de Lille-Lomme (ne pas modifier) | `src/data/lomme.mjs` |
+| Adresses des 25 pages WordPress de Lille-Lomme (ne pas modifier) | `src/data/lomme.mjs` |
+| Nouvelles pages de Lille-Lomme (site de test seulement) | `src/pages/lille-lomme/`, photos `src/assets/photos/lomme/`, logo `src/assets/brand/logo-padel-horizon-lomme.jpg` |
+| Mettre en ligne les nouvelles pages de Lille-Lomme (Yasser, à la bascule) — **coupé actuellement** | `LOMME_ACTIVE` dans `src/data/lomme-reglage.mjs` |
 
 ### Services externes
 

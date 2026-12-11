@@ -39,6 +39,7 @@ jobs:
         run: npm run build
         env:
           PUBLIC_INDEXABLE: 'false' # site de test : jamais indexé par Google, quel que soit le réglage du vrai site
+          SITE_DE_TEST: 'true' # site de test : montre aussi les pages en préparation (nouvelles pages de Lille-Lomme)
           PROSHOP_SHEET_ID: ${{ vars.PROSHOP_SHEET_ID }}
 
       - name: Contrôle des pages de Lille-Lomme
