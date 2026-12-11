@@ -1,0 +1,52 @@
+# BEGIN Nouveau site Padel Horizon
+# À coller TOUT EN HAUT du fichier .htaccess de l'hébergement (avant « # BEGIN WP Rocket » et « # BEGIN WordPress »).
+# Le nouveau site est rangé dans le dossier « nouveau-site » : ces lignes l'affichent aux adresses habituelles.
+# Tout ce qu'il ne contient pas (pages de Lille-Lomme, administration, fichiers WordPress) reste servi par WordPress.
+# Retour arrière : supprimer ce bloc, de « BEGIN » à « END ».
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# https et adresse sans www
+RewriteCond %{SERVER_PORT} ^80$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.padel-horizon\.com$ [NC]
+RewriteRule ^(.*)$ https://padel-horizon.com/$1 [R=301,L]
+
+# Accès direct au dossier technique : renvoyé vers l'adresse normale (pas de doublon pour Google)
+RewriteCond %{THE_REQUEST} \s/nouveau-site/([^\s?]*) [NC]
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L]
+
+# Anciennes adresses du site actuel
+# (adresse complète https://%{HTTP_HOST}/… : sinon le serveur ajoute « :443 » à l'adresse de destination)
+RewriteRule ^accueil/?$ https://%{HTTP_HOST}/sucy-en-brie/ [R=301,L]
+RewriteRule ^squash/?$ https://%{HTTP_HOST}/les-installations/ [R=301,L]
+RewriteRule ^comment-payer-en-ligne/?$ https://%{HTTP_HOST}/reservation/ [R=301,L]
+RewriteRule ^le-club/?$ https://%{HTTP_HOST}/les-installations/ [R=301,L]
+RewriteRule ^carrieres/?$ https://%{HTTP_HOST}/nous-trouver/ [R=301,L]
+RewriteRule ^main5/?$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^wp-sitemap.*\.xml$ https://%{HTTP_HOST}/sitemap-index.xml [R=301,L]
+
+# Fichiers du nouveau site (images, styles, robots.txt, plan du site…)
+RewriteCond %{REQUEST_URI} !^/nouveau-site/
+RewriteCond %{DOCUMENT_ROOT}/nouveau-site%{REQUEST_URI} -f
+RewriteRule ^ nouveau-site%{REQUEST_URI} [L]
+
+# Pages du nouveau site (adresse sans « / » final : redirigée vers la bonne adresse)
+RewriteCond %{REQUEST_URI} !^/nouveau-site/
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{DOCUMENT_ROOT}/nouveau-site%{REQUEST_URI}/index.html -f
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
+RewriteCond %{REQUEST_URI} !^/nouveau-site/
+RewriteCond %{REQUEST_URI} /$
+RewriteCond %{DOCUMENT_ROOT}/nouveau-site%{REQUEST_URI}index.html -f
+RewriteRule ^ nouveau-site%{REQUEST_URI}index.html [L]
+
+# Fonctions du nouveau site (pro shop, tournois, paiement, « Publier »)
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteCond %{REQUEST_URI} /$
+RewriteCond %{DOCUMENT_ROOT}/nouveau-site%{REQUEST_URI}index.php -f
+RewriteRule ^ nouveau-site%{REQUEST_URI}index.php [L]
+</IfModule>
+ErrorDocument 404 /nouveau-site/404.html
+# END Nouveau site Padel Horizon

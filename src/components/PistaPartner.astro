@@ -1,0 +1,100 @@
+---
+/**
+ * Partenariat Padel Horizon × PISTA (page Actualités).
+ * Contenu repris de la vidéo Instagram du club (public/videos/padel-horizon-x-pista.mp4).
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import badgeApple from '../assets/brand/badge-app-store.svg';
+import badgeGoogle from '../assets/brand/badge-google-play.png';
+
+const pista = {
+  web: 'https://app.pista-padel.com/',
+  appStore: 'https://apps.apple.com/fr/app/pista-joue-plus-au-padel/id6754045866',
+  playStore: 'https://play.google.com/store/apps/details?id=com.pistapadel.app',
+};
+const moins = ['de WhatsApp', 'de mauvaises surprises', 'de parties déséquilibrées', 'de temps perdu'];
+const steps = [
+  { t: 'Choisis ta partie', d: 'Toutes les parties ouvertes du club, avec le niveau, l’horaire et le format (amical ou compétitif).' },
+  { t: 'Clique sur « Libre »', d: 'Prends une place libre : tu es inscrit dans la partie.' },
+  { t: 'Rendez-vous sur la piste', d: 'Tu joues, tu saisis le score à la fin du match.' },
+];
+---
+<section class="pista reveal" id="pista">
+  <div class="video">
+    <video controls playsinline preload="none" poster="/videos/padel-horizon-x-pista.jpg" aria-label="Vidéo : Padel Horizon × PISTA">
+      <source src="/videos/padel-horizon-x-pista.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <div class="body">
+    <span class="tag tag--red">Nouveau partenariat</span>
+    <h2>Padel Horizon <span class="x">×</span> PISTA</h2>
+    <p class="lead">
+      Tu galères à compléter une partie sur les groupes WhatsApp ? Les niveaux annoncés ne sont pas toujours fiables ?
+      Avec <b>PISTA</b>, les <b>12 pistes</b> du club sont réunies dans <b>une seule appli</b>.
+    </p>
+
+    <ul class="moins">
+      {moins.map((m) => <li><span>Moins</span> {m}</li>)}
+    </ul>
+
+    <h3>Rejoins une partie en 3 clics</h3>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li><span class="n">{i + 1}</span><div><b>{s.t}</b><p>{s.d}</p></div></li>
+      ))}
+    </ol>
+
+    <p class="level">
+      <Icon name="sparkle" />
+      <span><b>Saisis tes scores : ton niveau évolue automatiquement</b>, avec un indice de fiabilité. Fini les parties trop faciles ou trop dures.</span>
+    </p>
+
+    <div class="get">
+      <a class="btn" href={pista.web} target="_blank" rel="noopener">app.pista-padel.com <Icon name="external" /></a>
+      <div class="badges">
+        <a href={pista.appStore} target="_blank" rel="noopener"><Image src={badgeApple} alt="PISTA dans l'App Store" height={44} /></a>
+        <a href={pista.playStore} target="_blank" rel="noopener"><Image src={badgeGoogle} alt="PISTA sur Google Play" height={44} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pista {
+    display: grid; gap: clamp(20px, 4vw, 48px); align-items: center; grid-template-columns: minmax(0, 1fr);
+    margin-bottom: clamp(24px, 4vw, 40px); padding: clamp(18px, 3vw, 36px); border-radius: var(--radius-lg);
+    background: radial-gradient(120% 140% at 100% 0%, #0a4a80 0%, var(--navy) 50%, var(--navy-deep) 100%);
+    color: var(--white); box-shadow: var(--shadow);
+  }
+  @media (min-width: 900px) { .pista { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } }
+  .video { justify-self: center; width: 100%; max-width: 340px; }
+  video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 70vh; object-fit: cover; border-radius: 18px; background: #000; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+  @media (max-width: 899px) { .video { max-width: 280px; } }
+
+  .tag { align-self: flex-start; background: var(--red); color: var(--white); }
+  h2 { margin: 10px 0 8px; color: var(--white); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1; }
+  .x { color: var(--red); }
+  .lead { margin: 0 0 16px; color: rgba(255, 255, 255, 0.88); }
+  .lead b { color: var(--white); }
+
+  .moins { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .moins li { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); font-size: 0.86rem; font-weight: 700; }
+  .moins span { color: #ff6b6e; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  h3 { margin: 0 0 10px; color: var(--white); font-size: 1.15rem; }
+  .steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; }
+  .n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); font-family: var(--font-display); font-size: 1.2rem; }
+  .steps b { display: block; margin-top: 5px; }
+  .steps p { margin: 2px 0 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.78); }
+
+  .level { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 20px; padding: 12px 14px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.08); font-size: 0.95rem; }
+  .level :global(svg) { flex: none; width: 20px; height: 20px; margin-top: 2px; color: #d4ec34; }
+
+  .get { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .get .btn :global(svg) { width: 16px; height: 16px; }
+  .badges { display: flex; gap: 10px; }
+  .badges :global(img) { height: 44px; width: auto; display: block; }
+</style>

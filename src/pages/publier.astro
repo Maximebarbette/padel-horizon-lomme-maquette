@@ -1,0 +1,68 @@
+---
+/** Page réservée au personnel : publie tout de suite les nouveautés du pro shop (Google Sheet). Non référencée. */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Publier le pro shop" description="Espace réservé au personnel de Padel Horizon." noindex>
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Réservé au personnel</span>
+      <h1>Publier les nouveautés du pro shop</h1>
+      <p class="lead muted">
+        Après avoir ajouté un article ou une photo dans le Google Sheet, cliquez ici pour mettre le site à jour
+        sans attendre la nuit. Les changements de prix et de stock, eux, s’affichent déjà tout seuls en une minute.
+      </p>
+
+      <form class="card card--outline box" data-publish>
+        <label for="pw">Mot de passe</label>
+        <input id="pw" name="password" type="password" autocomplete="current-password" required />
+        <button class="btn" type="submit"><Icon name="arrow" /> Publier les nouveautés</button>
+        <p class="msg" role="status" aria-live="polite" data-msg></p>
+      </form>
+
+      <p class="muted small">Le site est à jour 2 à 3 minutes après la publication. <a href="/proshop/">Voir le pro shop</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-publish]')!;
+  const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+  const btn = form.querySelector<HTMLButtonElement>('button')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    msg.className = 'msg';
+    msg.textContent = 'Publication en cours…';
+    try {
+      const res = await fetch('/api/publier/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ password: (form.elements.namedItem('password') as HTMLInputElement).value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      msg.textContent = data.message || (res.ok ? 'Publication lancée.' : 'Erreur, réessayez.');
+      msg.classList.add(res.ok ? 'ok' : 'ko');
+      if (res.ok) form.reset();
+    } catch {
+      msg.textContent = 'Connexion impossible, réessayez.';
+      msg.classList.add('ko');
+    }
+    btn.disabled = false;
+  });
+</script>
+
+<style>
+  .narrow { max-width: 620px; }
+  h1 { color: var(--navy); margin: 8px 0 10px; }
+  .box { display: grid; gap: 12px; margin: 24px 0 16px; padding: 22px; }
+  label { font-weight: 700; color: var(--navy); }
+  input { font: inherit; padding: 12px 14px; border: 1px solid #c9d3df; border-radius: 10px; }
+  input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .box .btn { justify-self: start; }
+  .box .btn :global(svg) { width: 16px; height: 16px; }
+  .msg { margin: 0; min-height: 1.4em; font-weight: 600; color: var(--muted); }
+  .msg.ok { color: #1b7f3b; }
+  .msg.ko { color: var(--red); }
+  .small { font-size: 0.88rem; }
+</style>

@@ -1,0 +1,141 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource/racing-sans-one/latin.css';
+import '@fontsource/racing-sans-one/latin-ext.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { club } from '../data/club';
+import Cart from '../components/Cart.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Données structurées supplémentaires (FAQ, événements…). */
+  schema?: Record<string, unknown>[];
+  /** Page à ne jamais indexer (ex. confirmation de commande). */
+  noindex?: boolean;
+  /** Page sans en-tête, pied de page ni panier (page d'accueil de choix du centre). */
+  bare?: boolean;
+  /** Fiche Google « établissement » de Sucy-en-Brie (adresse, horaires). false pour les pages d'un autre centre (Lille-Lomme). */
+  ficheSucy?: boolean;
+}
+const { title, description, schema = [], noindex = false, bare = false, ficheSucy = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = Astro.url.pathname === '/sucy-en-brie/' ? `${club.name} · Padel et badminton à Sucy-en-Brie (94)` : `${title} · ${club.name}`;
+const ogImage = new URL('/og.png', Astro.site);
+
+// Mode maquette par défaut : pas d'indexation Google (noindex + robots.txt bloquant).
+// Le jour de la mise en production, définir la variable d'environnement PUBLIC_INDEXABLE=true.
+const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+
+// Données structurées "établissement local" : affichage enrichi Google (horaires, adresse, téléphone).
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  '@id': `${Astro.site}#club`,
+  name: club.name,
+  description: club.description,
+  url: Astro.site?.toString(),
+  telephone: club.phoneIntl,
+  email: club.email,
+  image: ogImage.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: club.address.street,
+    postalCode: club.address.postalCode,
+    addressLocality: club.address.city,
+    addressRegion: 'Île-de-France',
+    addressCountry: club.address.country,
+  },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sunday'], opens: '09:00', closes: '23:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '01:00' },
+  ],
+  sport: ['Padel', 'Badminton'],
+  amenityFeature: [
+    { '@type': 'LocationFeatureSpecification', name: 'Terrains de padel panoramiques', value: club.facilities.padel },
+    { '@type': 'LocationFeatureSpecification', name: 'Terrains de badminton', value: club.facilities.badminton },
+  ],
+  sameAs: [club.links.facebook, club.links.instagram, club.links.linkedin],
+};
+---
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#003761" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- Bannière Safari (iPhone) : « Ouvrir » si l'appli est installée, « Afficher » sinon -->
+    <meta name="apple-itunes-app" content={`app-id=${club.app.iosId}`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={club.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(bare || !ficheSucy ? schema : [localBusiness, ...schema])} />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    {!bare && <Header />}
+    <main id="contenu">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+    {!bare && club.proshop.paiementEnLigne && <Cart />}
+
+    <script is:inline define:vars={{
+      actions: { [club.links.booking]: 'court', [club.links.privateLessons]: 'lesson', [club.links.upDown]: 'upDown' },
+      deepLinks: club.app.deepLinks, openLink: club.app.openLink, androidPackage: club.app.androidPackage, playStore: club.links.playStore,
+    }}>
+      // Sur mobile, chaque réservation (terrain, cours particulier, Montantes Descendantes) mène à l'application Padel Horizon :
+      // (un lien peut préciser l'écran visé avec data-app="upDown", sinon il est reconnu par son adresse)
+      //  - si un lien profond est configuré (club.app.deepLinks), l'appli s'ouvre directement au bon écran ;
+      //  - sinon, l'appli s'ouvre sur son accueil si elle est installée ; à défaut, la fiche App Store / Google Play s'affiche.
+      // Les liens marqués data-keep-web restent sur la version web.
+      (function () {
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = /Android/.test(ua);
+        if (!isIOS && !isAndroid) return;
+        // iPhone : lien universel de l'appli (ouvre l'appli si elle est installée, sinon l'App Store).
+        // Android : ouverture de l'appli par son identifiant, sinon Google Play.
+        var host = openLink.replace(/^https:\/\//, '');
+        var open = isIOS ? openLink
+          : 'intent://' + host + '#Intent;scheme=https;package=' + androidPackage + ';S.browser_fallback_url=' + encodeURIComponent(playStore) + ';end';
+        document.querySelectorAll('a[href]:not([data-keep-web])').forEach(function (a) {
+          var action = a.getAttribute('data-app') || actions[a.getAttribute('href')];
+          if (!action) return;
+          a.href = deepLinks[action] || open;
+          a.removeAttribute('target');
+          a.setAttribute('data-app-link', action);
+        });
+      })();
+    </script>
+    <script>
+      // Apparition douce des blocs au défilement.
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

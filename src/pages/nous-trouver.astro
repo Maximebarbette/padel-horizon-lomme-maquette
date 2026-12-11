@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { club, fullAddress } from '../data/club';
+import hero from '../assets/photos/club-house.jpg';
+import { Image } from 'astro:assets';
+import facade from '../assets/photos/facade.jpg';
+---
+<Base title="Nous trouver" description={`Padel Horizon, ${fullAddress}. RER A Sucy-Bonneuil (sortie 2), bus 104, 308, 393. Ouvert tous les jours dès 9h, jusqu’à 1h le samedi. Tél. ${club.phone}.`}>
+  <PageHero image={hero} eyebrow="Accès & contact" title="Nous trouver" lead={fullAddress}>
+    <div class="btn-row">
+      <a class="btn" href={club.links.maps} target="_blank" rel="noopener"><Icon name="pin" /> Itinéraire Google Maps</a>
+      <a class="btn btn--ghost" href={club.links.waze} target="_blank" rel="noopener">Waze</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="card card--outline reveal">
+        <span class="icon"><Icon name="train" /></span>
+        <h2 class="h3">Venir au club</h2>
+        <ul class="list">
+          {club.access.map((a) => <li><span class="k">{a.mode}</span><span class="v wrapv">{a.detail}</span></li>)}
+        </ul>
+      </div>
+      <div class="card card--navy reveal">
+        <span class="icon"><Icon name="clock" /></span>
+        <h2 class="h3">Ouvert tous les jours de l’année</h2>
+        <ul class="list">{club.hours.rows.map((r) => <li><span class="k">{r.label}</span><span class="v">{r.value}</span></li>)}</ul>
+      </div>
+      <a class="card card--outline reveal contact" href={`tel:${club.phoneIntl}`}>
+        <span class="icon"><Icon name="phone" /></span>
+        <div><h2 class="h3">{club.phone}</h2><p class="muted">Accueil du club, aux horaires d’ouverture</p></div>
+      </a>
+      <a class="card card--outline reveal contact" href={`mailto:${club.email}`}>
+        <span class="icon"><Icon name="mail" /></span>
+        <div><h2 class="h3 break">{club.email}</h2><p class="muted">Cours, événements, entreprises, informations</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Sur place</span>
+        <h2>Repérez l’entrée du club</h2>
+        <p class="lead muted">Le grand bâtiment bleu marine au logo Padel Horizon, au {club.address.street} : l’entrée se fait sous l’enseigne Rest’Horizon, à deux pas du RER A Sucy-Bonneuil.</p>
+        <a class="btn btn--navy" href={club.links.maps} target="_blank" rel="noopener"><Icon name="pin" /> Itinéraire</a>
+      </div>
+      <div class="photo facade reveal"><Image src={facade} alt="La façade et l’entrée du club Padel Horizon" widths={[400, 800]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.25rem; color: inherit; margin: 0 0 8px; }
+  .card--outline .h3 { color: var(--navy); }
+  .wrapv { white-space: normal; max-width: 70%; font-weight: 600; }
+  .contact { display: flex; gap: 18px; align-items: flex-start; }
+  .contact .icon { margin: 0; flex: none; }
+  .contact p { margin: 0; }
+  .break { word-break: break-word; }
+  .facade { aspect-ratio: 1 / 1; width: min(100%, 380px); justify-self: center; }
+</style>

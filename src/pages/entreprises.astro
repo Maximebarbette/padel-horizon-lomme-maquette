@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { club } from '../data/club';
+import hero from '../assets/photos/entreprises.jpg';
+import imgSeminar from '../assets/photos/seminaire-1.jpg';
+const offers = [
+  {
+    icon: 'users', title: 'Offre CSE',
+    groups: [
+      { title: 'Formule par sessions', items: ['Carte de sessions (nombre à définir)', 'Valable sur une activité : padel ou badminton', 'Valable 1 an, de date à date'] },
+      { title: 'Créneau à l’année', items: ['1 ou 2 créneaux à l’année sur une activité déterminée (padel ou badminton)'] },
+    ],
+  },
+  {
+    icon: 'star', title: 'Partenariats',
+    groups: [
+      { title: 'Tournois et événements', items: ['Padel', 'Badminton'] },
+      { title: 'Visibilité sur site', items: ['Valable 1 an'] },
+      { title: 'Visibilité digitale', items: ['Réseaux sociaux (Facebook, Instagram, LinkedIn)', 'Campagnes publicitaires en ligne', 'Site internet et newsletter'] },
+    ],
+  },
+  {
+    icon: 'briefcase', title: 'Séminaire',
+    groups: [
+      { title: 'Location de la salle de séminaire', items: ['Salle entièrement équipée, modulable et accessible PMR'] },
+      { title: 'Prestations complémentaires', items: ['Petit-déjeuner, restauration, dîner, cocktails', 'Activités sportives avec matériel et briefing : padel et badminton'] },
+    ],
+  },
+] as const;
+---
+<Base title="Entreprises" description="Offres entreprises de Padel Horizon (Sucy-en-Brie) : offre CSE, partenariats, séminaires et team building. Sur mesure, sur demande auprès du club.">
+  <PageHero image={hero} eyebrow="Le club" title="Entreprises"
+    lead="Offre CSE, partenariat ou séminaire : chaque demande fait l’objet d’une proposition sur mesure.">
+    <a class="btn" href="#contact">Contacter le club <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid-3">
+      {offers.map((o, i) => (
+        <div class={`card reveal offer ${i === 1 ? 'card--navy' : ''}`}>
+          <span class="icon"><Icon name={o.icon} /></span>
+          <h2 class="h3">{o.title}</h2>
+          {o.groups.map((g) => (
+            <div class="group">
+              <h3 class="g">{g.title}</h3>
+              <ul class="checks">{g.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+          ))}
+          <p class="onreq">Sur mesure, sur demande</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--soft" id="contact">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Votre projet</span>
+        <h2>Parlons de votre événement</h2>
+        <p class="lead muted">Précisez l’offre qui vous intéresse, le nombre de participants et la date envisagée : l’équipe vous répond avec une proposition adaptée.</p>
+        <div class="btn-row">
+          <a class="btn" href={`mailto:${club.email}?subject=${encodeURIComponent('Offre entreprise')}`}><Icon name="mail" /> Écrire au club</a>
+          <a class="btn btn--ghost" style="color:var(--navy)" href={`tel:${club.phoneIntl}`}><Icon name="phone" /> {club.phone}</a>
+        </div>
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={imgSeminar} alt="La salle de séminaire" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .offer { display: flex; flex-direction: column; }
+  .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.35rem; color: inherit; margin: 0 0 14px; }
+  .card:not(.card--navy) .h3 { color: var(--navy); }
+  .g { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 10px 0 10px; }
+  .card--navy .g { color: var(--white); }
+  .group .checks { margin-bottom: 10px; font-size: 0.94rem; }
+  .onreq { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 800; color: var(--red); }
+  .card--navy .onreq { border-color: var(--line-on-navy); color: #ff8a8c; }
+</style>

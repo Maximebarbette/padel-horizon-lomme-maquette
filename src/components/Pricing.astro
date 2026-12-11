@@ -1,0 +1,75 @@
+---
+/** Grille tarifaire commune padel / badminton (données du site actuel). */
+import { club, euro } from '../data/club';
+import Icon from './Icon.astro';
+interface Props { sport: 'padel' | 'badminton' }
+const { sport } = Astro.props;
+const s = club.sessions;
+const racket = sport === 'padel' ? club.rental.padelRacket : club.rental.badmintonRacket;
+---
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">À la session</span>
+      <h2>Heures creuses ou heures pleines</h2>
+      <ul class="checks rules">
+        <li><strong>1 session = 1 heure de jeu par personne</strong></li>
+        {sport === 'badminton' && <li>1 heure de badminton = 2 sessions par terrain (de 2 à 4 joueurs)</li>}
+        <li>Location de matériel : {euro(racket)} la raquette</li>
+        <li>{s.cancel}</li>
+      </ul>
+    </div>
+    <div class="grid grid-2">
+      {[s.offPeak, s.peak].map((p, i) => (
+        <div class={`card reveal ${i ? 'card--navy' : ''}`}>
+          <span class={`tag ${i ? '' : 'tag--red'}`}>{p.label}</span>
+          <p class="price price-xl" style="margin:18px 0 4px">{euro(p.online)}<small>/ session</small></p>
+          <p class="when"><strong>{p.when}</strong></p>
+          <ul class="list">
+            <li><span class="k">Paiement sur Internet</span><span class="v">{euro(p.online)}</span></li>
+            <li><span class="k">Paiement sur place</span><span class="v">{euro(p.onSite)}</span></li>
+            {sport === 'badminton' && <li><span class="k">Joueurs par terrain</span><span class="v">4 max.</span></li>}
+          </ul>
+          <a class={`btn ${i ? 'btn--white' : ''}`} style="margin-top:20px" href={club.links.booking} target="_blank" rel="noopener">Réserver <Icon name="arrow" /></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Les formules</span>
+      <h2>{sport === 'padel' ? 'Mordu de la pala ?' : 'Mordu du volant ?'}</h2>
+      <p class="lead muted">{sport === 'padel' ? 'Cartes de sessions et abonnements pour jouer quand vous en avez envie, moins cher.' : 'Cartes de sessions pour jouer quand vous en avez envie, moins cher.'}</p>
+    </div>
+    <div class="grid formulas">
+      {club.formulas.filter((f) => !('sports' in f) || (f.sports as readonly string[]).includes(sport)).map((f) => (
+        <div class={`card reveal formula ${'highlight' in f && f.highlight ? 'is-best' : ''}`}>
+          {'highlight' in f && f.highlight && <span class="best">Le plus avantageux</span>}
+          <span class="tag">{f.kind}</span>
+          <h3 style="margin-top:14px">{f.name}</h3>
+          <p class="price price-lg" style="margin:8px 0 4px">{euro(f.price)}</p>
+          <p class="muted" style="margin:0">{f.unit}</p>
+          {'notes' in f && f.notes && <ul class="notes">{f.notes.map((n) => <li>{n}</li>)}</ul>}
+        </div>
+      ))}
+    </div>
+    <p class="notice">Cartes et abonnements en vente sur la plateforme de réservation et à l’accueil. <a href={club.links.cgv}>Conditions générales de vente</a>.</p>
+  </div>
+</section>
+
+<style>
+  .rules { margin-top: 8px; }
+  .when { margin: 0 0 14px; }
+  .formulas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .formula { display: flex; flex-direction: column; }
+  .formula.is-best { box-shadow: 0 0 0 2px var(--red), var(--shadow); }
+  .best {
+    position: absolute; top: 0; right: 0; padding: 6px 12px; border-bottom-left-radius: 12px;
+    background: var(--red); color: var(--white); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+  }
+  .notes { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 0.85rem; color: var(--muted); display: grid; gap: 6px; }
+  .notice a { color: var(--red); }
+</style>

@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ClubGallery from '../components/ClubGallery.astro';
+import VisitTeaser from '../components/VisitTeaser.astro';
+import StatsBand from '../components/StatsBand.astro';
+import LedCeiling from '../components/LedCeiling.astro';
+import { club } from '../data/club';
+import hero from '../assets/photos/padel-terrains.jpg';
+import imgPadel from '../assets/photos/padel-match.jpg';
+import imgBad from '../assets/photos/badminton.jpg';
+import imgLocker1 from '../assets/photos/installations-2.jpg';
+import imgLocker2 from '../assets/photos/installations-3.jpg';
+const f = club.facilities;
+const courts = [
+  { img: imgPadel, n: f.padel, title: 'terrains de padel', detail: `Terrains panoramiques · ${f.carpets}` },
+  { img: imgBad, n: f.badminton, title: 'terrains de badminton', detail: 'Taraflex' },
+];
+---
+<Base title="Les installations" description={`Les installations de Padel Horizon à Sucy-en-Brie : ${f.padel} terrains de padel, ${f.badminton} terrains de badminton, vestiaires avec douches, club house.`}>
+  <PageHero image={hero} eyebrow="Le club" title="Les installations"
+    lead="Padel Horizon : des installations sportives de dernière génération pour le padel et le badminton.">
+    <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver un terrain <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Les terrains</span>
+        <h2>Padel Horizon, c’est…</h2>
+      </div>
+      <div class="grid grid-2">
+        {courts.map((c) => (
+          <div class="card photo-card reveal">
+            <div class="ph"><Image src={c.img} alt="" widths={[400, 700]} sizes="(min-width: 1100px) 580px, (min-width: 600px) 50vw, 100vw" /></div>
+            <div class="body">
+              <p class="count">{c.n}</p>
+              <h3>{c.title}</h3>
+              <p class="muted">{c.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <StatsBand />
+
+  <LedCeiling />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Les vestiaires</span>
+        <h2>Trois grands vestiaires</h2>
+        <p class="lead muted">Deux vestiaires pour les hommes, un pour les femmes. Chauffés et équipés, ils disposent de douches individuelles.</p>
+      </div>
+      <div class="photo-grid two reveal">
+        <div class="photo ratio-43"><Image src={imgLocker1} alt="Vestiaires de Padel Horizon" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" /></div>
+        <div class="photo ratio-43"><Image src={imgLocker2} alt="Vestiaires et douches" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <VisitTeaser />
+
+  <ClubGallery />
+
+  <CtaBand />
+</Base>
+
+<style>
+  .count { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--red); }
+  .photo-grid.two .photo:first-child { grid-column: auto; }
+</style>

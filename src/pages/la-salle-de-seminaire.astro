@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { club } from '../data/club';
+import hero from '../assets/photos/seminaire-1.jpg';
+import img2 from '../assets/photos/seminaire-2.jpg';
+const equip = [
+  { icon: 'video', title: 'Vidéo', text: 'Vidéoprojecteur' },
+  { icon: 'sound', title: 'Son', text: 'Système sonore' },
+  { icon: 'wifi', title: 'Wifi', text: 'Connexion wifi' },
+  { icon: 'thermo', title: 'Confort', text: 'Chauffée ou climatisée' },
+] as const;
+---
+<Base title="La salle de séminaire" description={`Salle de séminaire de ${club.facilities.seminar} entièrement équipée à Padel Horizon (Sucy-en-Brie) : vidéoprojecteur, son, wifi, climatisation, accessible PMR.`}>
+  <PageHero image={hero} eyebrow="Entreprises" title="La salle de séminaire"
+    lead={`${club.facilities.seminar} entièrement équipés, adaptables selon vos besoins.`} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">La salle</span>
+        <h2>Team building, after-work, incentive</h2>
+        <p class="lead muted">
+          Une salle de {club.facilities.seminar} entièrement équipée, modulable et accessible PMR. Padel Horizon est l’endroit idéal pour organiser vos événements d’entreprise,
+          avec restauration et activités sportives sur place.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={`mailto:${club.email}?subject=${encodeURIComponent('Salle de séminaire')}`}><Icon name="mail" /> Contactez-nous</a>
+          <a class="btn btn--ghost" style="color:var(--navy)" href="/entreprises/">Les offres entreprises</a>
+        </div>
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={img2} alt="La salle de séminaire de Padel Horizon" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+    <div class="wrap grid grid-4" style="margin-top:clamp(40px,6vw,64px)">
+      {equip.map((x) => (
+        <div class="card card--outline reveal">
+          <span class="icon"><Icon name={x.icon} /></span>
+          <h3>{x.title}</h3>
+          <p class="muted" style="margin:0">{x.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

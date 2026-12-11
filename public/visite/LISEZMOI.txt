@@ -1,0 +1,11 @@
+Photos 360° de la visite virtuelle (/visite-virtuelle/)
+
+1. Exporter chaque photo 360° en équirectangulaire (format 2:1), en JPEG :
+   6000 × 3000 idéalement, 4096 × 2048 pour rester fluide sur tous les téléphones.
+2. Les déposer ici avec le nom de l'étape : accueil.jpg, padel.jpg, badminton.jpg,
+   club-house.jpg, restaurant.jpg, proshop.jpg, seminaire.jpg.
+3. Dans src/data/visite.ts, ajouter pano: '/visite/padel.jpg' à l'étape correspondante.
+4. Ouvrir /visite-virtuelle/?reperes, aller à l'étape, cliquer dans la photo 360° pour lire
+   les valeurs yaw / pitch, et les ajouter à la flèche « suivant » (next), aux points d'info
+   (infos) et à la direction de départ (start).
+   Tant qu'une étape n'a pas de photo 360°, la photo classique s'affiche avec ses repères x / y.

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import hero from '../assets/photos/padel-vitres.jpg';
+---
+<Base title="Page introuvable" description="Cette page n'existe pas ou a été déplacée.">
+  <PageHero image={hero} eyebrow="Erreur 404" title="Balle dehors !" lead="Cette page n’existe pas ou a été déplacée.">
+    <div class="btn-row">
+      <a class="btn" href="/sucy-en-brie/">Retour à l’accueil <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href="/nous-trouver/">Nous trouver</a>
+    </div>
+  </PageHero>
+</Base>

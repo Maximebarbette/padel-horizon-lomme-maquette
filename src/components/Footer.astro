@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import { club, fullAddress } from '../data/club';
+import Icon from './Icon.astro';
+import sigle from '../assets/brand/embleme-ph.png';
+import badgeApple from '../assets/brand/badge-app-store.svg';
+import badgeGoogle from '../assets/brand/badge-google-play.png';
+const year = new Date().getFullYear();
+const socials = [
+  { href: club.links.facebook, name: 'facebook' as const, label: 'Facebook' },
+  { href: club.links.instagram, name: 'instagram' as const, label: 'Instagram' },
+  { href: club.links.linkedin, name: 'linkedin' as const, label: 'LinkedIn' },
+];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <Image src={sigle} alt="Padel Horizon" width={180} />
+        <address>
+          <strong>Padel Horizon</strong><br />
+          {club.address.street}<br />{club.address.postalCode} {club.address.city}<br />
+          <a href={`tel:${club.phoneIntl}`}>{club.phone}</a><br />
+          <a href={`mailto:${club.email}`}>{club.email}</a>
+        </address>
+      </div>
+
+      <div>
+        <h2 class="col-title">Ouvert tous les jours</h2>
+        <ul class="hours">
+          {club.hours.rows.map((r) => <li><span>{r.label}</span><span>{r.value}</span></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="col-title">Le club</h2>
+        <ul class="links">
+          <li><a href="/les-installations/">Les installations</a></li>
+          {club.proshop.actif && <li><a href="/proshop/">Pro shop</a></li>}
+          <li><a href="/les-tarifs-padel/">Tarifs padel</a></li>
+          <li><a href="/les-cours-de-padel/">L'école de padel</a></li>
+          <li><a href="/evenementiel/">Événementiel & entreprises</a></li>
+          <li><a href="/nous-trouver/">Nous trouver</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="col-title">Rejoins la #TeamPH</h2>
+        <div class="socials">
+          {socials.map((s) => <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.name} /></a>)}
+          <a href={`mailto:${club.email}`} aria-label="E-mail"><Icon name="mail" /></a>
+          <a href={`tel:${club.phoneIntl}`} aria-label="Téléphone"><Icon name="phone" /></a>
+        </div>
+        <div class="badges">
+          <a href={club.links.appStore} target="_blank" rel="noopener"><Image src={badgeApple} alt="Télécharger dans l'App Store" height={44} /></a>
+          <a href={club.links.playStore} target="_blank" rel="noopener"><Image src={badgeGoogle} alt="Disponible sur Google Play" height={44} /></a>
+        </div>
+      </div>
+    </div>
+
+    <p class="booking-note">Les réservations se font uniquement sur le site ou sur l'application Padel Horizon.</p>
+
+    <div class="bottom">
+      <span>© 2015–{year} Padel Horizon</span>
+      <span class="legal">
+        <a href={club.links.lomme} target="_blank" rel="noopener">Padel Horizon Lille-Lomme</a>
+        <a href="/mentions-legales/">Mentions légales</a>
+        <a href={club.links.cgv}>CGV</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy); color: var(--white); padding: 72px 0 28px; }
+  .top { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .top { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .top { grid-template-columns: 1.2fr 1fr 0.9fr 1.1fr; } }
+  .about :global(img) { width: 84px; height: auto; margin-bottom: 18px; }
+  address { font-style: normal; font-size: 0.92rem; line-height: 1.7; color: rgba(255, 255, 255, 0.85); }
+  address strong { color: var(--white); }
+  .col-title {
+    font-family: var(--font-body); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--white); margin-bottom: 16px;
+  }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.92rem; }
+  a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+  a:hover { color: var(--white); text-decoration: underline; }
+  .hours li { display: flex; justify-content: space-between; gap: 14px; color: rgba(255, 255, 255, 0.85); }
+  .hours li span:last-child { font-weight: 800; color: var(--white); white-space: nowrap; }
+  .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--white); color: var(--navy); }
+  .socials a:hover { background: var(--red); color: var(--white); text-decoration: none; }
+  .socials :global(svg) { width: 20px; height: 20px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; }
+  .badges :global(img) { height: 44px; width: auto; }
+  .booking-note { margin: 48px 0 0; text-align: center; font-style: italic; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); }
+  .bottom {
+    margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line-on-navy);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: var(--muted-on-navy);
+  }
+  .legal { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .legal a { color: var(--muted-on-navy); }
+</style>

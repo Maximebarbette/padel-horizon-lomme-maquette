@@ -1,0 +1,1821 @@
+{
+ "updated": "2026-11-27",
+ "rackets": [
+  {
+   "brand": "Adidas",
+   "model": "METALBONE COFFRET",
+   "slug": "adidas-metalbone-coffret",
+   "trial": true,
+   "qty": 1,
+   "price": 225.9,
+   "was": 425,
+   "off": 47
+  },
+  {
+   "brand": "Adidas",
+   "model": "METALBONE CTRL",
+   "slug": "adidas-metalbone-ctrl",
+   "trial": true,
+   "qty": 2,
+   "price": 227.92,
+   "was": 389.9,
+   "off": 42
+  },
+  {
+   "brand": "Babolat",
+   "model": "VERON LEBRON 3.1",
+   "slug": "babolat-veron-lebron-3-1",
+   "trial": true,
+   "qty": 4,
+   "price": 191.92,
+   "was": 239.9,
+   "off": 20
+  },
+  {
+   "brand": "Babolat",
+   "model": "VIPER LEBRON 3.1",
+   "slug": "babolat-viper-lebron-3-1",
+   "trial": true,
+   "qty": 2,
+   "price": 311.92,
+   "was": 389.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "NEURON 02 CMF 27",
+   "slug": "bullpadel-neuron-02-cmf-27",
+   "trial": true,
+   "qty": 5,
+   "price": 259.99,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "NEURON EDGE 27",
+   "slug": "bullpadel-neuron-edge-27",
+   "trial": true,
+   "qty": 2,
+   "price": 271.92,
+   "was": 339.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "VERTEX 05 GEO",
+   "slug": "bullpadel-vertex-05-geo",
+   "trial": true,
+   "qty": 5,
+   "price": 279.92,
+   "was": 349.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "WONDER 27",
+   "slug": "bullpadel-wonder-27",
+   "trial": true,
+   "qty": 2,
+   "price": 227.92,
+   "was": 284.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "WONDER Pala",
+   "slug": "bullpadel-wonder-pala",
+   "trial": true,
+   "qty": 1,
+   "price": 227.92,
+   "was": 284.9,
+   "off": 20
+  },
+  {
+   "brand": "Babolat",
+   "model": "VIPER JL FW",
+   "slug": "babolat-viper-jl-fw",
+   "trial": true,
+   "qty": 1,
+   "price": 219.9,
+   "was": 390,
+   "off": 44
+  },
+  {
+   "brand": "Head",
+   "model": "EXTREME ONE 2025",
+   "slug": "head-extreme-one-2025",
+   "trial": true,
+   "qty": 4,
+   "price": 183.92,
+   "was": 279.9,
+   "off": 34
+  },
+  {
+   "brand": "Head",
+   "model": "EXTREME TEAM 2025",
+   "slug": "head-extreme-team-2025",
+   "trial": true,
+   "qty": 1,
+   "price": 103.92,
+   "was": 199.9,
+   "off": 48
+  },
+  {
+   "brand": "Nox",
+   "model": "AT10 Genius 12K Lite 27",
+   "slug": "nox-at10-genius-12k-lite-27",
+   "trial": true,
+   "qty": 5,
+   "price": 349.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Nox",
+   "model": "AT10 GENIUS 12K 27",
+   "slug": "nox-at10-genius-12k-27",
+   "trial": true,
+   "qty": 5,
+   "price": 389.9,
+   "was": 389.99,
+   "off": 0
+  },
+  {
+   "brand": "Tecnifibre",
+   "model": "CURVA POWER",
+   "slug": "tecnifibre-curva-power",
+   "trial": true,
+   "qty": 2,
+   "price": 159.98,
+   "was": 249.9,
+   "off": 36
+  },
+  {
+   "brand": "Tecnifibre",
+   "model": "CURVA SOFT",
+   "slug": "tecnifibre-curva-soft",
+   "trial": true,
+   "qty": 3,
+   "price": 143.99,
+   "was": 199.9,
+   "off": 28
+  },
+  {
+   "brand": "Tecnifibre",
+   "model": "CURVA SPEED",
+   "slug": "tecnifibre-curva-speed",
+   "trial": true,
+   "qty": 3,
+   "price": 183.92,
+   "was": 229.9,
+   "off": 20
+  },
+  {
+   "brand": "Tecnifibre",
+   "model": "CURVA TEAM",
+   "slug": "tecnifibre-curva-team",
+   "trial": true,
+   "qty": 3,
+   "price": 91.92,
+   "was": 169.9,
+   "off": 46
+  },
+  {
+   "brand": "Wilson",
+   "model": "DEFY LS V1 2025",
+   "slug": "wilson-defy-ls-v1-2025",
+   "trial": true,
+   "qty": 1,
+   "price": 105.5,
+   "was": 229.9,
+   "off": 54
+  },
+  {
+   "brand": "Babolat",
+   "model": "Lamborghini Bronze",
+   "slug": "babolat-lamborghini-bronze",
+   "trial": true,
+   "qty": 1,
+   "price": 749.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Babolat",
+   "model": "Lamborghini Orange",
+   "slug": "babolat-lamborghini-orange",
+   "trial": true,
+   "qty": 3,
+   "price": 749.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "ELITE WOMEN 27",
+   "slug": "bullpadel-elite-women-27",
+   "trial": true,
+   "qty": 3,
+   "price": 235.92,
+   "was": 294.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "FLOW WOMEN 25",
+   "slug": "bullpadel-flow-women-25",
+   "trial": true,
+   "qty": 1,
+   "price": 149.9,
+   "was": 269.99,
+   "off": 44
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "HACK HYBRID",
+   "slug": "bullpadel-hack-hybrid",
+   "trial": true,
+   "qty": 5,
+   "price": 279.92,
+   "was": 349.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "ORLINSKI",
+   "slug": "bullpadel-orlinski",
+   "trial": false,
+   "qty": 0,
+   "price": 399.92,
+   "was": 499.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "VERTEX W 27",
+   "slug": "bullpadel-vertex-w-27",
+   "trial": true,
+   "qty": 3,
+   "price": 279.92,
+   "was": 349.9,
+   "off": 20
+  },
+  {
+   "brand": "Head",
+   "model": "DELTA JR",
+   "slug": "head-delta-jr",
+   "trial": true,
+   "qty": 10,
+   "price": 56.8,
+   "was": 99.99,
+   "off": 43
+  },
+  {
+   "brand": "Head",
+   "model": "EXTREME PRO 2026",
+   "slug": "head-extreme-pro-2026",
+   "trial": true,
+   "qty": 5,
+   "price": 249.8,
+   "was": 279.9,
+   "off": 11
+  },
+  {
+   "brand": "Head",
+   "model": "EXTREME MOTION 2026",
+   "slug": "head-extreme-motion-2026",
+   "trial": true,
+   "qty": 3,
+   "price": 215.78,
+   "was": 239.9,
+   "off": 10
+  },
+  {
+   "brand": "Head",
+   "model": "RADICALE MOTION",
+   "slug": "head-radicale-motion",
+   "trial": true,
+   "qty": 4,
+   "price": 131.92,
+   "was": 164.9,
+   "off": 20
+  },
+  {
+   "brand": "Nox",
+   "model": "AT10 ATTACK 18K 27",
+   "slug": "nox-at10-attack-18k-27",
+   "trial": true,
+   "qty": 5,
+   "price": 389.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Nox",
+   "model": "AT10 GENIUS ATTACK 12K",
+   "slug": "nox-at10-genius-attack-12k",
+   "trial": true,
+   "qty": 1,
+   "price": 167.2,
+   "was": 359.99,
+   "off": 54
+  },
+  {
+   "brand": "Nox",
+   "model": "AT10 GENIUS 18K 27",
+   "slug": "nox-at10-genius-18k-27",
+   "trial": true,
+   "qty": 7,
+   "price": 389.9,
+   "was": 389.99,
+   "off": 0
+  },
+  {
+   "brand": "Pallap",
+   "model": "PALLAP JR BLEUE",
+   "slug": "pallap-pallap-jr-bleue",
+   "trial": true,
+   "qty": 4,
+   "price": 59.9,
+   "was": null,
+   "off": null,
+   "photo": "https://drive.google.com/file/d/1gHWL3Z0l7wRRzgtySHaegLj2JLK9ryTl/view?usp=sharing"
+  },
+  {
+   "brand": "Pallap",
+   "model": "PALLAP JR ROSE",
+   "slug": "pallap-pallap-jr-rose",
+   "trial": true,
+   "qty": 4,
+   "price": 59.9,
+   "was": null,
+   "off": null,
+   "photo": "https://drive.google.com/file/d/1MBBdQtsz2asFPp0_B8KRhCMaNZq9assK/view?usp=sharing"
+  },
+  {
+   "brand": "Adidas",
+   "model": "ARROW IT CARBONE",
+   "slug": "adidas-arrow-it-carbone",
+   "trial": true,
+   "qty": 3,
+   "price": 139.9,
+   "was": 269.9,
+   "off": 48
+  },
+  {
+   "brand": "Adidas",
+   "model": "CROSS IT CTRL",
+   "slug": "adidas-cross-it-ctrl",
+   "trial": true,
+   "qty": 4,
+   "price": 187.99,
+   "was": 349.9,
+   "off": 46
+  },
+  {
+   "brand": "Adidas",
+   "model": "METALBONE RESERVE EDT BLANCHE",
+   "slug": "adidas-metalbone-reserve-edt-blanche",
+   "trial": true,
+   "qty": 6,
+   "price": 207.92,
+   "was": 324.9,
+   "off": 36
+  },
+  {
+   "brand": "Adidas",
+   "model": "METALBONE SUPER LIGHT",
+   "slug": "adidas-metalbone-super-light",
+   "trial": true,
+   "qty": 2,
+   "price": 103.92,
+   "was": 149.9,
+   "off": 31
+  },
+  {
+   "brand": "Babolat",
+   "model": "COUNTER VIPER 25",
+   "slug": "babolat-counter-viper-25",
+   "trial": true,
+   "qty": 1,
+   "price": 171.92,
+   "was": 319.9,
+   "off": 46
+  },
+  {
+   "brand": "Babolat",
+   "model": "TECHNICAL ORIGIN +",
+   "slug": "babolat-technical-origin-plus",
+   "trial": true,
+   "qty": 4,
+   "price": 87.2,
+   "was": 149.9,
+   "off": 42
+  },
+  {
+   "brand": "Babolat",
+   "model": "VIPER SOFT LEBRON 3.1",
+   "slug": "babolat-viper-soft-lebron-3-1",
+   "trial": true,
+   "qty": 4,
+   "price": 239.92,
+   "was": 299.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "HACK 05 27",
+   "slug": "bullpadel-hack-05-27",
+   "trial": true,
+   "qty": 6,
+   "price": 279.92,
+   "was": 349.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "HACK 05 CFM",
+   "slug": "bullpadel-hack-05-cfm",
+   "trial": true,
+   "qty": 4,
+   "price": 207.92,
+   "was": 259.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "IONIC CTRL",
+   "slug": "bullpadel-ionic-ctrl",
+   "trial": true,
+   "qty": 1,
+   "price": 79.92,
+   "was": 82.9,
+   "off": 4
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "IONIC LIGHT 26",
+   "slug": "bullpadel-ionic-light-26",
+   "trial": true,
+   "qty": 3,
+   "price": 82.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "IONIC POWER 25",
+   "slug": "bullpadel-ionic-power-25",
+   "trial": true,
+   "qty": 2,
+   "price": 103.92,
+   "was": 197.99,
+   "off": 48
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "VERTEX 05",
+   "slug": "bullpadel-vertex-05",
+   "trial": true,
+   "qty": 5,
+   "price": 279.92,
+   "was": 349.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "VERTEX 05 HYBRID",
+   "slug": "bullpadel-vertex-05-hybrid",
+   "trial": true,
+   "qty": 5,
+   "price": 279.92,
+   "was": 349.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "XPLO 27",
+   "slug": "bullpadel-xplo-27",
+   "trial": true,
+   "qty": 4,
+   "price": 263.92,
+   "was": 329.9,
+   "off": 20
+  },
+  {
+   "brand": "Head",
+   "model": "COELLO TEAM 2026",
+   "slug": "head-coello-team-2026",
+   "trial": true,
+   "qty": 3,
+   "price": 114.24,
+   "was": 219.9,
+   "off": 48
+  },
+  {
+   "brand": "Head",
+   "model": "ELITE LTD 2025",
+   "slug": "head-elite-ltd-2025",
+   "trial": true,
+   "qty": 2,
+   "price": 166.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Head",
+   "model": "RADICAL TEAM LIGHT",
+   "slug": "head-radical-team-light",
+   "trial": true,
+   "qty": 5,
+   "price": 90.32,
+   "was": 149.9,
+   "off": 40
+  },
+  {
+   "brand": "Head",
+   "model": "RADICAL PRO 2026",
+   "slug": "head-radical-pro-2026",
+   "trial": true,
+   "qty": 4,
+   "price": 139.9,
+   "was": 239.9,
+   "off": 42
+  },
+  {
+   "brand": "Head",
+   "model": "SPEED JUNIOR 2025",
+   "slug": "head-speed-junior-2025",
+   "trial": true,
+   "qty": 4,
+   "price": 71.92,
+   "was": 99.9,
+   "off": 28
+  },
+  {
+   "brand": "Head",
+   "model": "SPEED MOTION 2025",
+   "slug": "head-speed-motion-2025",
+   "trial": true,
+   "qty": 2,
+   "price": 95.92,
+   "was": 200,
+   "off": 52
+  },
+  {
+   "brand": "Head",
+   "model": "SPEED ONE X 2025",
+   "slug": "head-speed-one-x-2025",
+   "trial": true,
+   "qty": 3,
+   "price": 127.92,
+   "was": 299.9,
+   "off": 57
+  },
+  {
+   "brand": "Nox",
+   "model": "EQUATION Soft",
+   "slug": "nox-equation-soft",
+   "trial": true,
+   "qty": 5,
+   "price": 124.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Nox",
+   "model": "SIGNATURE FR",
+   "slug": "nox-signature-fr",
+   "trial": true,
+   "qty": 1,
+   "price": 239.92,
+   "was": 299.9,
+   "off": 20
+  },
+  {
+   "brand": "Oxdog",
+   "model": "HYPER TOUR X",
+   "slug": "oxdog-hyper-tour-x",
+   "trial": true,
+   "qty": 2,
+   "price": 249.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Oxdog",
+   "model": "NEXTGEN Ultimate",
+   "slug": "oxdog-nextgen-ultimate",
+   "trial": true,
+   "qty": 1,
+   "price": 179.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Oxdog",
+   "model": "ULTIMATE TOUR X",
+   "slug": "oxdog-ultimate-tour-x",
+   "trial": true,
+   "qty": 1,
+   "price": 259.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Pallap",
+   "model": "EVOFORCE BRIGHTSTAR",
+   "slug": "pallap-evoforce-brightstar",
+   "trial": true,
+   "qty": 3,
+   "price": 175.12,
+   "was": 219.9,
+   "off": 20
+  },
+  {
+   "brand": "Pallap",
+   "model": "EVOFORCE DARKSTAR",
+   "slug": "pallap-evoforce-darkstar",
+   "trial": true,
+   "qty": 3,
+   "price": 175.12,
+   "was": 218.9,
+   "off": 20
+  },
+  {
+   "brand": "Pallap",
+   "model": "EVOFORCE ELITE",
+   "slug": "pallap-evoforce-elite",
+   "trial": true,
+   "qty": 5,
+   "price": 191.12,
+   "was": 239.9,
+   "off": 20
+  },
+  {
+   "brand": "Pallap",
+   "model": "EVOFORCE PRO",
+   "slug": "pallap-evoforce-pro",
+   "trial": true,
+   "qty": 5,
+   "price": 319.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Pallap",
+   "model": "EVOFORCE TEAM",
+   "slug": "pallap-evoforce-team",
+   "trial": true,
+   "qty": 4,
+   "price": 161.9,
+   "was": 178.9,
+   "off": 10
+  },
+  {
+   "brand": "Pallap",
+   "model": "POWER ELITE",
+   "slug": "pallap-power-elite",
+   "trial": true,
+   "qty": 3,
+   "price": 199.92,
+   "was": 299.9,
+   "off": 33
+  },
+  {
+   "brand": "Pallap",
+   "model": "POWER PRO",
+   "slug": "pallap-power-pro",
+   "trial": true,
+   "qty": 5,
+   "price": 231.92,
+   "was": 299.9,
+   "off": 23
+  },
+  {
+   "brand": "Pallap",
+   "model": "POWER TEAM",
+   "slug": "pallap-power-team",
+   "trial": true,
+   "qty": 2,
+   "price": 119.92,
+   "was": 159.95,
+   "off": 25
+  },
+  {
+   "brand": "Pallap",
+   "model": "VELOCITY Team",
+   "slug": "pallap-velocity-team",
+   "trial": true,
+   "qty": 2,
+   "price": 119.92,
+   "was": 159.9,
+   "off": 25
+  },
+  {
+   "brand": "Pallap",
+   "model": "VELOCITY Pro",
+   "slug": "pallap-velocity-pro",
+   "trial": true,
+   "qty": 3,
+   "price": 231.92,
+   "was": 299.9,
+   "off": 23
+  },
+  {
+   "brand": "Siux",
+   "model": "ASTRA",
+   "slug": "siux-astra",
+   "trial": true,
+   "qty": 1,
+   "price": 67.92,
+   "was": 149.9,
+   "off": 55
+  },
+  {
+   "brand": "Siux",
+   "model": "DIABLO PRO 27 Metallic",
+   "slug": "siux-diablo-pro-27-metallic",
+   "trial": true,
+   "qty": 3,
+   "price": 359.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "DIABLO PRO 27 Marine",
+   "slug": "siux-diablo-pro-27-marine",
+   "trial": true,
+   "qty": 3,
+   "price": 359.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "DIABLO PRO 25",
+   "slug": "siux-diablo-pro-25",
+   "trial": true,
+   "qty": 3,
+   "price": 169.95,
+   "was": 324.9,
+   "off": 48
+  },
+  {
+   "brand": "Siux",
+   "model": "DIABLO Elite",
+   "slug": "siux-diablo-elite",
+   "trial": true,
+   "qty": 2,
+   "price": 269.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "Electra Pro 27 Rouge",
+   "slug": "siux-electra-pro-27-rouge",
+   "trial": true,
+   "qty": 4,
+   "price": 359.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "Electra Pro 27 Blanche",
+   "slug": "siux-electra-pro-27-blanche",
+   "trial": true,
+   "qty": 4,
+   "price": 359.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "ELECTRA ELITE",
+   "slug": "siux-electra-elite",
+   "trial": true,
+   "qty": 4,
+   "price": 269.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "Valkiria Elite",
+   "slug": "siux-valkiria-elite",
+   "trial": true,
+   "qty": 3,
+   "price": 269.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "Valkiria Pro",
+   "slug": "siux-valkiria-pro",
+   "trial": true,
+   "qty": 3,
+   "price": 359.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "FENIX ELITE",
+   "slug": "siux-fenix-elite",
+   "trial": true,
+   "qty": 3,
+   "price": 269.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "FENIX Pro Noire",
+   "slug": "siux-fenix-pro-noire",
+   "trial": true,
+   "qty": 7,
+   "price": 359.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "FENIX Pro Violette",
+   "slug": "siux-fenix-pro-violette",
+   "trial": true,
+   "qty": 3,
+   "price": 359.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Siux",
+   "model": "Pegasus Elite",
+   "slug": "siux-pegasus-elite",
+   "trial": true,
+   "qty": 3,
+   "price": 269.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Tecnifibre",
+   "model": "BOMBA MAX",
+   "slug": "tecnifibre-bomba-max",
+   "trial": true,
+   "qty": 2,
+   "price": 153.52,
+   "was": 269.9,
+   "off": 43
+  },
+  {
+   "brand": "Tecnifibre",
+   "model": "BOMBA SOFT",
+   "slug": "tecnifibre-bomba-soft",
+   "trial": true,
+   "qty": 5,
+   "price": 103.18,
+   "was": 199.9,
+   "off": 48
+  },
+  {
+   "brand": "Tecnifibre",
+   "model": "BOMBA SPEED",
+   "slug": "tecnifibre-bomba-speed",
+   "trial": true,
+   "qty": 3,
+   "price": 127.92,
+   "was": 239.9,
+   "off": 47
+  },
+  {
+   "brand": "Wilson",
+   "model": "BLADE LS V4 Verte",
+   "slug": "wilson-blade-ls-v4-verte",
+   "trial": true,
+   "qty": 4,
+   "price": 107.92,
+   "was": 159.9,
+   "off": 33
+  },
+  {
+   "brand": "Wilson",
+   "model": "BLADE V4 VERT FONCE",
+   "slug": "wilson-blade-v4-vert-fonce",
+   "trial": true,
+   "qty": 3,
+   "price": 107.18,
+   "was": 189.9,
+   "off": 44
+  },
+  {
+   "brand": "Wilson",
+   "model": "DEFY V1 SE 2",
+   "slug": "wilson-defy-v1-se-2",
+   "trial": true,
+   "qty": 3,
+   "price": 135.12,
+   "was": 239.9,
+   "off": 44
+  },
+  {
+   "brand": "Wilson",
+   "model": "DEFY V1 2025",
+   "slug": "wilson-defy-v1-2025",
+   "trial": true,
+   "qty": 2,
+   "price": 114.32,
+   "was": 229.9,
+   "off": 50
+  },
+  {
+   "brand": "Wilson",
+   "model": "DEFY Pro V1 SE 26",
+   "slug": "wilson-defy-pro-v1-se-26",
+   "trial": true,
+   "qty": 3,
+   "price": 203.99,
+   "was": 339.9,
+   "off": 40
+  },
+  {
+   "brand": "Wilson",
+   "model": "ENDURE PRO V1",
+   "slug": "wilson-endure-pro-v1",
+   "trial": true,
+   "qty": 4,
+   "price": 159.92,
+   "was": 319.9,
+   "off": 50
+  },
+  {
+   "brand": "Wilson",
+   "model": "BELA LS V3 PADEL 2",
+   "slug": "wilson-bela-ls-v3-padel-2",
+   "trial": true,
+   "qty": 1,
+   "price": 135.92,
+   "was": 209.9,
+   "off": 35
+  },
+  {
+   "brand": "Head",
+   "model": "Alpha + 2025",
+   "slug": "head-alpha-plus-2025",
+   "trial": true,
+   "qty": 5,
+   "price": 99.9,
+   "was": 219.9,
+   "off": 55
+  },
+  {
+   "brand": "Nox",
+   "model": "Premium FR",
+   "slug": "nox-premium-fr",
+   "trial": true,
+   "qty": 1,
+   "price": 128,
+   "was": 289.9,
+   "off": 56
+  },
+  {
+   "brand": "Nox",
+   "model": "Pro Cup Hard 27",
+   "slug": "nox-pro-cup-hard-27",
+   "trial": true,
+   "qty": 4,
+   "price": 199.9,
+   "was": null,
+   "off": null
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "NEURON CLOUD",
+   "slug": "bullpadel-neuron-cloud",
+   "trial": true,
+   "qty": 1,
+   "price": 151.18,
+   "was": 269.99,
+   "off": 44
+  },
+  {
+   "brand": "Wilson",
+   "model": "BLADE LS ROSE",
+   "slug": "wilson-blade-ls-rose",
+   "trial": true,
+   "qty": 3,
+   "price": 119.92,
+   "was": 159.9,
+   "off": 25
+  },
+  {
+   "brand": "Siux",
+   "model": "FENIX ELITE 2026",
+   "slug": "siux-fenix-elite-2026",
+   "trial": true,
+   "qty": 1,
+   "price": 127.92,
+   "was": 269.9,
+   "off": 53
+  },
+  {
+   "brand": "Pallap",
+   "model": "POWER STAR",
+   "slug": "pallap-power-star",
+   "trial": true,
+   "qty": 1,
+   "price": 159.12,
+   "was": 198.9,
+   "off": 20
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "FLOW LEGEND",
+   "slug": "bullpadel-flow-legend",
+   "trial": true,
+   "qty": 1,
+   "price": 143.92,
+   "was": 249.9,
+   "off": 42
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "IONIC LIGHT 25",
+   "slug": "bullpadel-ionic-light-25",
+   "trial": true,
+   "qty": 1,
+   "price": 134.95,
+   "was": 149.9,
+   "off": 10
+  },
+  {
+   "brand": "Head",
+   "model": "COELLO JUNIOR 2026",
+   "slug": "head-coello-junior-2026",
+   "trial": true,
+   "qty": 1,
+   "price": 71.2,
+   "was": 109.9,
+   "off": 35
+  },
+  {
+   "brand": "Head",
+   "model": "RADICAL TEAM 2026",
+   "slug": "head-radical-team-2026",
+   "trial": true,
+   "qty": 1,
+   "price": 119.12,
+   "was": 179.9,
+   "off": 34
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "VERTEX 05 W",
+   "slug": "bullpadel-vertex-05-w",
+   "trial": true,
+   "qty": 1,
+   "price": 235.92,
+   "was": 294.9,
+   "off": 20
+  },
+  {
+   "brand": "Nox",
+   "model": "EQUATION HARD ADVANCED",
+   "slug": "nox-equation-hard-advanced",
+   "trial": true,
+   "qty": 1,
+   "price": 88,
+   "was": 124.9,
+   "off": 30
+  },
+  {
+   "brand": "Nox",
+   "model": "NEXTGEN Pro Attack",
+   "slug": "nox-nextgen-pro-attack",
+   "trial": true,
+   "qty": 5,
+   "price": 143.99,
+   "was": 199.99,
+   "off": 28
+  }
+ ],
+ "shoes": [
+  {
+   "brand": "Babolat",
+   "model": "PREMURA 3 LEBRON BO",
+   "slug": "babolat-premura-3-lebron-bo",
+   "gender": "Homme",
+   "price": 103.92,
+   "was": 159.9,
+   "off": 35,
+   "sizes": [
+    {
+     "size": "44",
+     "qty": 1
+    }
+   ],
+   "qty": 1
+  },
+  {
+   "brand": "Babolat",
+   "model": "PREMURA 3 LEBRON NV",
+   "slug": "babolat-premura-3-lebron-nv",
+   "gender": "Homme",
+   "price": 127.92,
+   "was": 169.9,
+   "off": 25,
+   "sizes": [
+    {
+     "size": "42",
+     "qty": 1
+    },
+    {
+     "size": "42½",
+     "qty": 1
+    },
+    {
+     "size": "43",
+     "qty": 2
+    },
+    {
+     "size": "44",
+     "qty": 3
+    },
+    {
+     "size": "44½",
+     "qty": 3
+    },
+    {
+     "size": "45",
+     "qty": 2
+    },
+    {
+     "size": "46",
+     "qty": 1
+    },
+    {
+     "size": "46½",
+     "qty": 2
+    },
+    {
+     "size": "47",
+     "qty": 1
+    }
+   ],
+   "qty": 16
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "FLOW HYBRID FLY 23I",
+   "slug": "bullpadel-flow-hybrid-fly-23i",
+   "gender": "Homme",
+   "price": 68.72,
+   "was": 109.9,
+   "off": 37,
+   "sizes": [
+    {
+     "size": "38½",
+     "qty": 1
+    },
+    {
+     "size": "39½",
+     "qty": 1
+    }
+   ],
+   "qty": 2
+  },
+  {
+   "brand": "Adidas",
+   "model": "CRAZYQUICK BOOST",
+   "slug": "adidas-crazyquick-boost",
+   "gender": "Homme",
+   "price": 100.72,
+   "was": 159.9,
+   "off": 37,
+   "sizes": [
+    {
+     "size": "42",
+     "qty": 1
+    },
+    {
+     "size": "42⅔",
+     "qty": 1
+    },
+    {
+     "size": "43⅓",
+     "qty": 3
+    },
+    {
+     "size": "44⅔",
+     "qty": 3
+    },
+    {
+     "size": "45⅓",
+     "qty": 1
+    },
+    {
+     "size": "46⅔",
+     "qty": 1
+    },
+    {
+     "size": "47⅓",
+     "qty": 1
+    }
+   ],
+   "qty": 11
+  },
+  {
+   "brand": "Adidas",
+   "model": "CRAZYQUICK LS W",
+   "slug": "adidas-crazyquick-ls-w",
+   "gender": "Femme",
+   "price": 83.92,
+   "was": 119.9,
+   "off": 30,
+   "sizes": [
+    {
+     "size": "37⅓",
+     "qty": 1
+    },
+    {
+     "size": "38",
+     "qty": 2
+    },
+    {
+     "size": "38⅔",
+     "qty": 1
+    },
+    {
+     "size": "39⅓",
+     "qty": 1
+    },
+    {
+     "size": "40",
+     "qty": 1
+    },
+    {
+     "size": "40⅔",
+     "qty": 1
+    }
+   ],
+   "qty": 7
+  },
+  {
+   "brand": "Babolat",
+   "model": "JET VIVA ORANGE",
+   "slug": "babolat-jet-viva-orange",
+   "gender": "Homme",
+   "price": 63.92,
+   "was": 109.9,
+   "off": 42,
+   "sizes": [
+    {
+     "size": "42½",
+     "qty": 1
+    },
+    {
+     "size": "43",
+     "qty": 1
+    },
+    {
+     "size": "44",
+     "qty": 2
+    },
+    {
+     "size": "44½",
+     "qty": 1
+    },
+    {
+     "size": "46",
+     "qty": 1
+    }
+   ],
+   "qty": 6
+  },
+  {
+   "brand": "Babolat",
+   "model": "PREMURA 3",
+   "slug": "babolat-premura-3",
+   "gender": "Homme",
+   "price": 94.32,
+   "was": 159.9,
+   "off": 41,
+   "sizes": [
+    {
+     "size": "42½",
+     "qty": 1
+    },
+    {
+     "size": "43",
+     "qty": 2
+    },
+    {
+     "size": "44",
+     "qty": 1
+    },
+    {
+     "size": "44½",
+     "qty": 3
+    },
+    {
+     "size": "45",
+     "qty": 2
+    },
+    {
+     "size": "46",
+     "qty": 1
+    },
+    {
+     "size": "46½",
+     "qty": 1
+    }
+   ],
+   "qty": 11
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "HACK VIBRAM 26I",
+   "slug": "bullpadel-hack-vibram-26i",
+   "gender": "Homme",
+   "price": 131.92,
+   "was": 179.9,
+   "off": 27,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 2
+    },
+    {
+     "size": "41",
+     "qty": 2
+    },
+    {
+     "size": "42",
+     "qty": 3
+    },
+    {
+     "size": "42½",
+     "qty": 3
+    },
+    {
+     "size": "43",
+     "qty": 3
+    },
+    {
+     "size": "43½",
+     "qty": 4
+    },
+    {
+     "size": "44",
+     "qty": 4
+    },
+    {
+     "size": "44½",
+     "qty": 3
+    },
+    {
+     "size": "45",
+     "qty": 2
+    },
+    {
+     "size": "47",
+     "qty": 1
+    }
+   ],
+   "qty": 27
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "HACK VIBRAM 26V",
+   "slug": "bullpadel-hack-vibram-26v",
+   "gender": "Homme",
+   "price": 103.92,
+   "was": 179.9,
+   "off": 42,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 1
+    },
+    {
+     "size": "42½",
+     "qty": 1
+    },
+    {
+     "size": "43½",
+     "qty": 1
+    },
+    {
+     "size": "44½",
+     "qty": 2
+    },
+    {
+     "size": "46",
+     "qty": 3
+    },
+    {
+     "size": "47",
+     "qty": 1
+    }
+   ],
+   "qty": 9
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "VERTEX VIBRAM 26I",
+   "slug": "bullpadel-vertex-vibram-26i",
+   "gender": "Homme",
+   "price": 131.92,
+   "was": 179.99,
+   "off": 27,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 1
+    },
+    {
+     "size": "41",
+     "qty": 1
+    },
+    {
+     "size": "42",
+     "qty": 3
+    },
+    {
+     "size": "42½",
+     "qty": 3
+    },
+    {
+     "size": "43",
+     "qty": 2
+    },
+    {
+     "size": "43½",
+     "qty": 4
+    },
+    {
+     "size": "44",
+     "qty": 4
+    },
+    {
+     "size": "44½",
+     "qty": 3
+    },
+    {
+     "size": "45",
+     "qty": 1
+    },
+    {
+     "size": "46",
+     "qty": 2
+    },
+    {
+     "size": "47",
+     "qty": 2
+    }
+   ],
+   "qty": 26
+  },
+  {
+   "brand": "Head",
+   "model": "MOTION PRO 1.5",
+   "slug": "head-motion-pro-1-5",
+   "gender": "Femme",
+   "price": 71.92,
+   "was": 160,
+   "off": 55,
+   "sizes": [
+    {
+     "size": "38",
+     "qty": 2
+    },
+    {
+     "size": "39",
+     "qty": 1
+    },
+    {
+     "size": "40",
+     "qty": 3
+    }
+   ],
+   "qty": 6
+  },
+  {
+   "brand": "Head",
+   "model": "SPRINT PRO 4.0",
+   "slug": "head-sprint-pro-4-0",
+   "gender": "Homme",
+   "price": 75.92,
+   "was": 159.9,
+   "off": 53,
+   "sizes": [
+    {
+     "size": "38",
+     "qty": 1
+    },
+    {
+     "size": "46",
+     "qty": 1
+    }
+   ],
+   "qty": 2
+  },
+  {
+   "brand": "Head",
+   "model": "SPRINT PRO 4.0 Junior",
+   "slug": "head-sprint-pro-4-0-junior",
+   "gender": "",
+   "price": 38,
+   "was": null,
+   "off": null,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 1
+    }
+   ],
+   "qty": 1
+  },
+  {
+   "brand": "Adidas",
+   "model": "CRAZYQUICK LS M",
+   "slug": "adidas-crazyquick-ls-m",
+   "gender": "Homme",
+   "price": 83.92,
+   "was": 119.9,
+   "off": 30,
+   "sizes": [
+    {
+     "size": "41⅓",
+     "qty": 1
+    },
+    {
+     "size": "42",
+     "qty": 1
+    },
+    {
+     "size": "42⅔",
+     "qty": 2
+    },
+    {
+     "size": "43⅓",
+     "qty": 1
+    },
+    {
+     "size": "44",
+     "qty": 3
+    },
+    {
+     "size": "44⅔",
+     "qty": 2
+    },
+    {
+     "size": "45⅓",
+     "qty": 1
+    },
+    {
+     "size": "46⅔",
+     "qty": 1
+    },
+    {
+     "size": "47⅓",
+     "qty": 1
+    }
+   ],
+   "qty": 13
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "IONIC 26I",
+   "slug": "bullpadel-ionic-26i",
+   "gender": "Homme",
+   "price": 94.32,
+   "was": 129.9,
+   "off": 27,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 2
+    },
+    {
+     "size": "41",
+     "qty": 2
+    },
+    {
+     "size": "42",
+     "qty": 3
+    },
+    {
+     "size": "42½",
+     "qty": 3
+    },
+    {
+     "size": "43",
+     "qty": 2
+    },
+    {
+     "size": "43½",
+     "qty": 4
+    },
+    {
+     "size": "44",
+     "qty": 4
+    },
+    {
+     "size": "44½",
+     "qty": 4
+    },
+    {
+     "size": "45",
+     "qty": 1
+    },
+    {
+     "size": "46",
+     "qty": 2
+    }
+   ],
+   "qty": 27
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "Neuron 26I",
+   "slug": "bullpadel-neuron-26i",
+   "gender": "Homme",
+   "price": 99.92,
+   "was": 139.9,
+   "off": 29,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 2
+    },
+    {
+     "size": "41",
+     "qty": 1
+    },
+    {
+     "size": "42",
+     "qty": 2
+    },
+    {
+     "size": "42½",
+     "qty": 2
+    },
+    {
+     "size": "43",
+     "qty": 3
+    },
+    {
+     "size": "43½",
+     "qty": 4
+    },
+    {
+     "size": "44",
+     "qty": 4
+    },
+    {
+     "size": "44½",
+     "qty": 3
+    },
+    {
+     "size": "45",
+     "qty": 2
+    },
+    {
+     "size": "46",
+     "qty": 2
+    },
+    {
+     "size": "47",
+     "qty": 1
+    }
+   ],
+   "qty": 26
+  },
+  {
+   "brand": "Wilson",
+   "model": "HURAKN PRO V2",
+   "slug": "wilson-hurakn-pro-v2",
+   "gender": "Homme",
+   "price": 83.92,
+   "was": 129.9,
+   "off": 35,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 1
+    },
+    {
+     "size": "40⅔",
+     "qty": 1
+    },
+    {
+     "size": "41⅓",
+     "qty": 1
+    },
+    {
+     "size": "42",
+     "qty": 4
+    },
+    {
+     "size": "42⅔",
+     "qty": 1
+    },
+    {
+     "size": "45⅓",
+     "qty": 14
+    }
+   ],
+   "qty": 22
+  },
+  {
+   "brand": "Wilson",
+   "model": "HURAKN PRO V2 WOMEN",
+   "slug": "wilson-hurakn-pro-v2-women",
+   "gender": "Femme",
+   "price": 83.92,
+   "was": 129.9,
+   "off": 35,
+   "sizes": [
+    {
+     "size": "38⅔",
+     "qty": 1
+    }
+   ],
+   "qty": 1
+  },
+  {
+   "brand": "Yonex",
+   "model": "Strider Flow",
+   "slug": "yonex-strider-flow",
+   "gender": "",
+   "price": 59.9,
+   "was": null,
+   "off": null,
+   "sizes": [
+    {
+     "size": "38",
+     "qty": 1
+    },
+    {
+     "size": "39",
+     "qty": 1
+    },
+    {
+     "size": "40",
+     "qty": 1
+    }
+   ],
+   "qty": 3
+  },
+  {
+   "brand": "Yonex",
+   "model": "Strider Flow Wide",
+   "slug": "yonex-strider-flow-wide",
+   "gender": "",
+   "price": 59.9,
+   "was": null,
+   "off": null,
+   "sizes": [
+    {
+     "size": "42",
+     "qty": 2
+    },
+    {
+     "size": "44",
+     "qty": 1
+    },
+    {
+     "size": "45",
+     "qty": 2
+    },
+    {
+     "size": "46",
+     "qty": 1
+    }
+   ],
+   "qty": 6
+  },
+  {
+   "brand": "Bullpadel",
+   "model": "ELITE 23V W",
+   "slug": "bullpadel-elite-23v-w",
+   "gender": "Femme",
+   "price": 79.92,
+   "was": 139.9,
+   "off": 43,
+   "sizes": [
+    {
+     "size": "40",
+     "qty": 0
+    }
+   ],
+   "qty": 0
+  }
+ ]
+}

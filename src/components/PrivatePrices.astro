@@ -1,0 +1,29 @@
+---
+/** Tarifs des cours particuliers (affiche du club, en vigueur depuis le 1er novembre 2026). */
+import { club, euro } from '../data/club';
+import Icon from './Icon.astro';
+const l = club.lessons;
+---
+<div class="prices">
+  {l.private.map((p, i) => (
+    <div class={`card reveal ${i ? 'card--navy' : ''}`}>
+      <span class="icon"><Icon name={i ? 'calendar' : 'clock'} /></span>
+      <h3>{p.label}</h3>
+      <p class="price price-xl" style="margin:8px 0 4px">{euro(p.price)}<small>TTC / cours</small></p>
+      <p class={i ? '' : 'muted'} style="margin:0">{p.when}</p>
+    </div>
+  ))}
+  <div class="card reveal loyalty">
+    <span class="icon"><Icon name="star" /></span>
+    <h3>Formule fidélité</h3>
+    <p class="price price-xl" style="margin:8px 0 4px">{euro(l.privateLoyalty.price)}<small>TTC</small></p>
+    <p class="muted" style="margin:0">{l.privateLoyalty.label}</p>
+  </div>
+</div>
+<p class="notice">Tarifs en vigueur à partir du {l.privateSince}.</p>
+
+<style>
+  .prices { display: grid; gap: clamp(16px, 2.4vw, 26px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .loyalty { box-shadow: 0 0 0 2px var(--red), var(--shadow); }
+  .loyalty .icon { background: var(--red); color: var(--white); }
+</style>

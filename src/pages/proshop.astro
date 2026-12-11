@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ShopCatalog from '../components/ShopCatalog.astro';
+import shop from '../data/proshop.json';
+import { club, euro } from '../data/club';
+import hero from '../assets/photos/proshop.jpg';
+import imgWall from '../assets/photos/proshop-raquettes.jpg';
+import imgShop from '../assets/photos/proshop.jpg';
+const range = [
+  { icon: 'racket', title: 'Raquettes', text: 'Un mur entier de raquettes de padel des grandes marques, pour tous les niveaux et tous les styles de jeu.' },
+  { icon: 'ball', title: 'Balles & accessoires', text: 'Balles, grips, surgrips, protections : tout ce qu’il faut avant d’entrer sur le terrain.' },
+  { icon: 'bag', title: 'Textile & chaussures', text: 'Tenues, chaussures adaptées aux surfaces de padel et bagagerie.' },
+  { icon: 'shuttle', title: 'Badminton', text: 'Raquettes, volants et accessoires de badminton sont aussi disponibles au pro shop.' },
+] as const;
+---
+<Base title="Pro shop" description={`Le pro shop de Padel Horizon à Sucy-en-Brie : raquettes de padel (${club.proshopBrands.join(', ')}…), balles, textile, chaussures, bagagerie, au tarif le plus bas du marché.`}>
+  <PageHero image={hero} eyebrow="Équipement" title="Le pro shop"
+    lead="Raquettes, balles, textile, chaussures et bagagerie, au tarif le plus bas du marché : équipez-vous sur place, conseillé par la Team PH.">
+    <div class="btn-row">
+      <a class="btn" href="#catalogue">Voir le catalogue <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={`tel:${club.phoneIntl}`}><Icon name="phone" /> {club.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Le mur des raquettes</span>
+        <h2>Trouvez la pala qui vous ressemble</h2>
+        <p class="lead muted">
+          Puissance, contrôle, polyvalence : l’équipe vous aide à choisir la raquette adaptée à votre jeu,
+          et vous pouvez l’essayer sur le terrain avant de l’acheter.
+        </p>
+        <div class="brands">{club.proshopBrands.map((b) => <span>{b}</span>)}<span>et bien d’autres</span></div>
+        <ul class="checks">
+          <li>Essai : {euro(club.proshop.testRental)} la location, déduits de l’achat de la raquette (ou d’une autre)</li>
+          <li>Ici, c’est moins cher qu’ailleurs : raquettes, sacs et tenues alignés sur le prix internet français</li>
+          <li>Les conseils de la Team PH et du directeur sportif</li>
+        </ul>
+      </div>
+      <div class="photo wall reveal"><Image src={imgWall} alt="Le mur de raquettes de padel du pro shop Padel Horizon" widths={[400, 682]} sizes="(min-width: 900px) 45vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <section class="section section--red promises">
+    <div class="wrap grid grid-2">
+      <div class="promise reveal">
+        <span class="big">{euro(club.proshop.testRental)}</span>
+        <div>
+          <h2 class="h3">Essayez avant d’acheter</h2>
+          <p>Louez la raquette qui vous tente pour {euro(club.proshop.testRental)} : la location est déduite si vous achetez cette raquette, ou une autre.</p>
+        </div>
+      </div>
+      <div class="promise reveal">
+        <span class="big eq">=</span>
+        <div>
+          <h2 class="h3">Ici, c’est moins cher qu’ailleurs</h2>
+          <p>Raquette, sac ou tenue moins cher sur un site internet français ? On s’aligne sur le prix.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="catalogue">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Catalogue</span>
+        <h2>En rayon au pro shop</h2>
+        <p class="lead muted">{club.proshop.paiementEnLigne
+          ? 'Les prix du club et le stock en magasin. Ajoutez vos articles au panier, payez en ligne (carte bancaire, Apple Pay, Google Pay) et récupérez-les au club.'
+          : 'Les prix du club et le stock en magasin. Réservez votre article par e-mail : on le met de côté, vous le payez et le récupérez au club.'}</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Catalogue">
+        <button type="button" role="tab" id="tab-raquettes" aria-controls="raquettes" aria-selected="true" class="tab is-on">Raquettes <span>{shop.rackets.length}</span></button>
+        <button type="button" role="tab" id="tab-chaussures" aria-controls="chaussures" aria-selected="false" class="tab">Chaussures <span>{shop.shoes.length}</span></button>
+      </div>
+      <div role="tabpanel" id="raquettes" aria-labelledby="tab-raquettes"><ShopCatalog kind="rackets" /></div>
+      <div role="tabpanel" id="chaussures" aria-labelledby="tab-chaussures" hidden><ShopCatalog kind="shoes" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">En rayon</span>
+        <h2>Tout le matériel au même endroit</h2>
+      </div>
+      <div class="grid grid-4">
+        {range.map((r) => (
+          <div class="card reveal">
+            <span class="icon"><Icon name={r.icon} /></span>
+            <h3>{r.title}</h3>
+            <p class="muted" style="margin:0">{r.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap split split--rev">
+      <div class="reveal">
+        <span class="eyebrow">Sur place</span>
+        <h2>Passez nous voir avant ou après votre match</h2>
+        <p class="lead muted">Le pro shop est ouvert aux horaires du club (tous les jours dès 9h, jusqu’à 1h le samedi), au cœur du club house.</p>
+        <div class="btn-row">
+          <a class="btn" href={club.links.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Les nouveautés sur Instagram</a>
+        </div>
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={imgShop} alt="Textile et raquettes au pro shop" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Onglets Raquettes / Chaussures (#raquettes ou #chaussures dans l'adresse ouvre le bon onglet).
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
+  const show = (id: string) => tabs.forEach((t) => {
+    const on = t.getAttribute('aria-controls') === id;
+    t.classList.toggle('is-on', on);
+    t.setAttribute('aria-selected', String(on));
+    document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+  });
+  tabs.forEach((t) => t.addEventListener('click', () => { show(t.getAttribute('aria-controls')!); history.replaceState(null, '', `#${t.getAttribute('aria-controls')}`); }));
+  // Menu Pro shop › Raquettes / Chaussures : ouvre le bon onglet, même depuis cette page.
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    if (id === 'raquettes' || id === 'chaussures') { show(id); document.getElementById('catalogue')?.scrollIntoView(); }
+  };
+  fromHash();
+  addEventListener('hashchange', fromHash);
+</script>
+
+<style>
+  .tabs { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--white); box-shadow: var(--shadow); margin-bottom: 24px; }
+  .tab { border: 0; cursor: pointer; padding: 11px 22px; border-radius: 999px; background: transparent; color: var(--navy); font: 800 0.98rem/1 var(--font-body); }
+  .tab span { font-weight: 600; opacity: 0.6; margin-left: 4px; }
+  .tab.is-on { background: var(--red); color: var(--white); }
+  [role=tabpanel][hidden] { display: none; }
+  .brands { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
+  .brands span { padding: 6px 14px; border-radius: 999px; background: var(--bg-soft); color: var(--navy); font-weight: 800; font-size: 0.86rem; }
+  .promises { padding-block: clamp(44px, 6vw, 72px); }
+  .promise { display: flex; gap: 20px; align-items: center; }
+  .promise .big { flex: none; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--white); color: var(--red); font-family: var(--font-display); font-size: 1.9rem; }
+  .promise .big.eq { font-size: 3rem; }
+  .promise .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.3rem; margin: 0 0 4px; color: var(--white); }
+  .promise p { margin: 0; color: rgba(255, 255, 255, 0.92); }
+  .wall { aspect-ratio: 4 / 5; max-height: 440px; justify-self: center; width: min(100%, 352px); }
+</style>

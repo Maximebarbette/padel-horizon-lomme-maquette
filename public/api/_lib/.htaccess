@@ -1,0 +1,2 @@
+# Bibliothèque, données et cache des fonctions PHP : jamais accessibles depuis le web.
+Require all denied

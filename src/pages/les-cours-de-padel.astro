@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import PrivatePrices from '../components/PrivatePrices.astro';
+import { club, euro } from '../data/club';
+import hero from '../assets/photos/padel-joueurs.jpg';
+import imgCoach from '../assets/photos/evenementiel.jpg';
+const l = club.lessons;
+const contact = `mailto:${club.email}?subject=${encodeURIComponent('Cours de padel')}`;
+---
+<Base title="L'école de padel" description={`Cours de padel à Sucy-en-Brie avec Fabrice « El Mago » Ortiz : cours collectifs adultes (${euro(l.adults.price)}/an) et jeunes (de ${euro(l.youth.from)} à ${euro(l.youth.to)}/an), cours particuliers dès ${euro(l.private[0].price)}.`}>
+  <PageHero image={hero} eyebrow="Padel" title="L'école de padel"
+    lead="Cours collectifs ou particuliers, pour les jeunes et les adultes de tous niveaux, tous les jours de la semaine." />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Votre coach</span>
+        <h2>Fabrice Ortiz, alias « {club.coach.nickname} »</h2>
+        <p class="lead muted">
+          Qu’importe vos objectifs, Fabrice saura répondre à votre demande, sur le plan technique comme tactique.
+          En bon membre du staPH, il pourra également vous conseiller sur le choix de votre matériel.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={contact}><Icon name="mail" /> S'inscrire ou se renseigner</a>
+          <a class="btn btn--ghost" style="color:var(--navy)" href={`tel:${club.phoneIntl}`}><Icon name="phone" /> {club.phone}</a>
+        </div>
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={imgCoach} alt="Joueurs de padel au club" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cours collectifs</span>
+        <h2>Toute l’année, en petit groupe</h2>
+        <p class="lead muted">{l.adults.sessions} séances à l’année, de fin septembre à fin juin, une séance par semaine.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <span class="tag tag--red">Adultes</span>
+          <p class="price price-xl" style="margin:16px 0 4px">{euro(l.adults.price)}<small>par an et par personne</small></p>
+          <ul class="list">
+            <li><span class="k">Durée</span><span class="v">{l.adults.duration} de cours</span></li>
+            <li><span class="k">Séances</span><span class="v">{l.adults.sessions}</span></li>
+            <li><span class="k">Groupe</span><span class="v">{l.adults.group}</span></li>
+          </ul>
+          <a class="btn" style="margin-top:20px" href={contact}>Se renseigner <Icon name="arrow" /></a>
+        </div>
+        <div class="card card--navy reveal">
+          <span class="tag">Jeunes</span>
+          <p class="price price-xl" style="margin:16px 0 4px">{euro(l.youth.from)} – {euro(l.youth.to)}<small>par an</small></p>
+          <ul class="list">
+            <li><span class="k">Durée</span><span class="v">{l.youth.durations}</span></li>
+            <li><span class="k">Jour</span><span class="v">{l.youth.days}</span></li>
+            <li><span class="k">Séances</span><span class="v">{l.youth.sessions}</span></li>
+            <li><span class="k">Groupe</span><span class="v">{l.youth.group}</span></li>
+          </ul>
+          <p class="notice">Jeu libre et tarifs préférentiels inclus. Le tarif dépend du jour et de la durée du cours.</p>
+          <a class="btn btn--white" style="margin-top:8px" href={contact}>Inscrire mon enfant <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cours particuliers</span>
+        <h2>Des bandejas et des viboras comme sur le Premier Padel</h2>
+        <p class="lead muted">{club.coaches.map((c) => c.first).join(', ').replace(/, ([^,]*)$/, ' et $1')} sont à votre disposition pour des cours particuliers, à caler selon vos disponibilités et les leurs.</p>
+      </div>
+      <PrivatePrices />
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn" href="/cours-particuliers/">Voir les coachs et réserver <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

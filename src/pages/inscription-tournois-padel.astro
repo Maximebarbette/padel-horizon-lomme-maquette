@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import TournamentCalendar from '../components/TournamentCalendar.astro';
+import { club } from '../data/club';
+import hero from '../assets/tournois/tournoi-public.jpg';
+import imgSmash from '../assets/tournois/tournoi-smash.jpg';
+import imgPublic from '../assets/tournois/tournoi-public.jpg';
+import imgJeune from '../assets/tournois/tournoi-jeune.jpg';
+---
+<Base title="Tournois de padel" description={`Tournois de padel homologués à Padel Horizon (Sucy-en-Brie) : calendrier du mois (P25, P50, P100, P250, P500, Padel Jeunes IDF) et inscriptions en ligne.`}>
+  <PageHero image={hero} eyebrow="Padel" title="Les tournois"
+    lead="Du loisir au P500, en semaine comme le week-end : plus de 20 tournois chaque mois à Padel Horizon.">
+    <div class="btn-row">
+      <a class="btn" href={club.links.tournamentSignup} target="_blank" rel="noopener">S'inscrire à un tournoi <Icon name="external" /></a>
+      <a class="btn btn--ghost" href="#calendrier">Voir le calendrier</a>
+    </div>
+  </PageHero>
+
+  <section class="section" id="calendrier">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Calendrier</span>
+        <h2>Le programme du mois</h2>
+        <p class="lead muted">Choisissez votre niveau et votre créneau : tournois en matinée en semaine, en fin de journée le vendredi, et toute la journée le samedi.</p>
+      </div>
+      <TournamentCalendar />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Ambiance</span>
+        <h2>Vivez les tournois Padel Horizon</h2>
+        <p class="lead muted">Des matchs disputés, un public au bord des vitres, et des jeunes qui montent : les tournois font vibrer le club toute l’année.</p>
+      </div>
+      <div class="gallery">
+        <figure class="photo reveal tall"><Image src={imgSmash} alt="Un joueur smashe pendant un tournoi à Padel Horizon" widths={[400, 700]} sizes="(min-width: 900px) 33vw, 100vw" /></figure>
+        <figure class="photo reveal tall"><Image src={imgPublic} alt="Le public suit un match de tournoi depuis le bord du terrain" widths={[400, 700]} sizes="(min-width: 900px) 33vw, 100vw" /></figure>
+        <figure class="photo reveal tall"><Image src={imgJeune} alt="Un jeune joueur en tournoi" widths={[400, 700]} sizes="(min-width: 900px) 33vw, 100vw" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inscription">
+    <div class="wrap grid grid-3">
+      <div class="card card--outline reveal">
+        <span class="icon"><Icon name="calendar" /></span>
+        <h2 class="h3">1. Choisissez votre tournoi</h2>
+        <p class="muted" style="margin:0">Repérez votre niveau (P25 à P500) et votre créneau dans le calendrier.</p>
+      </div>
+      <div class="card card--outline reveal">
+        <span class="icon"><Icon name="users" /></span>
+        <h2 class="h3">2. Inscrivez-vous</h2>
+        <p class="muted" style="margin:0">En ligne sur Padel Kompet, la plateforme d’inscription du club.</p>
+      </div>
+      <div class="card card--outline reveal">
+        <span class="icon"><Icon name="trophy" /></span>
+        <h2 class="h3">3. Rendez-vous au club</h2>
+        <p class="muted" style="margin:0">Présentez-vous à l’accueil le jour J. Bon tournoi !</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn" href={club.links.tournamentSignup} target="_blank" rel="noopener">S'inscrire sur Padel Kompet <Icon name="external" /></a>
+        <a class="btn btn--ghost" style="color:var(--navy)" href={`tel:${club.phoneIntl}`}><Icon name="phone" /> {club.phone}</a>
+      </div>
+      <p class="notice">Licence FFT : pour la renouveler, écrivez à <a href={`mailto:${club.licenceEmail}`}>{club.licenceEmail}</a>. En vous inscrivant, vous acceptez les <a href={club.links.cgv}>conditions générales de vente</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.15rem; color: var(--navy); margin: 0 0 6px; }
+  .notice a { color: var(--red); }
+  .gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .gallery figure { margin: 0; }
+  @media (max-width: 700px) {
+    .gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; scrollbar-width: none; }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery figure { flex: 0 0 72%; scroll-snap-align: center; }
+  }
+  .tall { aspect-ratio: 1 / 1; }
+  @media (max-width: 700px) { .tall { aspect-ratio: 4 / 3; } }
+</style>

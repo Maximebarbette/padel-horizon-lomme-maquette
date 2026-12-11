@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PistaReminder from '../components/PistaReminder.astro';
+import { club, euro } from '../data/club';
+import hero from '../assets/photos/padel-action.jpg';
+import imgCourts from '../assets/photos/terrains-filet.jpg';
+import imgMatch from '../assets/photos/padel-joueurs.jpg';
+import imgLesson from '../assets/photos/padel-match.jpg';
+const f = club.facilities;
+const links = [
+  { href: '/les-tarifs-padel/', icon: 'ticket', title: 'Les tarifs padel', text: `Dès ${euro(club.sessions.offPeak.online)} la session, cartes et abonnement.` },
+  { href: '/les-cours-de-padel/', icon: 'whistle', title: "L'école de padel", text: 'Cours collectifs adultes et jeunes, toute l’année.' },
+  { href: '/inscription-tournois-padel/', icon: 'trophy', title: 'Tournois', text: 'Inscrivez-vous aux tournois du club.' },
+  { href: '/montees-descentes/', icon: 'updown', title: 'Montantes Descendantes', text: 'Samedi matin et dimanche soir.' },
+] as const;
+---
+<Base title="Le padel" description={`Le padel à Padel Horizon (Sucy-en-Brie) : ${f.padel} terrains panoramiques, moquette World Padel Tour, doubles vitres latérales de 3 m, ${f.ceiling} sous plafond.`}>
+  <PageHero image={hero} eyebrow="Padel" title="Des conditions de jeu optimales"
+    lead={`${f.padel} terrains panoramiques, moquette World Padel Tour, ${f.ceiling} sous plafond : vous allez jouer des parties de PHolie !`}>
+    <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver un terrain <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Les terrains</span>
+        <h2>Le padel comme sur le circuit pro</h2>
+        <ul class="checks">
+          <li>{f.padel} terrains panoramiques</li>
+          <li>Des moquettes World Padel Tour sur les {f.padel} terrains</li>
+          <li>Doubles vitres latérales de 3 m</li>
+          <li>4 terrains centraux permettant les sorties</li>
+          <li>{f.ceiling} de hauteur sous plafond, isolation aux normes RT 2012</li>
+          <li>{f.climate} climatisations réversibles : chaud l’hiver, frais l’été</li>
+          <li>Éclairage LED au plafond pour les meilleures conditions de jeu</li>
+        </ul>
+        <p class="muted"><strong>1 session padel = 1 heure de jeu par personne.</strong> Location de raquette : {euro(club.rental.padelRacket)}.</p>
+      </div>
+      <div class="photo-grid reveal">
+        <div class="photo ratio-169"><Image src={imgCourts} alt="Terrains de padel panoramiques" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+        <div class="photo ratio-43"><Image src={imgMatch} alt="Joueur de padel en match" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" /></div>
+        <div class="photo ratio-43"><Image src={imgLesson} alt="Joueur de padel au club" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap grid grid-4">
+      {links.map((l) => (
+        <a class="card reveal" href={l.href}>
+          <span class="icon"><Icon name={l.icon} /></span>
+          <h3>{l.title}</h3>
+          <p class="muted" style="margin:0">{l.text}</p>
+          <span class="more">En savoir + <Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <PistaReminder />
+
+  <CtaBand />
+</Base>

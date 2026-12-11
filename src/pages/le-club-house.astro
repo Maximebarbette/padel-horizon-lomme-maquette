@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { club } from '../data/club';
+import hero from '../assets/photos/club-house-mezzanine.jpg';
+import imgClub from '../assets/photos/club-house.jpg';
+import imgShop from '../assets/photos/proshop.jpg';
+const features = [
+  { icon: 'tv', title: 'Télévisions', text: 'Retransmission des événements sportifs' },
+  { icon: 'sound', title: 'Son', text: 'Club house équipé d’un système sonore' },
+  { icon: 'thermo', title: 'Confort', text: 'Isolation RT 2012, climatisation réversible' },
+  { icon: 'fork', title: 'Restauration', text: 'Bar et restauration sur place' },
+] as const;
+---
+<Base title="Le club house" description={`Le club house de Padel Horizon : ${club.facilities.clubHouse} en mezzanine au-dessus des terrains, bar et restauration, retransmissions sportives et proshop.`}>
+  <PageHero image={hero} eyebrow="Le club" title="Le club house"
+    lead="Bar, restauration sur place et convivialité." />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">{club.facilities.clubHouse}</span>
+        <h2>Une mezzanine au-dessus des terrains</h2>
+        <p class="lead muted">
+          Le club house, équipé d’une télévision connectée pour les retransmissions d’événements sportifs, propose un espace bar et restauration.
+          Son aménagement en mezzanine surplombe les terrains : un espace chaleureux et convivial.
+        </p>
+        <a class="btn btn--navy" href={club.links.menu} target="_blank" rel="noopener">Voir le menu <Icon name="external" /></a>
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={imgClub} alt="Le club house de Padel Horizon" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+    <div class="wrap grid grid-4 feats">
+      {features.map((x) => (
+        <div class="card card--outline reveal">
+          <span class="icon"><Icon name={x.icon} /></span>
+          <h3>{x.title}</h3>
+          <p class="muted" style="margin:0">{x.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="wrap split split--rev">
+      <div class="reveal">
+        <span class="eyebrow">Le proshop</span>
+        <h2>Le matériel au tarif le plus bas du marché</h2>
+        <p class="lead muted">Un espace spécialisé padel et badminton : raquettes, balles, textile, chaussures et bagagerie.</p>
+        <div class="brands">{club.proshopBrands.map((b) => <span>{b}</span>)}<span>…</span></div>
+        {club.proshop.actif && <a class="btn btn--white" href="/proshop/">Découvrir le pro shop</a>}
+      </div>
+      <div class="photo ratio-43 reveal"><Image src={imgShop} alt="Le proshop de Padel Horizon" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .feats { margin-top: clamp(40px, 6vw, 64px); }
+  .brands { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
+  .brands span { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-on-navy); font-weight: 700; font-size: 0.88rem; }
+</style>

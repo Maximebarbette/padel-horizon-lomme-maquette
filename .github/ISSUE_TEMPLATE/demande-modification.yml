@@ -1,0 +1,60 @@
+name: Demande de modification du site
+description: Une idée ou une modification pour padel-horizon.com (Sucy-en-Brie), à traiter plus tard avec Claude Code.
+title: "[Demande] "
+labels: ["demande"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Une demande par ticket. Écrivez simplement, comme à un collègue.
+        Un prix, un horaire ou une date doit être **confirmé par le club** : Claude n'invente jamais une information.
+        Rien n'est mis en ligne sans la validation de Yasser.
+  - type: dropdown
+    id: rubrique
+    attributes:
+      label: Rubrique concernée
+      options:
+        - Accueil de Sucy
+        - Actualités
+        - Le club (installations, club house, événementiel, entreprises, séminaire)
+        - Padel (tarifs, école, tournois, Montantes Descendantes, cours particuliers)
+        - Badminton
+        - Rest'Horizon
+        - Nous trouver / horaires
+        - Pied de page ou menu
+        - Autre
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Adresse de la page (si vous la connaissez)
+      placeholder: https://padel-horizon.com/les-tarifs-padel/
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que faut-il changer ?
+      description: Ce qui est écrit aujourd'hui, et ce qu'il faut à la place.
+      placeholder: "Aujourd'hui : … / À la place : …"
+    validations:
+      required: true
+  - type: textarea
+    id: fichiers
+    attributes:
+      label: Photo, affiche ou texte à joindre
+      description: Glissez les fichiers ici (images, PDF).
+  - type: dropdown
+    id: quand
+    attributes:
+      label: Pour quand ?
+      options:
+        - Dès que possible
+        - Avant une date précise (à indiquer ci-dessus)
+        - Pas urgent
+  - type: checkboxes
+    id: confirme
+    attributes:
+      label: Vérification
+      options:
+        - label: Les prix, horaires et dates de cette demande sont confirmés par le club.
+          required: true

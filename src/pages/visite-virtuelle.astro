@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import VirtualTour from '../components/VirtualTour.astro';
+import { club } from '../data/club';
+import { stops, isPreview } from '../data/visite';
+import hero from '../assets/photos/padel-vitres.jpg';
+---
+<Base title="Visite 3D" description={`Visitez Padel Horizon à Sucy-en-Brie en ligne : ${stops.map((s) => s.step.toLowerCase()).join(', ')}. Une visite guidée en ${stops.length} étapes, dans l’ordre du parcours.`}>
+  <PageHero image={hero} eyebrow="Le club" title="Visite 3D du club"
+    lead={`Faites le tour du club depuis votre canapé : ${stops.length} étapes, dans l’ordre de votre arrivée.`} />
+
+  <section class="section">
+    <div class="wrap">
+      <VirtualTour />
+      <div class="help">
+        <p><Icon name="arrow" /> La <b class="red">flèche rouge</b> ou les flèches sur les côtés pour avancer et revenir en arrière.</p>
+        <p><span class="i">i</span> Le nom de l’espace, en bas de la photo, pour lire sa description.</p>
+      </div>
+      {isPreview && (
+        <p class="notice">Aperçu : en attendant les photos à 360°, la visite utilise les photos du club. La visite complète arrive bientôt.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap center-box reveal">
+      <h2>Envie de venir jouer ?</h2>
+      <p class="lead muted">Réservez votre terrain en ligne, ou passez nous voir : le club est ouvert tous les jours dès 9h.</p>
+      <div class="btn-row">
+        <a class="btn" href={club.links.booking} target="_blank" rel="noopener">Réserver un terrain <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" style="color:var(--navy)" href="/nous-trouver/"><Icon name="pin" /> Nous trouver</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .help { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 18px; color: var(--muted); font-size: 0.92rem; }
+  .help p { margin: 0; }
+  .help :global(svg) { display: inline-block; width: 18px; height: 18px; color: var(--red); vertical-align: -4px; margin-right: 4px; }
+  .help .red { color: var(--red); }
+  .help .i { display: inline-grid; place-items: center; vertical-align: -4px; margin-right: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: var(--white); font: italic 700 0.8rem/1 Georgia, serif; }
+  .center-box { text-align: center; }
+  .center-box .lead { margin-inline: auto; }
+  .center-box .btn-row { justify-content: center; }
+</style>

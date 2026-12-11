@@ -1,0 +1,222 @@
+---
+/**
+ * Page d'accueil : choix du centre sur une carte de France façon terrain de padel.
+ * Région parisienne → Sucy-en-Brie (/sucy-en-brie/) ou Squash Horizon (Paris 15e) ;
+ * Nord → site actuel de Lille-Lomme ; Sud → Aubagne (ouverture prévue, page /aubagne/).
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { club } from '../data/club';
+import { carte } from '../data/carte-france';
+import logo from '../assets/brand/logo-padel-horizon.png';
+import terrain from '../assets/photos/padel-terrains.jpg';
+
+type Centre = {
+  id: string; title: string; label: string; area: string; href: string;
+  pin: readonly [number, number]; region?: string; squash?: boolean; badminton?: boolean; soon?: boolean; left?: boolean;
+};
+// Sucy et Squash Horizon sont à quelques kilomètres : leurs repères sont écartés pour rester lisibles et faciles à viser.
+const centres: Centre[] = [
+  { id: 'lomme', title: 'Padel Horizon Lille-Lomme', label: 'Lille-Lomme', area: 'Nord (59)', href: club.links.lomme, pin: carte.lomme, region: '32', badminton: true },
+  { id: 'sucy', title: 'Padel Horizon Sucy-en-Brie', label: 'Sucy-en-Brie', area: 'Val-de-Marne (94)', href: '/sucy-en-brie/', pin: [carte.sucy[0] + 8, carte.sucy[1] + 8], region: '11', badminton: true },
+  { id: 'squash', title: 'Squash Horizon', label: 'Squash · Paris 15e', area: 'Paris 15e (75)', href: 'https://squash-horizon.fr/', pin: [carte.paris15[0] - 14, carte.paris15[1] - 13], region: '11', squash: true, left: true },
+  { id: 'aubagne', title: 'Padel Horizon Aubagne', label: 'Aubagne · bientôt', area: 'Bouches-du-Rhône (13)', href: '/aubagne/', pin: carte.aubagne, region: '93', soon: true, left: true },
+];
+const ext = (href: string) => (href.startsWith('http') && !href.includes('padel-horizon.com') ? { target: '_blank', rel: 'noopener' } : {});
+const zone = (code: string) => carte.regions.find((r) => r.code === code)!;
+const others = carte.regions.filter((r) => !centres.some((c) => c.region === r.code));
+// Règle : une région avec un seul centre est cliquable en entier ; une région avec plusieurs centres
+// ne choisit jamais à la place du visiteur : il faut viser la balle ou le nom du centre.
+const inRegion = (code: string) => centres.filter((c) => c.region === code);
+const regionCodes = [...new Set(centres.flatMap((c) => (c.region ? [c.region] : [])))];
+const single = regionCodes.filter((code) => inRegion(code).length === 1).map((code) => inRegion(code)[0]);
+const multi = regionCodes.filter((code) => inRegion(code).length > 1);
+const outline = carte.regions.map((r) => r.d).join('');
+const w = (c: Centre) => c.label.length * 12.4 + 28;
+---
+<Base title="Choisis ton centre" bare
+  description="Padel Horizon : Sucy-en-Brie en région parisienne, Lille-Lomme dans le Nord, Squash Horizon à Paris 15e et bientôt Aubagne dans le Sud. Choisis ton centre sur la carte.">
+  <section class="chooser">
+    <Image class="bg" src={terrain} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+
+    <div class="wrap grid">
+      <div class="intro">
+        <Image class="logo" src={logo} alt="Padel Horizon" width={420} loading="eager" />
+        <h1>Choisis ton centre</h1>
+        <p class="lead">Clique sur la balle ou le nom de ton centre : <b>Sucy-en-Brie</b> et <b>Squash Horizon</b> en région parisienne, <b>Lille-Lomme</b> dans le Nord, et bientôt <b>Aubagne</b> dans le Sud.</p>
+        <div class="choices">
+          {centres.map((c) => (
+            <a class="choice" href={c.href} data-c={c.id} {...ext(c.href)}>
+              <span class="sports" aria-hidden="true">
+                <span class={`ball ${c.squash ? 'ball--squash' : ''}`}></span>
+                {c.badminton && (
+                  <svg class="shuttle" viewBox="-12 -13 24 26"><g transform="rotate(35)">
+                    <path class="shuttle-skirt" d="M-8.5 -10 L-3.5 4 L3.5 4 L8.5 -10 Z" />
+                    <path class="shuttle-rib" d="M-3 -10 L-1.2 4 M0 -10 V4 M3 -10 L1.2 4" />
+                    <circle class="shuttle-head" cy="6.6" r="4.4" />
+                  </g></svg>
+                )}
+              </span>
+              <span class="txt"><b>{c.title}{c.soon && <em>Bientôt</em>}</b><small>{c.area}</small></span>
+              <Icon name="arrow" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <figure class="map">
+        <svg viewBox={`0 0 ${carte.width} ${carte.height}`} role="group" aria-label="Carte de France des centres Padel Horizon">
+          <defs>
+            <linearGradient id="turf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0d4c8a" /><stop offset="1" stop-color="#002a4d" />
+            </linearGradient>
+            <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="6" />
+            </filter>
+          </defs>
+          <path class="halo" d={outline} filter="url(#glow)" />
+          <g class="regions">{others.map((r) => <path d={r.d}><title>{r.nom}</title></path>)}</g>
+          <path class="outline" d={outline} />
+          {multi.map((code) => (
+            <path class="zone-multi" d={zone(code).d} data-of={inRegion(code).map((c) => c.id).join(' ')}>
+              <title>{`${zone(code).nom} : ${inRegion(code).length} centres, clique sur la balle ou le nom du centre`}</title>
+            </path>
+          ))}
+          {single.map((c) => (
+            <a class="zone" href={c.href} data-c={c.id} aria-label={c.title} {...ext(c.href)}><path d={zone(c.region!).d} /></a>
+          ))}
+          {centres.map((c) => (
+            <a class="pin-link" href={c.href} data-c={c.id} aria-label={c.title} {...ext(c.href)}>
+              <g class={`pin ${c.soon ? 'pin--soon' : ''}`} transform={`translate(${c.pin[0]} ${c.pin[1]})`}>
+                <circle class="pulse" r="13" />
+                {c.squash ? (
+                  <>
+                    <circle class="squash-svg" r="10" />
+                    <circle class="dot" cx="-3.4" r="2.3" /><circle class="dot" cx="3.4" r="2.3" />
+                  </>
+                ) : (
+                  <>
+                    <circle class="ball-svg" r="11" />
+                    <path class="seam" d="M-7.5 -8 C -2 -3 -2 3 -7.5 8 M7.5 -8 C 2 -3 2 3 7.5 8" />
+                    {c.badminton && (
+                      <g class="shuttle-pin" transform="translate(29 0) rotate(35)">
+                        <path class="shuttle-skirt" d="M-8.5 -10 L-3.5 4 L3.5 4 L8.5 -10 Z" />
+                        <path class="shuttle-rib" d="M-3 -10 L-1.2 4 M0 -10 V4 M3 -10 L1.2 4" />
+                        <circle class="shuttle-head" cy="6.6" r="4.4" />
+                      </g>
+                    )}
+                  </>
+                )}
+                <g class="label" transform={`translate(${c.left ? -20 - w(c) : c.badminton ? 48 : 20} 0)`}>
+                  <rect x="0" y="-15" width={w(c)} height="30" rx="15" />
+                  <text x="13" y="6">{c.label}</text>
+                </g>
+              </g>
+            </a>
+          ))}
+        </svg>
+      </figure>
+    </div>
+
+    <p class="credit wrap">
+      <a href="/mentions-legales/">Mentions légales</a> · Carte : france-geojson, d’après IGN (Licence Ouverte)
+    </p>
+  </section>
+</Base>
+
+<script>
+  // Survoler un centre (bouton, région ou repère) à la souris met en avant tous ses éléments à la fois.
+  // Au doigt, pas de survol : rien ne reste sélectionné. Au retour en arrière, tout est désélectionné.
+  const clear = () => document.querySelectorAll('.chooser .hl').forEach((x) => x.classList.remove('hl'));
+  document.querySelectorAll<HTMLElement | SVGElement>('.chooser [data-c]').forEach((el) => {
+    const id = el.dataset.c;
+    const on = () => { clear(); document.querySelectorAll(`.chooser [data-c="${id}"], .chooser [data-of~="${id}"]`).forEach((x) => x.classList.add('hl')); };
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clear(); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) on(); });
+    el.addEventListener('blur', clear);
+    el.addEventListener('click', clear);
+  });
+  // Retour sur la page depuis l'historique (bouton « précédent ») : on repart d'une carte neutre.
+  window.addEventListener('pageshow', () => { clear(); (document.activeElement as HTMLElement | null)?.blur?.(); });
+</script>
+
+<style>
+  .chooser {
+    position: relative; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(28px, 5vw, 56px) 0 16px; color: var(--white);
+    background: var(--navy-deep);
+  }
+  /* Fond : les terrains du club, sous un voile bleu marine pour la lisibilité */
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: 0; }
+  .chooser::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(90deg, rgba(0, 28, 56, 0.94) 0%, rgba(0, 40, 80, 0.78) 42%, rgba(0, 40, 80, 0.5) 100%),
+      linear-gradient(0deg, rgba(0, 22, 45, 0.7) 0%, transparent 35%);
+  }
+
+  .grid { position: relative; z-index: 2; display: grid; gap: clamp(20px, 4vw, 56px); align-items: center; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+
+  .logo { width: min(300px, 70vw); height: auto; padding: 12px 18px; background: var(--white); border-radius: 14px; box-shadow: var(--shadow); }
+  h1 { margin: clamp(18px, 3vw, 30px) 0 10px; color: var(--white); font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1; }
+  .lead { margin: 0 0 22px; max-width: 34ch; color: rgba(255, 255, 255, 0.85); font-size: 1.05rem; }
+  .lead b { color: var(--white); }
+
+  .choices { display: grid; gap: 12px; max-width: 440px; }
+  .choice {
+    display: flex; gap: 14px; align-items: center; padding: 14px 18px; border-radius: 999px; text-decoration: none;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); color: var(--white);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .choice:focus-visible, .choice.hl { background: var(--red); border-color: var(--red); transform: translateX(4px); }
+  .choice .txt { display: grid; flex: 1; line-height: 1.25; }
+  .choice em { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--white); color: var(--red); font-style: normal; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 2px; }
+  .choice small { color: rgba(255, 255, 255, 0.75); font-weight: 600; }
+  .choice :global(svg) { width: 18px; height: 18px; flex: none; }
+  .sports { display: flex; align-items: center; gap: 6px; flex: none; }
+  .shuttle { width: 22px; height: 24px; flex: none; overflow: visible; }
+  .ball { width: 22px; height: 22px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f4ff8a, #c9e02c 60%, #a9bd17); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15); }
+  .ball--squash { background: radial-gradient(circle at 32% 50%, #f5d000 0 3px, transparent 3.5px), radial-gradient(circle at 68% 50%, #f5d000 0 3px, transparent 3.5px), #151515; }
+
+  .map { margin: 0; }
+  .map svg { display: block; width: 100%; max-width: 620px; height: auto; margin-inline: auto; overflow: visible; }
+  .halo { fill: #001a33; opacity: 0.6; }
+  .regions path { opacity: 0.88; }
+  .regions path, .zone > path { fill: url(#turf); stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.4; stroke-linejoin: round; }
+  .outline { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
+  .zone, .pin-link { cursor: pointer; outline: none; }
+  .zone > path { fill: #2f86e6; stroke: #fff; stroke-width: 2.4; transition: fill 0.2s; }
+  .zone.hl > path, .zone-multi.hl { fill: var(--red); }
+  .zone-multi { fill: #2f86e6; stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; transition: fill 0.2s; }
+
+  .ball-svg { fill: #d4ec34; stroke: #fff; stroke-width: 2.5; }
+  .shuttle-skirt { fill: #fff; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+  .shuttle-rib { fill: none; stroke: #9fb6cf; stroke-width: 1; stroke-linecap: round; }
+  .shuttle-head { fill: var(--red); stroke: #fff; stroke-width: 1.8; }
+  .shuttle-pin .shuttle-skirt { stroke-width: 2; }
+  .seam { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+  .squash-svg { fill: #151515; stroke: #fff; stroke-width: 2.5; }
+  .dot { fill: #f5d000; }
+  .pulse { pointer-events: none; fill: none; stroke: #d4ec34; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
+  .pin-link:nth-of-type(2n) .pulse { animation-delay: 1s; }
+  .pin--soon .pulse { stroke: var(--red); }
+  @keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0; } }
+  .label rect { fill: var(--white); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)); transition: fill 0.2s; }
+  .label text { fill: var(--navy); font-family: var(--font-display); font-size: 21px; }
+  .pin-link.hl .label rect { fill: var(--red); }
+  .pin-link.hl .label text { fill: var(--white); }
+
+  .credit { position: relative; z-index: 2; margin-top: clamp(20px, 4vw, 40px); font-size: 0.72rem; color: rgba(255, 255, 255, 0.5); text-align: center; }
+  .credit a { color: rgba(255, 255, 255, 0.75); }
+
+  @media (max-width: 899px) {
+    .intro { display: contents; text-align: center; }
+    .grid { justify-items: center; text-align: center; gap: 14px; }
+    .logo { order: 1; } h1 { order: 2; margin: 8px 0 0; } .lead { order: 3; margin: 0; }
+    .map { order: 4; width: 100%; } .choices { order: 5; width: 100%; text-align: left; }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pricing from '../components/Pricing.astro';
+import PromoPack from '../components/PromoPack.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { club, euro } from '../data/club';
+import img from '../assets/photos/padel-vitres.jpg';
+---
+<Base title="Les tarifs padel" description={`Tarifs padel à Padel Horizon (Sucy-en-Brie) : ${euro(club.sessions.offPeak.online)} la session en heures creuses, ${euro(club.sessions.peak.online)} en heures pleines, cartes de 20 ou 40 sessions et abonnement illimité.`}>
+  <PageHero image={img} eyebrow="Padel" title="Les tarifs padel"
+    lead="Des locations de terrains à la carte, selon les heures creuses et les heures pleines, et des formules pour jouer plus souvent." />
+  <PromoPack />
+  <Pricing sport="padel" />
+  <CtaBand />
+</Base>

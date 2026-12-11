@@ -1,0 +1,89 @@
+---
+/**
+ * Offre du moment (club.promo, ex. Pack Noël) : affichée seulement entre les dates de l'offre.
+ * Le site est reconstruit chaque nuit, et un script la masque aussi dans le navigateur passé la date de fin.
+ */
+import Icon from './Icon.astro';
+import { club, euro } from '../data/club';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const p = club.promo;
+const today = new Date().toISOString().slice(0, 10);
+const active = today >= p.from && today <= p.to;
+// « 1er novembre », « 31 décembre »
+const frDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ');
+const until = frDate(p.to);
+const since = frDate(p.from);
+const mail = (o: (typeof p.offers)[number]) =>
+  `mailto:${p.email}?subject=${encodeURIComponent(`${p.title} : ${o.sessions} sessions`)}&body=${encodeURIComponent(
+    `Bonjour,\n\nJe souhaite commander le ${p.title} de ${o.sessions} sessions (${euro(o.price)}).\n\nMon nom :\nMon téléphone :\nMon e-mail de compte (application Padel Horizon) :\n\nMerci !`)}`;
+---
+{active && (
+  <section class={`promo ${compact ? 'promo--compact' : ''}`} data-promo-until={p.to}>
+    <div class="wrap">
+      <div class="box reveal">
+        <div class="intro">
+          <span class="kicker"><Icon name="sparkle" /> Offre limitée · jusqu’au {until}</span>
+          <h2>{p.title}</h2>
+          <p>Des sessions de padel à prix réduit, valables {p.validity}. Offre du {since} au {until}.</p>
+          <ul class="notes">{p.notes.map((n) => <li><Icon name="check" /> {n}</li>)}</ul>
+        </div>
+        <div class="offers">
+          {p.offers.map((o) => (
+            <div class="offer">
+              <p class="qty"><b>{o.sessions}</b> sessions</p>
+              <p class="price">{euro(o.price)}</p>
+              <p class="per">soit {euro(o.perSession)} la session</p>
+              <a class="btn btn--sm" href={mail(o)}><Icon name="mail" /> Commander</a>
+            </div>
+          ))}
+        </div>
+        <p class="only">Uniquement par e-mail : <a href={`mailto:${p.email}`}>{p.email}</a></p>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // Passé la date de fin, l'offre disparaît même si la page n'a pas encore été reconstruite.
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-promo-until]').forEach((el) => {
+    if (today > (el.dataset.promoUntil || '')) el.remove();
+  });
+</script>
+
+<style>
+  .promo { padding: clamp(40px, 6vw, 72px) 0 0; }
+  .promo--compact { padding-top: 0; padding-bottom: clamp(32px, 5vw, 56px); }
+  .box {
+    position: relative; overflow: hidden; display: grid; gap: 24px 40px; align-items: center;
+    grid-template-columns: minmax(0, 1fr); padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-lg);
+    background: radial-gradient(120% 140% at 0% 0%, #0a4a80 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    color: var(--white); box-shadow: var(--shadow);
+  }
+  .box::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 1px, transparent 1.6px);
+    background-size: 26px 26px; mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+  }
+  @media (min-width: 900px) { .box { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .only { grid-column: 1 / -1; } }
+  .kicker { max-width: 100%; display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--red); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .kicker :global(svg) { width: 15px; height: 15px; }
+  h2 { color: var(--white); margin: 14px 0 6px; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .intro p { margin: 0 0 12px; color: rgba(255, 255, 255, 0.88); }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.92rem; color: rgba(255, 255, 255, 0.88); }
+  .notes li { display: flex; gap: 8px; align-items: center; }
+  .notes :global(svg) { width: 16px; height: 16px; color: #7be39a; flex: none; }
+  .offers { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .offer { display: flex; flex-direction: column; background: var(--white); color: var(--navy); border-radius: var(--radius); padding: 18px 16px; text-align: center; box-shadow: inset 0 0 0 2px rgba(201, 12, 15, 0.25); }
+  .qty { margin: 0; color: var(--red); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; }
+  .qty b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: 1; letter-spacing: 0; }
+  .price { margin: 10px 0 0; font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+  .per { margin: 4px 0 14px; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+  .offer .btn { width: 100%; margin-top: auto; }
+  .offer .btn :global(svg) { width: 16px; height: 16px; }
+  .only { position: relative; margin: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); }
+  .only a { color: var(--white); font-weight: 700; }
+  @media (max-width: 420px) { .offers { gap: 10px; } .offer { padding: 16px 10px; } .qty b { font-size: 2.1rem; } .price { font-size: 1.6rem; } .offer .btn { padding-inline: 8px; } .offer .btn :global(svg) { display: none; } }
+</style>

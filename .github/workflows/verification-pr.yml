@@ -1,0 +1,88 @@
+# Vérification et aperçu d'une modification, avant sa mise en ligne sur le vrai site.
+# - À chaque demande de modification (pull request) vers main : construit le site, vérifie les adresses de Lille-Lomme,
+#   puis dépose cette version sur le site de test (test.padel-horizon.com) pour la regarder avant de valider.
+# - À chaque modification validée sur main : redépose main sur le site de test, qui revient ainsi à la version en ligne.
+# Le site de test n'est jamais indexé par Google, et ce workflow ne dépose JAMAIS dans www (le vrai site).
+# Dossier de dépôt : variable GitHub OVH_FTP_DIR_TEST (vide = vérification seule, aucun dépôt).
+name: Vérification PR
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Un seul site de test : les dépôts passent l'un après l'autre, le plus récent s'affiche.
+concurrency:
+  group: apercu-site-de-test
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  construction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
+
+      - name: Construction du site
+        run: npm run build
+        env:
+          PUBLIC_INDEXABLE: 'false' # site de test : jamais indexé par Google, quel que soit le réglage du vrai site
+          SITE_DE_TEST: 'true' # site de test : montre aussi les pages en préparation (nouvelles pages de Lille-Lomme)
+          PROSHOP_SHEET_ID: ${{ vars.PROSHOP_SHEET_ID }}
+
+      - name: Contrôle des pages de Lille-Lomme
+        # Le nouveau site ne doit jamais créer une page à l'une des adresses de Lille-Lomme (restées sur WordPress).
+        run: |
+          node --input-type=module -e "
+            import { existsSync } from 'node:fs';
+            import { LOMME_PAGES } from './src/data/lomme.mjs';
+            const enTrop = LOMME_PAGES.filter((p) => existsSync('dist' + p + (p.endsWith('/') ? '' : '/') + 'index.html'));
+            if (enTrop.length) { console.error('Pages créées à une adresse de Lille-Lomme : ' + enTrop.join(', ')); process.exit(1); }
+            console.log(LOMME_PAGES.length + ' adresses de Lille-Lomme vérifiées : aucune page du nouveau site à ces adresses.');
+          "
+
+      - name: Aperçu sur le site de test
+        env:
+          HOTE: ${{ secrets.OVH_FTP_HOST }}
+          UTILISATEUR: ${{ secrets.OVH_FTP_USER }}
+          MOT_DE_PASSE: ${{ secrets.OVH_FTP_PASSWORD }}
+          PROTOCOLE: ${{ vars.OVH_FTP_PROTOCOL || 'sftp' }}
+          DOSSIER: ${{ vars.OVH_FTP_DIR_TEST }}
+          VERSION: ${{ github.event_name == 'pull_request' && format('demande n° {0} ({1})', github.event.pull_request.number, github.head_ref) || 'main (version en ligne)' }}
+        run: |
+          if [ -z "$HOTE" ] || [ -z "$UTILISATEUR" ] || [ -z "$MOT_DE_PASSE" ] || [ -z "$DOSSIER" ]; then
+            echo "Pas de dossier de test (OVH_FTP_DIR_TEST) ou pas d'accès OVH : vérification seule, rien n'est déposé."
+            exit 0
+          fi
+          # Sécurités : seulement un dossier « nouveau-site », et jamais dans www (le vrai site).
+          case "$DOSSIER" in */nouveau-site|nouveau-site) ;; *) echo "OVH_FTP_DIR_TEST doit se terminer par « nouveau-site »."; exit 1 ;; esac
+          case "$DOSSIER" in www|www/*|/www|/www/*) echo "OVH_FTP_DIR_TEST ne doit jamais être dans www (le vrai site)."; exit 1 ;; esac
+          # Une source de logiciels préinstallée sur les machines GitHub peut être indisponible (ex. 403 de Microsoft) :
+          # on continue quand même, lftp vient des sources Ubuntu. On vérifie ensuite qu'il est bien installé.
+          sudo apt-get update -qq || echo "Mise à jour des sources incomplète : on continue."
+          sudo apt-get install -y -qq lftp
+          command -v lftp >/dev/null || { echo "lftp n'a pas pu être installé : rien n'est déposé."; exit 1; }
+          lftp -u "$UTILISATEUR","$MOT_DE_PASSE" "$PROTOCOLE://$HOTE" <<FIN
+          set sftp:auto-confirm yes
+          set ftp:ssl-allow yes
+          set net:max-retries 3
+          mkdir -p -f $DOSSIER
+          mirror --reverse --no-perms --parallel=4 dist/_astro $DOSSIER/_astro
+          mirror --reverse --no-perms --parallel=4 --delete --exclude ^_astro/ --exclude ^api/_lib/cache/ dist $DOSSIER
+          bye
+          FIN
+          echo "Aperçu déposé dans $DOSSIER : $VERSION."
+          echo "### Aperçu en ligne : https://test.padel-horizon.com" >> "$GITHUB_STEP_SUMMARY"
+          echo "Version affichée : $VERSION." >> "$GITHUB_STEP_SUMMARY"
